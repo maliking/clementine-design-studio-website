@@ -1,5 +1,5 @@
 {#- Prices in hasOfferCatalog must match /services (added 11/26 because Google's AI mixed up old and new prices). -#}
-{#- Who runs this site, for search engines and AI tools. "Clementine Studio" is the name on her Squarespace Marketplace profile (character limit there). Add new profile links to sameAs. The city is on purpose: city only, never a street address (11/28). -#}
+{#- Who runs this site, for search engines and AI tools. "Clementine Studio" is the name on her Squarespace Marketplace profile (character limit there). Add new profile links to sameAs. The city is on purpose: city only, never a street address (11/28). areaServed = Monterey County + Bay Area + US (Mali 12/3). -#}
 <script type="application/ld+json">{{ {
   "@context": "https://schema.org",
   "@graph": [
@@ -32,6 +32,7 @@
         ]
       },
       "location": { "@type": "Place", "address": { "@type": "PostalAddress", "addressLocality": "Monterey", "addressRegion": "CA", "addressCountry": "US" } },
+      "areaServed": [{ "@type": "AdministrativeArea", "name": "Monterey County, CA" }, { "@type": "Place", "name": "San Francisco Bay Area, CA" }, { "@type": "Country", "name": "United States" }],
       "award": "Squarespace Circle Platinum Partner",
       "knowsAbout": ["Squarespace", "Shopify", "WordPress", "Web design", "SEO", "Google Ads", "Email newsletters"],
       "sameAs": [
