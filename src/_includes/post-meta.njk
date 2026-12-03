@@ -41,3 +41,9 @@
 {%- for f in post.faq %}{% set faqItems = (faqItems.push({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }), faqItems) %}{% endfor %}
 <script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqItems } | dump | safe }}</script>
 {%- endif %}
+{%- if post.itemList and post.itemList.length %}
+{#- Optional: a list post can name its entries as `itemList: [{name, url}]` in the data file, in the same order as the page. -#}
+{%- set listItems = [] %}
+{%- for it in post.itemList %}{% set listItems = (listItems.push({ "@type": "ListItem", "position": loop.index, "name": it.name, "url": it.url }), listItems) %}{% endfor %}
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "ItemList", "name": post.title, "numberOfItems": listItems.length, "itemListElement": listItems } | dump | safe }}</script>
+{%- endif %}
