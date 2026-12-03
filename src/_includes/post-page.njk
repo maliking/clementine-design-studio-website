@@ -5,7 +5,7 @@
 <section class="post-head">
   <div class="wrap post-wrap">
     <a class="post-back" href="{{ listUrl }}"><span aria-hidden="true">←</span> {{ listLabel }}</a>
-    <p class="post-date"><time datetime="{{ post.date }}">{{ post.dateLabel }}</time> · Written by <a href="/about">Mali King</a></p>
+    <p class="post-date">{% if post.updatedLabel %}Updated <time datetime="{{ post.modified | truncate(10, true, '') }}">{{ post.updatedLabel }}</time>{% else %}<time datetime="{{ post.date }}">{{ post.dateLabel }}</time>{% endif %} · Written by <a href="/about">Mali King</a></p>
     <h1>{{ post.title }}</h1>
   </div>
 </section>
@@ -43,6 +43,12 @@
 {% include "post-cta.njk" %}
 
 <script>
+  // Affiliate clicks (any rel="sponsored" link) go to Google Analytics as "affiliate_click", labeled by where the link sits (data-aff). Live site only: gtag isn't on preview builds.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.post-body a[rel~="sponsored"]');
+    if (!a || typeof gtag !== 'function') return;
+    gtag('event', 'affiliate_click', { link_position: a.getAttribute('data-aff') || 'other', link_domain: a.hostname, link_text: a.textContent.trim().slice(0, 60), transport_type: 'beacon' });
+  });
   // "Copy code" buttons on plugin code boxes.
   document.querySelectorAll('.code .copy').forEach(function (btn) {
     btn.addEventListener('click', function () {
