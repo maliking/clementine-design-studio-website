@@ -160,6 +160,33 @@
       "about": "A law firm with offices in Oakland and San Francisco that handles general civil cases, family law and personal injury. The site covers its practice areas, attorneys, a blog and legal resources, with a client portal, a language switcher and a way to request a consultation."
     },
     {
+      "slug": "the-surrogacy-co",
+      "wiad": true,
+      "name": "The Surrogacy Co",
+      "type": "Surrogacy Agency",
+      "group": "fitness",
+      "tags": ["soft", "calm", "elegant"],
+      "about": "A boutique surrogacy agency in Lexington, Kentucky, that works with surrogates and intended parents nationwide. The site has a section for surrogates and one for intended parents, plus a blog of surrogacy guides."
+    },
+    {
+      "slug": "k3c-development",
+      "wiad": true,
+      "name": "K3C Development",
+      "type": "Home Builder & Land Developer",
+      "group": "experts",
+      "tags": ["bold", "trustworthy", "classic"],
+      "about": "K3C Development and Construction is a Central Texas firm that builds custom homes, develops land and represents owners during construction, serving Austin and the Hill Country. The site covers its services and its process, with a way to get in touch."
+    },
+    {
+      "slug": "cherries-consulting",
+      "wiad": true,
+      "name": "Cherries Consulting",
+      "type": "HR Consulting",
+      "group": "experts",
+      "tags": ["clean", "friendly", "modern"],
+      "about": "An HR consulting firm in Portland, Oregon, that helps small businesses with HR questions, payroll, employee screening and employee handbooks. The site covers its services and the founder’s background, with a way to schedule a meeting."
+    },
+    {
       "slug": "honest-family-dental",
       "unlisted": true,
       "name": "Honest Family Dental",

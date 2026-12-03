@@ -44,6 +44,26 @@ faqs:
 
 {% include "trust.njk" %}
 
+{#- Real Website-in-a-Day sites (12/2, Mali: all three clients gave permission). Cards come from portfolio.json ("wiad": true)
+    and open the project pop-up in place, like The Path Home on the therapist page. -#}
+<section class="band tint" id="work">
+  <div class="wrap niche-sites">
+    <div class="center-head">
+      <div class="eyebrow">From my portfolio</div>
+      <h2>Websites I built <em>in a day</em></h2>
+      <p class="lead">A few of the Website-in-a-Day sites I've built for small businesses.</p>
+    </div>
+    <ul class="pf-grid" id="pf-grid">
+      {%- set pfHref = "" %}
+      {%- for p in portfolio.projects | selectattr("wiad") %}
+      {% include "pf-card.njk" %}
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+{% include "pf-viewer.njk" %}
+
 <section class="band" id="included">
   <div class="wrap niche-list">
     <div>

@@ -21,6 +21,14 @@
 .niche-work-text h2 { margin-bottom: 24px; }
 .niche-work-text .more { margin-top: 26px; font-weight: 600; }
 .niche-work-text .more a { box-shadow: 0 2px 0 var(--accent); padding-bottom: 2px; }
+/* Website-in-a-Day example sites (12/2): three portfolio cards in a row that open the pop-up in place.
+   Stays three across on small laptops and tablets, so the third card never sits alone. */
+.niche-sites .pf-grid { margin: 0; }
+@media (min-width: 901px) and (max-width: 1180px) {
+  .niche-sites .pf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .niche-sites .pf-body { padding: 18px 18px 20px; }
+  .niche-sites .pf-body h3 { font-size: 23px; }
+}
 
 /* Small round photo of Mali beside her intro line (dentists page, Mali 11/26). No ring or frame. */
 .hero-text .meet { display: flex; align-items: center; gap: 18px; margin-top: 16px; }
