@@ -32,6 +32,7 @@
 <link rel="stylesheet" href="https://use.typekit.net/dfz0hqs.css">
 <link rel="stylesheet" href="/assets/css/site.css">
 {% if extraCss %}<link rel="stylesheet" href="/assets/css/{{ extraCss }}">{% endif %}
+<link rel="stylesheet" href="/assets/css/green-tops.css">
 {% if theme %}<link rel="stylesheet" href="/assets/css/theme-{{ theme }}.css">{% endif %}
 {% if not preview %}
 {#- Google Analytics 4 (property "Clementine", hello@maliking.com). Live site only, so previews don't count as visits. Added 11/26.
@@ -58,7 +59,7 @@
 <body{% if theme %} class="theme-{{ theme }}"{% endif %}>
 
 <header class="site-header">
-  <a class="logo" href="/"><img src="{{ "/assets/img/logo-light.svg" if theme == "moody" else "/assets/img/logo.svg" }}" alt="{{ site.name }}" width="378" height="89"></a>
+  <a class="logo" href="/"><img src="/assets/img/logo-light.svg" alt="{{ site.name }}" width="378" height="89"></a>
   <nav class="nav">
     {%- for item in site.nav %}<a href="{{ item.url }}"{% if item.key == nav %} class="on" aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor -%}
   </nav>
