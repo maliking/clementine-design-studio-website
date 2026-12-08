@@ -33,7 +33,6 @@
 <link rel="stylesheet" href="/assets/css/site.css">
 {% if extraCss %}<link rel="stylesheet" href="/assets/css/{{ extraCss }}">{% endif %}
 <link rel="stylesheet" href="/assets/css/green-tops.css">
-{% if theme %}<link rel="stylesheet" href="/assets/css/theme-{{ theme }}.css">{% endif %}
 {% if not preview %}
 {#- Google Analytics 4 (property "Clementine", hello@maliking.com). Live site only, so previews don't count as visits. Added 11/26.
     Lead tracking: "generate_lead" fires when the contact form's thank-you page opens, and when someone books on the Calendly
@@ -56,7 +55,7 @@
 {#- Motion (Mali picked these five 11/26): switch each idea on with a class, before the page paints. All off for "reduce motion", except hovers, which calm themselves in the CSS. ?m=reveal,hover picks ideas for testing. -#}
 <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('m'),on=q===null?['reveal','hover','pin','layer','depth']:q.split(','),r=matchMedia('(prefers-reduced-motion: reduce)').matches;on.forEach(function(k){if(k&&(k==='hover'||!r))d.classList.add('m-'+k)})})();</script>
 </head>
-<body{% if theme %} class="theme-{{ theme }}"{% endif %}>
+<body>
 
 <header class="site-header">
   <a class="logo" href="/"><img src="/assets/img/logo-light.svg" alt="{{ site.name }}" width="378" height="89"></a>
@@ -85,7 +84,7 @@
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-brand">
-        <a class="foot-logo" href="/"><img src="{{ "/assets/img/logo-light.svg" if theme == "moody" else "/assets/img/logo.svg" }}" alt="{{ site.name }}" width="378" height="89" loading="lazy"></a>
+        <a class="foot-logo" href="/"><img src="/assets/img/logo.svg" alt="{{ site.name }}" width="378" height="89" loading="lazy"></a>
         <a class="circle-badge" href="https://www.squarespace.com/circle" target="_blank" rel="noopener"><img src="/assets/img/squarespace-circle-platinum-2026.webp" alt="Squarespace Circle Platinum Partner 2026" width="640" height="219" loading="lazy"></a>
       </div>
       <nav class="foot-col" aria-label="Pages">
