@@ -2,8 +2,13 @@
    Every page's first section sits on her dark green #1E3329 with a soft glow and a faint grain, the header reads cream on it,
    and the rest of the page stays light. Cards that overlap the bottom of a green top stay light. */
 
-:root { --top-bg: #1E3329; --top-ink: #EEE7DB; --top-muted: #B7C0B6; --top-green: #A9CDB5; --top-line: rgba(238, 231, 219, .16);
-  --top-glow: radial-gradient(42% 60% at 78% 30%, rgba(76, 138, 87, .30), transparent 70%), radial-gradient(36% 55% at 12% 85%, rgba(47, 84, 67, .55), transparent 72%), radial-gradient(18% 30% at 94% 96%, rgba(238, 133, 36, .08), transparent 70%);
+:root { --top-bg: #1E3329; --top-ink: #EEE7DB; --top-muted: #C3CBC2; --top-green: #A9CDB5; --top-line: rgba(238, 231, 219, .16);
+  /* Moving glow (Mali 12/8: "the interesting background gradient", like her Live preview reel): three soft blobs that drift slowly. */
+  --top-g1: radial-gradient(closest-side, rgba(104, 170, 118, .38), rgba(104, 170, 118, 0));
+  --top-g4: radial-gradient(closest-side, rgba(62, 120, 96, .32), rgba(62, 120, 96, 0));
+  --top-g2: radial-gradient(closest-side, rgba(10, 22, 17, .85), rgba(10, 22, 17, 0));
+  --top-g3: radial-gradient(closest-side, rgba(238, 133, 36, .16), rgba(238, 133, 36, 0));
+  --top-layers: var(--top-grain), var(--top-g1), var(--top-g2), var(--top-g3), var(--top-g4), linear-gradient(var(--top-bg), var(--top-bg));
   --top-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
 /* Header: cream on green, tangerine button with dark text (white on orange fails contrast). */
@@ -18,9 +23,21 @@
 /* The green band behind the first section (and up behind the header). */
 main > section:first-of-type { position: relative; color: var(--top-ink);
   --ink: var(--top-ink); --muted: var(--top-muted); --green: var(--top-green); --accent-ink: var(--top-ink); --line: var(--top-line); --on-dark-muted: var(--top-muted); }
-main > section:first-of-type::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: -108px; bottom: 0; background: var(--top-grain) 0 0 / 220px 220px, var(--top-glow), var(--top-bg); }
-.top-band::before { background: var(--top-grain) 0 0 / 220px 220px, var(--top-glow), var(--top-bg); }
-main > section:first-of-type em { color: #F3E6D0; }  /* italic heading words stay cream: no orange text on dark green (Mali 11/25) */
+main > section:first-of-type::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: -108px; bottom: 0; }
+main > section:first-of-type::before, .top-band::before, .contact-aside::before, .contact-intro::before, .cta-panel {
+  background-image: var(--top-layers); background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+  background-size: 220px 220px, 80% 120%, 65% 110%, 45% 80%, 70% 110%, 100% 100%;
+  background-position: 0 0, 85% 15%, 5% 95%, 100% 100%, 0% 0%, 0 0;
+  animation: top-drift 16s ease-in-out infinite alternate; }
+@keyframes top-drift {
+  0%   { background-position: 0 0, 85% 15%, 5% 95%, 100% 100%, 0% 0%, 0 0; }
+  35%  { background-position: 0 0, 40% 65%, 55% 15%, 65% 85%, 30% 100%, 0 0; }
+  70%  { background-position: 0 0, 5% 25%, 95% 75%, 100% 35%, 90% 10%, 0 0; }
+  100% { background-position: 0 0, 65% 95%, 15% 5%, 75% 100%, 50% 60%, 0 0; }
+}
+@media (prefers-reduced-motion: reduce) { main > section:first-of-type::before, .top-band::before, .contact-aside::before, .contact-intro::before, .cta-panel { animation: none; } }
+/* Italic heading words in tangerine on the green (Mali 12/8: "where's the orange pop on the italic text"; replaces the 11/25 no-orange-on-green rule). */
+main > section:first-of-type em, .band.dark em, .dark em, .cta em { color: var(--accent); }
 main > section:first-of-type .btn { background: var(--accent); color: #1C1D20; }
 main > section:first-of-type .small, main > section:first-of-type .lead { color: inherit; }
 main > section:first-of-type .small { color: var(--top-muted); }
@@ -39,17 +56,16 @@ main > section:first-of-type .contact-form .btn { background: var(--btn-bg); col
 main > section:first-of-type .facts-list li { background: rgba(238, 231, 219, .08); }
 
 /* Contact: its band is drawn by the side column (computers) and the intro (phones). */
-.contact-aside::before, .contact-intro::before { background: var(--top-grain) 0 0 / 220px 220px, var(--top-glow), var(--top-bg); box-shadow: 0 0 0 100vmax var(--top-bg); }
+.contact-aside::before, .contact-intro::before { box-shadow: 0 0 0 100vmax var(--top-bg); }
 
 /* Phone menu: the same green. */
 @media (max-width: 900px) {
-  .mobile-menu { background: var(--top-grain) 0 0 / 220px 220px, var(--top-glow), var(--top-bg); --ink: var(--top-ink); --muted: var(--top-muted); --line: var(--top-line); --accent-ink: var(--top-ink); }
+  .mobile-menu { background: var(--top-grain) 0 0 / 220px 220px, var(--top-bg); --ink: var(--top-ink); --muted: var(--top-muted); --line: var(--top-line); --accent-ink: var(--top-ink); }
   .mobile-menu .btn { background: var(--accent); color: #1C1D20; }
   .mm-badge { filter: invert(1) sepia(.12) brightness(.95); }
 }
 
 /* The closing "Ready to get started?" box gets the same glow. */
-.cta-panel { background: var(--top-grain) 0 0 / 220px 220px, radial-gradient(40% 90% at 50% 45%, rgba(76, 138, 87, .28), transparent 72%), radial-gradient(25% 60% at 10% 85%, rgba(47, 84, 67, .5), transparent 70%), var(--dark); }
 
 /* Text that used to start right under a light page top now starts below a green band, so it gets room to breathe. */
 main > section:first-of-type + .posts-page, .post-head + .post-main { padding-top: 64px; }
