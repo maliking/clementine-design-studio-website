@@ -27,6 +27,7 @@
         <div class="pf-bar" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="pf-scroll" tabindex="0" aria-label="Full page on a computer. Scroll to see more."></div>
       </div>
+      <p class="pf-hint pf-hint-desk">Scroll inside the screen. It moves just like the real site.</p>
       <div class="pf-mock"><img alt=""></div>
       <aside class="pf-side">
         <div class="pf-phone">
@@ -174,7 +175,12 @@
       b.setAttribute('aria-pressed', b.getAttribute(attr) === val ? 'true' : 'false');
     });
   }
-  function setScreen(which) { view.setAttribute('data-screen', which); pressed('.pf-screen', 'data-screen', which); }
+  // On phones the Computer recording waits until someone opens the Computer screen
+  var pending = null;
+  function setScreen(which) {
+    view.setAttribute('data-screen', which); pressed('.pf-screen', 'data-screen', which);
+    if (which === 'desktop' && pending) { var f = pending; pending = null; f(); }
+  }
   view.querySelectorAll('.pf-screen button').forEach(function (b) { b.addEventListener('click', function () { setScreen(b.getAttribute('data-screen')); }); });
 
   function fill(p) {
@@ -185,23 +191,27 @@
     var full = !!p.img, phone = !!(p.img && p.img.phone);
     view.classList.toggle('is-full', full);
     view.classList.toggle('has-phone', phone);
-    // Phones and tablets (Mali 11/26): the Computer screen shows the full-page pictures (tall and smooth, like every other site),
-    // and the Phone screen plays a lighter copy of its scroll recording (the -sm file: smaller frames and a full picture every
-    // 4 frames, so jumping to any spot is quick). The full-size computer recording was laggy on phones and left the screen short.
+    // Phones and tablets play a lighter copy of each scroll recording (the -sm file: smaller frames and a full picture every
+    // few frames, so jumping to any spot is quick). Fix 12/8 (Mali: the computer animation for Tufas and Triptych wasn't working
+    // on her phone): the Computer screen used to fall back to still pictures there; now it plays its own light recording too,
+    // and it only starts downloading once someone switches to Computer, so the Phone screen still opens fast.
     var scrub = p.scrub || null;
-    var useScrub = function (kind) { return !!(scrub && scrub[kind]) && (!narrow.matches || kind === 'phone'); };
+    var useScrub = function (kind) { return !!(scrub && scrub[kind]); };
     view.classList.toggle('has-scrub', useScrub('desktop'));
     view.querySelector('#pf-view-name').textContent = p.name;
     view.querySelector('.pf-view-type').textContent = p.type;
     view.querySelector('.pf-about').textContent = p.about || '';
     view.querySelector('.pf-about').hidden = !p.about;
     view.querySelector('.pf-view-head .pf-tags').innerHTML = p.tags.map(function (t) { return '<span>' + t + '</span>'; }).join('');
+    var phoneFirst = narrow.matches && phone && useScrub('phone');
+    pending = null;
     ['desktop', 'phone'].forEach(function (kind) {
       var sc = view.querySelector(kind === 'desktop' ? '.pf-desktop .pf-scroll' : '.pf-phone .pf-scroll');
-      if (useScrub(kind)) buildScrub(sc, p, kind); else fillTiles(sc, p, kind);
+      if (!useScrub(kind)) fillTiles(sc, p, kind);
+      else if (phoneFirst && kind === 'desktop') { sc.innerHTML = ''; pending = function () { buildScrub(sc, p, kind); }; }
+      else buildScrub(sc, p, kind);
     });
-    var phoneFirst = narrow.matches && phone && useScrub('phone');
-    view.querySelector('.pf-hint').textContent = phoneFirst ? 'Scroll inside the screen. The phone view moves just like the real site.' : useScrub('desktop') ? 'Scroll inside each screen. It moves just like the real site.' : 'Scroll inside each screen to see the whole page.';
+    view.querySelector('.pf-side .pf-hint').textContent = phoneFirst ? 'Scroll inside the screen. The phone view moves just like the real site.' : useScrub('desktop') ? 'Scroll inside each screen. It moves just like the real site.' : 'Scroll inside each screen to see the whole page.';
     if (!full) {
       var m = view.querySelector('.pf-mock img');
       m.classList.remove('ready'); m.onload = function () { m.classList.add('ready'); };

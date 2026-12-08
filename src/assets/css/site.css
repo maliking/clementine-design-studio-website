@@ -767,6 +767,7 @@ html.pf-lock { overflow: hidden; }
 .pf-phone .pf-scroll { border-radius: 28px; scrollbar-width: none; }
 .pf-phone .pf-scroll::-webkit-scrollbar { display: none; }
 .pf-hint { margin-top: 14px; font-size: 13.5px; color: var(--muted); text-align: center; }
+.pf-hint-desk { display: none; }
 /* Tufas + Triptych: a scroll-driven recording. The video stays put while the empty spacer under it gives the screen its scroll length. */
 .pf-scrub-video { position: sticky; top: 0; display: block; width: 100%; object-fit: cover; object-position: 50% 0; background: var(--tint); }
 .pf-view.has-scrub .pf-desktop { align-self: start; max-height: 100%; }
@@ -805,6 +806,9 @@ html.pf-lock { overflow: hidden; }
   .pf-phone { flex: 1; max-width: none; padding: 0; border-radius: 10px; background: none; box-shadow: 0 18px 44px -18px rgba(30, 25, 15, .4); }
   .pf-phone .pf-scroll { border-radius: 10px; }
   .pf-hint { display: none; }
+  /* Tufas + Triptych on phones (12/8): the Computer screen plays its recording in a computer-shaped box, centered, with a scroll hint under it */
+  .pf-view.has-scrub[data-screen="desktop"] .pf-stage { grid-template-rows: auto auto; align-content: center; }
+  .pf-view.has-scrub[data-screen="desktop"] .pf-hint-desk { display: block; }
   .pf-bar { height: 26px; padding: 0 12px; }
   .pf-bar i { width: 8px; height: 8px; }
   .pf-view-foot { padding: 12px 20px 16px; }
