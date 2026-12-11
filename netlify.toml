@@ -268,3 +268,10 @@
   from = "/custom-website"
   to = "/services/#s-website"
   status = 301
+
+# Fonts stored on this site (added 12/11). The file names carry a version (-v4), so phones can keep them for a year
+# instead of asking again on every page. If a font file ever changes, give it a new name.
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
