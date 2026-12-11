@@ -169,13 +169,14 @@
   from = "/website-in-a-week"
   to = "/services/#s-website"
   status = 301
+# 12/11: the old Squarespace-website and San Jose pages now go to the new Squarespace web designer page.
 [[redirects]]
   from = "/squarespace-websites"
-  to = "/services/#s-website"
+  to = "/squarespace-web-designer"
   status = 301
 [[redirects]]
   from = "/web-designer-san-jose"
-  to = "/services/#s-website"
+  to = "/squarespace-web-designer"
   status = 301
 [[redirects]]
   from = "/contract-example"
