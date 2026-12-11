@@ -1,18 +1,30 @@
 ---
 layout: base.njk
-title: "Monthly Website Maintenance and Marketing Plans"
-description: "Monthly website maintenance, SEO, Google Ads, email and LinkedIn plans for small businesses. Maintenance about $300/mo. You'll work directly with me."
+title: "Monthly Squarespace Website Maintenance and Marketing Plans"
+description: "Monthly Squarespace website maintenance for about $300/mo, plus SEO, Google Ads, email and LinkedIn plans for small businesses. You'll work directly with me."
 extraCss: niche.css
 permalink: /monthly-plans.html
 canonicalPath: /monthly-plans
 ctaHeading: "Want to talk about a <em>monthly plan?</em>"
 faqs:
+  - q: "How much does monthly website maintenance cost?"
+    a: "About $300 a month. If you only need help now and then, Hourly Help is $150/hr instead."
+  - q: "What's included in monthly website maintenance?"
+    a: "Think of me as your website's IT person. You can send me any questions or changes you want made, and if something goes wrong with your site, I'll fix it. You'll work directly with me."
+  - q: "Do I need monthly maintenance for a Squarespace website?"
+    a: "Not always. Squarespace takes care of hosting and security for you, and at the end of every website I build, I show you how to make changes yourself. Monthly Maintenance is for people who'd rather hand their updates off to someone."
+  - q: "What's the difference between Hourly Help and Monthly Maintenance?"
+    a: "Hourly Help is $150/hr for one-off updates, layout changes, troubleshooting, or help figuring something out. Monthly Maintenance is about $300 a month for ongoing help. You can send me questions and changes anytime, and I'll fix things if something goes wrong."
+  - q: "How much do your other monthly plans cost?"
+    a: "SEO is from $400 a month, plus $1,200 to $3,000 to set up. Google Ads and Facebook & Instagram Ads are each from $500 a month, plus from $750 to set up and your ad budget. Email Follow-Ups & Newsletters are from $300 a month. LinkedIn Posts are from $500 a month, plus $500 to set up."
   - q: "Can I sign up for more than one plan?"
     a: "Yes. Most businesses start with one or two and add more as they grow. I'll tell you which ones I'd pick for you and why."
   - q: "Is my ad budget included in the price?"
     a: "No. Your ad budget is paid directly to Google (or Facebook and Instagram), separate from my fee. I'll help you pick an amount that fits your goals."
   - q: "How does billing work?"
     a: "I send an invoice at the beginning of each month."
+  - q: "How do I get started?"
+    a: "Book a free 20-minute consultation on Zoom. After our call, I'll send you a quote with exact prices. Nothing starts until you approve it."
 ---
 {#- Monthly plans page (11/26, Mali asked for one page that shows every monthly option, to link from launch emails).
     Prices and wording match /services. Change them there first, then here. -#}
@@ -35,6 +47,29 @@ faqs:
 </section>
 
 {% include "trust.njk" %}
+
+{#- Plain answer for "monthly Squarespace website maintenance" (12/11, from the 12/10 website report: AI tools cite
+    maintenance pages that spell out the price, what's included and who it's for). Only Mali's own words from /services
+    and the cost post. Don't add hours, response times or contract terms until she gives them. -#}
+<section class="band" id="maintenance-included">
+  <div class="wrap niche-list">
+    <div>
+      <div class="eyebrow">Website maintenance</div>
+      <h2>What's in monthly <em>maintenance</em></h2>
+      <p class="lead">Monthly Website Maintenance is about $300 a month. Think of me as your website's IT person.</p>
+    </div>
+    <div class="sense">
+      <p class="list-intro">For about $300 a month:</p>
+      <ul class="checks">
+        <li>Send me any questions or changes you want made, anytime</li>
+        <li>If something goes wrong, I'll fix it</li>
+        <li>You'll work directly with me</li>
+        <li>One invoice at the beginning of each month</li>
+      </ul>
+      <p class="after-note"><b>Best for:</b> anyone who'd rather not deal with website updates. Only need help now and then? Hourly Help is $150/hr.</p>
+    </div>
+  </div>
+</section>
 
 <section class="band tint" id="plans">
   <div class="wrap">
@@ -143,5 +178,18 @@ faqs:
 </section>
 
 {% include "niche-faq.njk" %}
+
+{#- The maintenance service and its price, for search engines and AI tools. Keep in step with /services and org-schema.njk. -#}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Monthly Website Maintenance",
+  "serviceType": "Website maintenance",
+  "description": "Ongoing website changes and fixes for small businesses, mostly on Squarespace. Send questions or changes anytime, and if something goes wrong, I fix it. Billed by invoice at the start of each month.",
+  "url": site.url + canonicalPath,
+  "provider": { "@id": site.url + "/#business" },
+  "areaServed": [{ "@type": "AdministrativeArea", "name": "Monterey County, CA" }, { "@type": "Place", "name": "San Francisco Bay Area, CA" }, { "@type": "Country", "name": "United States" }],
+  "offers": { "@type": "Offer", "name": "Monthly Website Maintenance", "priceSpecification": { "@type": "UnitPriceSpecification", "minPrice": "300", "priceCurrency": "USD", "unitText": "month" } }
+} | dump | safe }}</script>
 
 {% include "niche-cta.njk" %}
