@@ -294,6 +294,14 @@ h1 em, h2 em { white-space: nowrap; }
 .foot-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px 32px; flex-wrap: wrap; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
 .foot-bottom .legal { display: flex; gap: 24px; }
 .foot-bottom a { color: var(--muted); text-decoration: none; }
+/* Instagram + LinkedIn icons (12/11): drawn line icons in green, same 22px square, 40px tap area. */
+.foot-end { display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap; }
+.foot-bottom .social { position: relative; display: flex; gap: 2px; margin: 0 -11px 0 0; padding-left: 18px; }
+.foot-bottom .social::before { content: ""; position: absolute; left: 0; top: 50%; height: 20px; margin-top: -10px; border-left: 1px solid var(--line); }
+.foot-bottom .social a { display: grid; place-items: center; width: 40px; height: 40px; color: var(--green); border-radius: 6px; }
+.foot-bottom .social a:hover { color: var(--accent-ink); text-decoration: none; }
+.social svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.social svg .dot { fill: currentColor; stroke: none; }
 .site-footer .disc { margin-top: 14px; max-width: 60em; font-size: 13px; line-height: 1.6; color: var(--muted); opacity: .85; }
 
 /* ---------- Phone ---------- */
@@ -724,6 +732,9 @@ a.consult:hover { text-decoration-thickness: 2px; }
   .site-footer a.circle-badge { margin-left: 20px; padding-left: 20px; }
   .circle-badge img { width: 128px; }
   .foot-bottom { flex-direction: column; align-items: flex-start; margin-top: 40px; }
+  .foot-end { display: contents; }
+  .foot-bottom .social { order: -1; margin: -8px 0 -4px -11px; padding-left: 0; }
+  .foot-bottom .social::before { content: none; }
 }
 
 /* Portfolio page (/example-sites/): filters, then the project viewer that opens over the page. */
