@@ -190,6 +190,10 @@
   .post-body .code { margin-left: -8px; margin-right: -8px; }
   .post-body .code pre { padding: 50px 18px 20px; font-size: 13.5px; }
   .post-body table { min-width: 560px; font-size: 15px; }
+  .post-body table.fits { min-width: 0; }
+  .post-body table.fits th, .post-body table.fits td { padding: 12px 10px; white-space: normal; }
+  .post-body table.fits th:first-child, .post-body table.fits td:first-child { padding-left: 16px; width: 38%; }
+  .post-body table.fits td:last-child { white-space: nowrap; padding-right: 16px; }
   .post-pager { padding-bottom: 56px; }
   .post-pager-row { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .pager.newer { grid-column: auto; text-align: left; }
