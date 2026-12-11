@@ -1,35 +1,45 @@
 ---
 layout: base.njk
-title: "Private Practice Therapist Websites | Squarespace Web Design"
-description: "Squarespace websites for private practice therapists and group practices, with specialty pages, online booking and easy updates. Website-in-a-Day $1,500, custom from $3,000."
+title: "Private Practice Website Designer for Therapists"
+description: "Website design for therapists and group practices by Mali King, a Squarespace Circle Platinum Partner. Website-in-a-Day $1,500, custom sites from $3,000."
 extraCss: niche.css
 permalink: /private-practice-therapist-websites.html
 canonicalPath: /private-practice-therapist-websites
 ctaHeading: "Want to talk about your practice's <em>website?</em>"
 faqs:
+  - q: "How much does a website for a private practice cost?"
+    a: "With me, a <a href=\"/website-in-a-day\">Website-in-a-Day</a> is $1,500 for 1 to 5 pages, and a Custom Website starts at $3,000 for 5+ pages. Your Squarespace plan is paid to Squarespace, separate from my fee. As a Squarespace Circle Platinum Partner, I can get you 25% off a new yearly plan."
   - q: "Is Squarespace a good platform for therapists?"
     a: "Yes. It's secure, it's easy to update yourself, and it works with Acuity Scheduling, so clients can book and pay right from your site."
   - q: "How long does it take?"
     a: "A Website-in-a-Day is up in one day, once your text and photos are ready. A Custom Website takes about 3 to 4 weeks."
+  - q: "Do you build websites for group practices?"
+    a: "Yes. A Custom Website is usually the best fit for a group practice, since it has room for more pages, like a bio for each therapist."
+  - q: "Can you redesign the website I already have?"
+    a: "Yes. A redesign works the same way as a new site: a Website-in-a-Day for up to 5 pages, or a Custom Website for 5+ pages. For smaller changes, Hourly Help is $150/hr."
   - q: "Will I be able to update it myself?"
     a: "Yes. At the end, I'll show you how to change your text, photos and rates on a training call, so you won't need me for small updates."
   - q: "Can you help me get more clients?"
-    a: "Yes. I also run <a href=\"/google-ads-for-therapists\">Google Ads for therapists</a> and do SEO, so people searching for your specialty nearby can find you."
+    a: "Yes. I also run <a href=\"/google-ads-for-therapists\">Google Ads for therapists</a> and do SEO, so people searching for your specialty nearby can find you. My <a href=\"/blog/google-ads-for-therapists-guide\">Google Ads guide for therapists</a> covers what clicks cost and Google's rules for therapy ads."
+  - q: "Do you only work with therapists near Monterey?"
+    a: "No. I'm based in Monterey, California, and I work with practices all over the US over Zoom."
 ---
 {#- Rebuilt 11/26 from the old tips article into a service page ("Get clients beyond the Marketplace" plan step 8).
     Same address on purpose: it's what Google already shows for "private practice therapist websites".
-    The four tips are the old article's, shortened. Prices and cards match /services. -#}
+    The four tips are the old article's, shortened. Prices and cards match /services.
+    12/11: retitled for "private practice website designer" / "website design for therapists" (AI tools named Mali 0 times
+    for that search). Kept this address instead of a new page so the two don't compete. -#}
 <section class="hero svc-top top-band band-only">
   <div class="wrap svc-top-grid">
     <div class="svc-top-head">
-      <div class="eyebrow">Therapist websites</div>
-      <h1>Private practice <em>therapist</em> websites</h1>
+      <div class="eyebrow">Private practice website designer</div>
+      <h1>Website design for <em>therapists</em> in private&nbsp;practice</h1>
     </div>
     <div class="svc-top-text hero-text">
-      <p class="lead">I build websites for therapists and group practices that help the right clients find you and feel comfortable reaching out.</p>
+      <p class="lead">I build websites for therapists, counselors and group practices that help the right clients find you and feel comfortable reaching out.</p>
       <div class="meet">
         <img src="/assets/img/headshot-orange-240.jpg" alt="Mali King" width="68" height="68">
-        <p>I'm Mali, a Squarespace web designer in Monterey and the Bay Area. Your site will be easy to update yourself, and I'll show you how.</p>
+        <p>I'm Mali King, a Squarespace web designer in Monterey and the Bay Area. Your site will be easy to update yourself, and I'll show you how.</p>
       </div>
       <p class="direct">You'll work directly with me.</p>
       <div class="cta-row">
@@ -181,5 +191,23 @@ faqs:
 </section>
 
 {% include "niche-faq.njk" %}
+
+{#- The service and its prices, for search engines and AI tools. Keep in step with the price cards above and /services. -#}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Website design for therapists in private practice",
+  "serviceType": "Private practice website design",
+  "description": description,
+  "url": site.url + canonicalPath,
+  "provider": { "@id": site.url + "/#business" },
+  "audience": { "@type": "Audience", "audienceType": "Therapists, counselors and group practices" },
+  "areaServed": [{ "@type": "AdministrativeArea", "name": "Monterey County, CA" }, { "@type": "Place", "name": "San Francisco Bay Area, CA" }, { "@type": "Country", "name": "United States" }],
+  "offers": [
+    { "@type": "Offer", "name": "Website-in-a-Day", "description": "A 1 to 5 page Squarespace website, built in one day.", "url": site.url + "/website-in-a-day", "price": "1500", "priceCurrency": "USD" },
+    { "@type": "Offer", "name": "Custom Website", "description": "A custom website of 5+ pages, live in about 3 to 4 weeks.", "priceSpecification": { "@type": "PriceSpecification", "minPrice": "3000", "priceCurrency": "USD" } },
+    { "@type": "Offer", "name": "Hourly Help", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "150", "priceCurrency": "USD", "unitCode": "HUR", "unitText": "hour" } }
+  ]
+} | dump | safe }}</script>
 
 {% include "niche-cta.njk" %}
