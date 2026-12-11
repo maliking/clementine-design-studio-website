@@ -1,0 +1,171 @@
+---
+layout: base.njk
+title: "Squarespace Web Designer in Monterey and the Bay Area"
+description: "Squarespace websites for small businesses by Mali King, a Circle Platinum Partner with 350+ sites built. Website-in-a-Day $1,500, custom sites from $3,000."
+extraCss: niche.css
+permalink: /squarespace-web-designer.html
+canonicalPath: /squarespace-web-designer
+ctaHeading: "Want to talk about your <em>website?</em>"
+faqs:
+  - q: "How much does a Squarespace web designer cost?"
+    a: "With me, a <a href=\"/website-in-a-day\">Website-in-a-Day</a> is $1,500 for 1 to 5 pages, and a Custom Website starts at $3,000 for 5+ pages. Hourly Help is $150/hr. Your Squarespace plan is paid to Squarespace and is separate from my design fee. Here's <a href=\"/blog/squarespace-website-cost-breakdown\">what Squarespace costs</a>."
+  - q: "Can you get me a discount on Squarespace?"
+    a: "Yes. As a Squarespace Circle Platinum Partner, I can get you 25% off a new yearly Squarespace plan."
+  - q: "Can you redesign the Squarespace site I already have?"
+    a: "Yes. A redesign works the same way as a new site: a Website-in-a-Day for up to 5 pages, or a Custom Website for 5+ pages. For smaller changes, Hourly Help is $150/hr."
+  - q: "Can you move my website from WordPress to Squarespace?"
+    a: "Yes. A lot of my clients come to me with a WordPress site they find hard to update. I also move old Squarespace 5 sites to Squarespace 7.1."
+  - q: "Will I be able to update my site myself?"
+    a: "Yes. I'll show you how to change your text and photos on a training call, so you won't need me for small updates."
+  - q: "How long does it take?"
+    a: "A Website-in-a-Day is up in one day, once your text and photos are ready. A Custom Website takes about 3 to 4 weeks."
+  - q: "Do you work with businesses outside Monterey and the Bay Area?"
+    a: "Yes. I'm based in Monterey, California, and I work with businesses all over the US over Zoom."
+---
+{#- Page for people searching "Squarespace web designer" (12/11, from the 12/10 website report: AI tools cite pages
+    literally titled "Squarespace Website Designer"). The old Squarespace URL /squarespace-websites 301s here (netlify.toml).
+    Location wording: "Monterey and the Bay Area". She's based in Monterey; never say she's based in the Bay Area.
+    Prices and the two website cards match /services. Change them there first, then here, the schema below and llms.txt. -#}
+<section class="hero svc-top top-band band-only">
+  <div class="wrap svc-top-grid">
+    <div class="svc-top-head">
+      <div class="eyebrow">Squarespace web designer</div>
+      <h1><em>Squarespace</em> web designer in Monterey and the Bay&nbsp;Area</h1>
+    </div>
+    <div class="svc-top-text hero-text">
+      <p class="lead">I design and build Squarespace websites for small businesses, from a simple site built in one day to a bigger site with a shop or online courses.</p>
+      <div class="meet">
+        <img src="/assets/img/headshot-orange-240.jpg" alt="Mali King" width="68" height="68">
+        <p>I'm Mali King, a Squarespace Circle Platinum Partner based in Monterey, California. I've built more than 350 websites over 7+ years.</p>
+      </div>
+      <p class="direct">You'll work directly with me.</p>
+      <div class="cta-row">
+        <a class="btn" href="{{ site.consultUrl }}">Book a Free Consultation</a>
+        <span class="small">Free 20-minute Zoom call</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include "trust.njk" %}
+
+{#- Bay Area Squarespace sites from the portfolio (all three checked on Squarespace 12/11). Cards open the pop-up in place. -#}
+<section class="band tint" id="work">
+  <div class="wrap niche-sites">
+    <div class="center-head">
+      <div class="eyebrow">From my portfolio</div>
+      <h2>Squarespace sites I built in the <em>Bay Area</em></h2>
+      <p class="lead">A few of the sites I've built for businesses and organizations in Oakland and San&nbsp;Francisco.</p>
+    </div>
+    <ul class="pf-grid" id="pf-grid">
+      {%- set pfHref = "" %}
+      {%- for slug in ["cooc-associates", "oakland-chinatown-chamber", "iza-erkin"] %}
+      {%- for p in portfolio.projects %}{% if p.slug == slug %}
+      {% include "pf-card.njk" %}
+      {%- endif %}{% endfor %}
+      {%- endfor %}
+    </ul>
+    <p class="center-note"><a class="consult" href="/example-sites/">See all my websites</a></p>
+  </div>
+</section>
+
+{% include "pf-viewer.njk" %}
+
+<section class="band" id="included">
+  <div class="wrap niche-list">
+    <div>
+      <div class="eyebrow">What I do</div>
+      <h2>What I <em>build</em> on Squarespace</h2>
+      <p class="lead">Before I build anything, I research your customers and your competitors, so your site is made for the people you want to reach.</p>
+    </div>
+    <div class="sense">
+      <p class="list-intro">Here's what I can set up for you:</p>
+      <ul class="checks">
+        <li>A new website, or a redesign of the one you have</li>
+        <li>A design made for your business, using your logo and brand colors</li>
+        <li>An online store, newsletter or courses, if you need them</li>
+        <li>Online booking through Acuity Scheduling</li>
+        <li>SEO setup, to help people find you on Google</li>
+        <li>A site that works well on phones</li>
+      </ul>
+      <p class="after-note">Already on WordPress? I can <a href="/blog/migrate-wordpress-to-squarespace-expert">move your site to Squarespace</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band tint" id="prices">
+  <div class="wrap">
+    <div class="niche-plans-head">
+      <div class="eyebrow">Prices</div>
+      <h2>Two ways to get your <em>website</em></h2>
+      <p class="lead">Both use your logo and brand colors, and you'll be able to update the site yourself.</p>
+    </div>
+    <div class="plans niche-plans">
+      <div class="plan">
+        <div class="plan-top">
+          <h3>Website-in-a-Day</h3>
+          <div class="plan-meta"><span class="price">$1,500</span><span class="pages">1 to 5 pages</span></div>
+        </div>
+        <p class="best"><b>Best for:</b> a simple site on a smaller budget</p>
+        <ul class="checks sm">
+          <li>Site up in one day</li>
+          <li>Built on Squarespace</li>
+          <li>A design made for your business, using your logo and brand colors</li>
+          <li>Changes you ask for, until the end of the day</li>
+          <li>A training call so you can make edits yourself</li>
+        </ul>
+        <p class="after">You'll need your text and photos ready before the build day. You can add SEO or more pages later.</p>
+      </div>
+      <div class="plan">
+        <div class="plan-top">
+          <h3>Custom Website</h3>
+          <div class="plan-meta"><span class="price">From $3,000</span><span class="pages">5+ pages</span></div>
+        </div>
+        <p class="best"><b>Best for:</b> a bigger site, or more time on the design</p>
+        <ul class="checks sm">
+          <li>Site up in about 3 to 4 weeks</li>
+          <li>Built on Squarespace, Shopify or WordPress</li>
+          <li>A design made for your business, using your logo and brand colors</li>
+          <li>An online store, newsletter or courses, if you need them</li>
+          <li>3 rounds of revisions</li>
+          <li>SEO setup included</li>
+          <li>A training call so you can make edits yourself</li>
+        </ul>
+        <p class="after">Need your site in more than one language? I can set that up too.</p>
+      </div>
+    </div>
+    <div class="niche-updates">
+      <div class="ucard">
+        <h3>Already have a site? Hourly Help</h3>
+        <div class="price">$150/hr</div>
+        <p>Updates, layout changes and troubleshooting on your Squarespace site.</p>
+      </div>
+      <div class="ucard">
+        <h3>Monthly Maintenance</h3>
+        <div class="price">About $300/mo</div>
+        <p>Think of me as your website's IT person. Send me any questions or changes you want made, and if something goes wrong, I'll fix it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include "niche-faq.njk" %}
+
+{#- The service and its prices, for search engines and AI tools. Keep in step with the price cards above and /services. -#}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Squarespace web design",
+  "serviceType": "Squarespace website design",
+  "description": description,
+  "url": site.url + canonicalPath,
+  "provider": { "@id": site.url + "/#business" },
+  "areaServed": [{ "@type": "AdministrativeArea", "name": "Monterey County, CA" }, { "@type": "Place", "name": "San Francisco Bay Area, CA" }, { "@type": "Country", "name": "United States" }],
+  "offers": [
+    { "@type": "Offer", "name": "Website-in-a-Day", "description": "A 1 to 5 page Squarespace website, built in one day.", "url": site.url + "/website-in-a-day", "price": "1500", "priceCurrency": "USD" },
+    { "@type": "Offer", "name": "Custom Website", "description": "A custom website of 5+ pages, live in about 3 to 4 weeks.", "priceSpecification": { "@type": "PriceSpecification", "minPrice": "3000", "priceCurrency": "USD" } },
+    { "@type": "Offer", "name": "Hourly Help", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "150", "priceCurrency": "USD", "unitCode": "HUR", "unitText": "hour" } }
+  ]
+} | dump | safe }}</script>
+
+{% include "niche-cta.njk" %}
