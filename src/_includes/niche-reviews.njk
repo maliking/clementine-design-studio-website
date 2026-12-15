@@ -1,0 +1,25 @@
+{#- Client quotes for the industry pages (12/15, Mali: "Client quotes on your own law and therapist pages").
+    Reads `reviews` from the page's front matter: `heading` (may hold one <em>), then `feature` and `list`,
+    each with `head` (the pulled sentence), `body` (the rest) and `who` (project type only, no names or initials).
+    Every quote is copied word for word from the 99designs profile; don't reword them. -#}
+<section class="band dark reviews niche-reviews" id="reviews">
+  <div class="wrap">
+    <div class="eyebrow">Kind words from clients</div>
+    <h2>{{ reviews.heading | safe }}</h2>
+    <p class="rev-meta"><span class="rev-stars" aria-label="5 out of 5 stars">★★★★★</span> 5.0 from 100+ reviews <a href="https://99designs.com/profiles/clementinedesignstudio/about" target="_blank" rel="noopener">Read All Reviews <svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="sr-only"> (opens in a new tab)</span></a></p>
+    <div class="rev-grid">
+      <div class="rev-feature">
+        <p class="rev-big">“{{ reviews.feature.head }}”</p>
+        {%- if reviews.feature.body %}
+        <p>{{ reviews.feature.body }}</p>
+        {%- endif %}
+        <p class="rev-who">{{ reviews.feature.who }}</p>
+      </div>
+      <ul class="rev-list">
+        {%- for r in reviews.list %}
+        <li><p class="rev-head">“{{ r.head }}”</p>{% if r.body %}<p>{{ r.body }}</p>{% endif %}<p class="rev-who">{{ r.who }}</p></li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
