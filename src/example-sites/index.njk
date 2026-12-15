@@ -27,6 +27,7 @@ permalink: /example-sites/
       <button type="button" aria-pressed="false" data-filter="{{ g.key }}">{{ g.label }}</button>
       {%- endfor %}
     </div>
+    <h2 class="sr-only">All projects</h2>
     <ul class="pf-grid" id="pf-grid">
       {%- set pfHref = "" %}
       {%- for p in portfolio.projects %}{% if not p.unlisted %}

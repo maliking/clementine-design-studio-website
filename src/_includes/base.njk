@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ title }} | {{ site.name }}</title>
+{#- Page titles (12/15): Google cuts titles off at about 60 characters and already shows the site name above each result,
+    so pages (not blog posts) whose title plus " | Clementine Design Studio" runs past 60 drop the name. Blog posts keep it. -#}
+{%- set fullTitle = title ~ " | " ~ site.name %}
+<title>{% if not postMeta and (fullTitle | length) > 60 %}{{ title }}{% else %}{{ fullTitle }}{% endif %}</title>
 {% if description %}<meta name="description" content="{{ description }}">{% endif %}
 {% if preview %}<meta name="robots" content="noindex, nofollow">{% elif noindex %}<meta name="robots" content="noindex">{% endif %}
 <link rel="canonical" href="{{ site.url }}{{ canonicalPath or (page.url | replace('/index.html', '')) }}">
@@ -50,8 +53,14 @@
 {#- Google Analytics 4 (property "Clementine", hello@maliking.com). Live site only, so previews don't count as visits. Added 11/26.
     Lead tracking: "generate_lead" fires when the contact form's thank-you page opens, and when someone books on the Calendly
     widget on /consultation. Both are marked as key events in GA. -#}
-<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.gaId }}"></script>
 <script>
+  {#- Speed (12/15 audit): the Google Analytics script loads once the page has finished loading, so it doesn't slow the
+      first paint on phones. gtag() calls made before then wait in dataLayer and are sent as soon as it loads. -#}
+  window.addEventListener('load', function () {
+    var g = document.createElement('script'); g.async = true;
+    g.src = 'https://www.googletagmanager.com/gtag/js?id={{ site.gaId }}';
+    document.head.appendChild(g);
+  });
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
