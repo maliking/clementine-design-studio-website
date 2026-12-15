@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ title }} | {{ site.name }}</title>
+{#- Page titles (12/15): Google cuts titles off at about 60 characters and already shows the site name above each result,
+    so pages (not blog posts) whose title plus " | Clementine Design Studio" runs past 60 drop the name. Blog posts keep it. -#}
+{%- set fullTitle = title ~ " | " ~ site.name %}
+<title>{% if not postMeta and (fullTitle | length) > 60 %}{{ title }}{% else %}{{ fullTitle }}{% endif %}</title>
 {% if description %}<meta name="description" content="{{ description }}">{% endif %}
 {% if preview %}<meta name="robots" content="noindex, nofollow">{% elif noindex %}<meta name="robots" content="noindex">{% endif %}
 <link rel="canonical" href="{{ site.url }}{{ canonicalPath or (page.url | replace('/index.html', '')) }}">
