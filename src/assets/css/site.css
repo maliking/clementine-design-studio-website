@@ -302,7 +302,7 @@ h1 em, h2 em { white-space: nowrap; }
 .foot-bottom .social a:hover { color: var(--accent-ink); text-decoration: none; }
 .social svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .social svg .dot { fill: currentColor; stroke: none; }
-.site-footer .disc { margin-top: 14px; max-width: 60em; font-size: 13px; line-height: 1.6; color: var(--muted); opacity: .85; }
+.site-footer .disc { margin-top: 14px; max-width: 60em; font-size: 13px; line-height: 1.6; color: var(--muted); }
 
 /* ---------- Phone ---------- */
 /* Phones and narrow tablets (also wide phones in landscape and foldables). */

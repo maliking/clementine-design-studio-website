@@ -250,3 +250,17 @@
   .scroll-hint .sh-btn.prev { left: -6px; }
   .scroll-hint .sh-btn.next { right: -6px; }
 }
+
+/* Headings moved up a level so the outline doesn't skip (12/15 audit), kept at their old look. */
+.post-body h2.as-h3 { font-size: 29px; line-height: 1.18; margin-top: 44px; }
+.post-body h2.as-h4, .post-body h3.as-h4 { font-size: 24px; line-height: 1.2; margin-top: 36px; margin-bottom: 1.33em; }
+.post-body.legal h2.as-h4 { font-size: 24px; }
+.post-body h2.as-h3 em, .post-body h2.as-h4 em { white-space: normal; }
+.post-body .note-box h2.as-h3:first-child, .post-body .note-box h2.as-h4:first-child, .post-body .note-box h3.as-h4:first-child { margin-top: 0; }
+.post-body :is(h2, h3, h4) + :is(h2.as-h3, h2.as-h4, h3.as-h4) { margin-top: 12px; }
+.card-pair h3.as-h4 { font-size: 27px; line-height: 1.22; margin: 1.33em 0 16px; }
+@media (max-width: 900px) {
+  .post-body h2.as-h3, .post-body :is(h2, h3, h4) + h2.as-h3 { font-size: 25px; margin-top: 36px; text-wrap: wrap; }
+  .post-body h2.as-h4, .post-body h3.as-h4 { font-size: 21px; text-wrap: wrap; }
+  .card-pair h3.as-h4 { font-size: 23px; }
+}
