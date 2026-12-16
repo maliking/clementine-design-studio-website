@@ -14,6 +14,19 @@ permalink: /consultation/
     <div class="calendly-inline-widget cal-box" data-url="https://calendly.com/clementinedesignstudio/free-20-minute-zoom-consultation?primary_color=4e7d2b"></div>
   </div>
 </section>
+{#- Lead source (12/16): adds where the visitor came from (saved by base.njk) to the Calendly link as UTM tags, before
+    Calendly's script reads it, so each booking shows its source in Calendly. Calendly only keeps these 5 UTM tags. -#}
+<script>
+(function () {
+  try {
+    var box = document.querySelector('.calendly-inline-widget'), src = JSON.parse(localStorage.getItem('leadSource') || '{}');
+    if (!box) return;
+    var url = new URL(box.getAttribute('data-url'));
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function (k) { if (src[k]) url.searchParams.set(k, src[k]); });
+    box.setAttribute('data-url', url.toString());
+  } catch (e) {}
+})();
+</script>
 <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 
 <section class="band how">
