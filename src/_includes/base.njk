@@ -49,6 +49,35 @@
 <link rel="stylesheet" href="/assets/css/site.css">
 {% if extraCss %}<link rel="stylesheet" href="/assets/css/{{ extraCss }}">{% endif %}
 <link rel="stylesheet" href="/assets/css/green-tops.css">
+{#- Lead source (12/16): remembers where this visitor came from (UTM tags in the link, or the site that sent them:
+    Google, ChatGPT, Instagram...) so the Calendly booking on /consultation can carry it. Calendly saves it with the booking
+    (click the meeting in Calendly to see its UTM values). Only the most recent outside source is kept; clicks between my own
+    pages don't change it. Stored in this browser only, nothing is sent anywhere until someone books. -#}
+<script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search), keys = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
+    var src = {}, tagged = false;
+    keys.forEach(function (k) { var v = q.get(k); if (v) { src[k] = v.slice(0, 200); tagged = true; } });
+    var ref = '';
+    try { ref = document.referrer ? new URL(document.referrer).hostname.replace(/^(www|l|lm|m)\./, '') : ''; } catch (e) {}
+    var outside = ref && ref !== location.hostname.replace(/^www\./, '') && !/(^|\.)calendly\.com$/.test(ref);
+    if (!tagged && outside) {
+      var medium = 'referral';
+      if (/(^|\.)(chatgpt\.com|chat\.openai\.com|perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.com|claude\.ai)$/.test(ref)) medium = 'ai';
+      else if (/(^|\.)(google\.[a-z.]+|bing\.com|duckduckgo\.com|yahoo\.com|ecosia\.org|search\.brave\.com)$/.test(ref)) medium = 'organic';
+      else if (/(^|\.)(instagram\.com|facebook\.com|linkedin\.com|lnkd\.in|t\.co|x\.com|pinterest\.com|youtube\.com|threads\.net|reddit\.com)$/.test(ref)) medium = 'social';
+      src = { utm_source: ref, utm_medium: medium };
+    }
+    if (tagged || outside) {
+      src.utm_content = src.utm_content || location.pathname;
+      localStorage.setItem('leadSource', JSON.stringify(src));
+    } else if (!localStorage.getItem('leadSource')) {
+      localStorage.setItem('leadSource', JSON.stringify({ utm_source: 'direct', utm_medium: 'none', utm_content: location.pathname }));
+    }
+  } catch (e) {}
+})();
+</script>
 {% if not preview %}
 {#- Google Analytics 4 (property "Clementine", hello@maliking.com). Live site only, so previews don't count as visits. Added 11/26.
     Lead tracking: "generate_lead" fires when the contact form's thank-you page opens, and when someone books on the Calendly
