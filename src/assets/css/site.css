@@ -310,6 +310,7 @@ h1 em, h2 em { white-space: nowrap; }
   body { font-size: 17px; }
   :root { --h1: 40px; --h2: 32px; --h3: 23px; }
   h1 em, h2 em { white-space: normal; }
+  .home-hero h1 em { white-space: nowrap; } /* keeps "small businesses" together on phones (12/16) */
   h2 { text-wrap: balance; }
   .wrap { padding: 0 22px; }
   .band { padding: 64px 0; }
