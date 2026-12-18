@@ -42,7 +42,7 @@ faqs:
     all say to secure ownership first (domain, website owner role, email, Google profile), then hire a Squarespace expert or
     "website rescue" help. So this page leads with that account check, then Monthly Maintenance.
     Monthly Maintenance terms are Mali's own (12/11): keep them in step with /monthly-plans, org-schema and llms.txt.
-    Honest on dental: no dental takeover work or results are claimed. Review quotes are copied word for word from the law,
+    Dental: Honest Family Dental (Austin) is a website Mali built (Mali 12/18: "honest dental. For my portfolio on that page"); no dental takeover work or results are claimed. Review quotes are copied word for word from the law,
     hire-a-squarespace-expert and therapist pages, which copied them from 99designs.
     Google profile ownership: the owner has 3 days to answer a request, then the requester may be able to claim it
     (support.google.com/business/answer/4566671, checked 12/18). -#}
@@ -119,14 +119,30 @@ faqs:
       <div class="eyebrow">Law firms and dental offices</div>
       <h2>What I keep up to date for your <em>practice</em></h2>
     </div>
-    <div class="tips">
-      <div class="tip">
-        <h3>For law firms</h3>
-        <p>Practice area pages, attorney bios, your disclaimer page and the note on your contact form. I've built websites for law firms, and the legal wording always comes from you.</p>
+    <div class="tips practice-cols">
+      <div class="practice">
+        <ul class="pf-one">
+          {%- for p in portfolio.projects %}{% if p.slug == "cooc-associates" %}
+          {%- set pfHref = "" %}
+          {% include "pf-card.njk" %}
+          {%- endif %}{% endfor %}
+        </ul>
+        <div class="tip">
+          <h3>For law firms</h3>
+          <p>Practice area pages, attorney bios, your disclaimer page and the note on your contact form. I built the Cooc &amp; Associates site above, and the legal wording always comes from you.</p>
+        </div>
       </div>
-      <div class="tip">
-        <h3>For dental offices</h3>
-        <p>Your hours, insurance info, team bios and the button patients use to book. Patient health details stay off the website's regular forms, since Squarespace forms aren't made for them.</p>
+      <div class="practice">
+        <ul class="pf-one">
+          {%- for p in portfolio.projects %}{% if p.slug == "honest-family-dental" %}
+          {%- set pfHref = "" %}
+          {% include "pf-card.njk" %}
+          {%- endif %}{% endfor %}
+        </ul>
+        <div class="tip">
+          <h3>For dental offices</h3>
+          <p>Your hours, insurance info, team bios and the button patients use to book. I built the Honest Family Dental site above, and patient health details stay off the regular website forms.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -144,6 +160,8 @@ faqs:
     </div>
   </div>
 </section>
+
+{% include "pf-viewer.njk" %}
 
 {% include "niche-reviews.njk" %}
 
@@ -178,4 +196,8 @@ faqs:
   .band.tint .sense { background: var(--card); border: 1px solid var(--line); }
   /* The two practice cards have no number badge, so the heading starts at the top. */
   #practices .tips { margin-top: 48px; }
+  /* Each practice card sits under the site I built for that kind of practice. */
+  .practice { display: grid; gap: 20px; align-content: start; }
+  .practice .pf-one { list-style: none; margin: 0; padding: 0; }
+  .practice .tip { height: 100%; }
 </style>
