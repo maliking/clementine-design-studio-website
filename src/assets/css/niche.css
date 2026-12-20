@@ -110,3 +110,26 @@
   .faq-q summary { padding: 20px 0; gap: 18px; }
   .faq-q p { padding: 0 0 24px; }
 }
+
+/* Ideal-client pages (12/20): /new-practice-setup, /marketing-agency-alternative, /hire-someone-for-marketing.
+   Same parts as /website-takeover (its own copies of these rules stay in that page). */
+.two-p p { font-size: 18px; }
+.two-p p + p { margin-top: 18px; }
+.niche-list > div > .two-p { margin-top: 4px; }
+.two-p a, .tip a { box-shadow: 0 1px 0 var(--accent); }
+/* On a linen band the linen box disappears, so the list sits on a white card instead. */
+.sense.on-card { background: var(--card); border: 1px solid var(--line); }
+/* A list with no intro line starts at the top padding, so the box is evenly padded. */
+.niche-list .sense > .checks:first-child { margin-top: 0; }
+.niche-plans-head .lead { max-width: 40em; }
+/* Two practice cards, each under the site I built for that kind of practice. */
+#practices .tips.practice-cols { margin-top: 48px; }
+.practice { display: grid; gap: 20px; align-content: start; }
+.practice .pf-one { list-style: none; margin: 0; padding: 0; }
+.practice .tip { height: 100%; }
+/* Side-by-side cards match: both text cards stretch to the taller one. */
+.practice-cols.eq .practice { grid-template-rows: auto 1fr; }
+/* Numbered questions: green number circles the same size as the check circles. */
+.qlist { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; counter-reset: q; }
+.qlist li { position: relative; padding-left: 38px; counter-increment: q; }
+.qlist li::before { content: counter(q); position: absolute; left: 0; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--green); color: #fff; font-size: 13px; font-weight: 600; line-height: 24px; text-align: center; }
