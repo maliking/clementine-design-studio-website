@@ -6,6 +6,27 @@ export default function (eleventyConfig) {
   eleventyConfig.addGlobalData("year", () => new Date().getFullYear());
   // While the site is only a preview, every page asks search engines not to list it.
   eleventyConfig.addGlobalData("preview", () => process.env.SITE_LIVE !== "true");
+  // Blog categories (12/25). Names and closing boxes are in src/_data/blogCategories.json; each post names its `category` in blogPosts.json.
+  eleventyConfig.addFilter("categoryLabel", (key, groups) => {
+    if (!key) return "";
+    const group = groups.find((g) => g.key === key);
+    if (!group) throw new Error(`Unknown blog category "${key}"`);
+    return group.label;
+  });
+  // Three related posts: the ones a post lists in `related`, or the next three in its category. The list wraps around, so older posts get links too.
+  eleventyConfig.addFilter("relatedPosts", (post, posts) => {
+    if (post.related) {
+      return post.related.map((slug) => {
+        const match = posts.find((p) => p.slug === slug);
+        if (!match) throw new Error(`Unknown related post "${slug}" in "${post.slug}"`);
+        return match;
+      });
+    }
+    if (!post.category) return [];
+    const same = posts.filter((p) => p.category === post.category);
+    const at = same.findIndex((p) => p.slug === post.slug);
+    return [...same.slice(at + 1), ...same.slice(0, at)].slice(0, 3);
+  });
   // These five pages live at folder addresses ending in "/" (like /about/). Links written without the "/" made every click
   // go through a redirect, and kept pointing Google at the old Squarespace addresses. This adds the "/" to every such link. Added 11/26.
   eleventyConfig.addTransform("slash-links", function (content) {

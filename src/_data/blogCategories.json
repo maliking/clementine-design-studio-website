@@ -1,0 +1,70 @@
+{
+  "groups": [
+    { "key": "marketing", "label": "Marketing" },
+    { "key": "website-costs", "label": "Website Costs & Hiring" },
+    { "key": "online-stores", "label": "Online Stores" },
+    { "key": "squarespace-tips", "label": "Squarespace Tips" }
+  ],
+  "closing": {
+    "marketing": {
+      "heading": "Want to hand off your <em>marketing?</em>",
+      "text": "I can take care of your website, SEO, Google Ads and email newsletters, month to month.",
+      "link": "See monthly plans",
+      "url": "/monthly-plans"
+    },
+    "executive": {
+      "heading": "Want one person to run your <em>marketing?</em>",
+      "text": "I make the plan and do the work myself: your website, SEO, ads, social media and email.",
+      "link": "See Clementine Executive",
+      "url": "/executive"
+    },
+    "ads-therapists": {
+      "heading": "Want help with your <em>Google Ads?</em>",
+      "text": "I set up and manage Google Ads for therapists and private practices.",
+      "link": "See Google Ads for therapists",
+      "url": "/google-ads-for-therapists"
+    },
+    "ads-dentists": {
+      "heading": "Want help with your <em>Google Ads?</em>",
+      "text": "I set up and manage Google Ads for dentists and dental practices.",
+      "link": "See Google Ads for dentists",
+      "url": "/google-ads-for-dentists"
+    },
+    "website-costs": {
+      "heading": "Want a price for your <em>website?</em>",
+      "text": "Tell me what you need on a free 20-minute call, and I'll send you a quote with exact prices.",
+      "link": "See packages and prices",
+      "url": "/hire-a-squarespace-expert"
+    },
+    "online-stores": {
+      "heading": "Want help with your online <em>store?</em>",
+      "text": "I can set up a new store for you, or work on the one you already have.",
+      "link": "See how I help with stores",
+      "url": "/services/#q-sell"
+    },
+    "squarespace-tips": {
+      "heading": "Want me to do it <em>for you?</em>",
+      "text": "I can make the changes on your Squarespace site. Hourly Help is $150 an hour.",
+      "link": "See Hourly Help",
+      "url": "/services/#s-update"
+    },
+    "maintenance": {
+      "heading": "Want help with your website <em>every month?</em>",
+      "text": "Monthly Maintenance is $300 a month for up to 2 hours of changes, and you can cancel anytime.",
+      "link": "See monthly plans",
+      "url": "/monthly-plans"
+    },
+    "therapist-websites": {
+      "heading": "Want a website for your <em>practice?</em>",
+      "text": "I design and build websites for therapists and group practices.",
+      "link": "See therapist websites",
+      "url": "/private-practice-therapist-websites"
+    },
+    "takeover": {
+      "heading": "Did your web person <em>stop answering?</em>",
+      "text": "I'll help you get your domain, website and email back in your name. Then I can take care of the site for you.",
+      "link": "See website takeover",
+      "url": "/website-takeover"
+    }
+  }
+}
