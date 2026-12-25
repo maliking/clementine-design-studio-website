@@ -1,0 +1,228 @@
+---
+layout: base.njk
+title: "Dental Website Design for Small Practices"
+description: "Website design for dentists, with prices listed. Website-in-a-Day $1,500, custom from $3,000. I can also take care of your site for you for $300 a month."
+extraCss: niche.css
+permalink: /dental-website-design.html
+canonicalPath: /dental-website-design
+lastmod: "2026-12-25"
+ctaHeading: "Want to talk about your practice's <em>website?</em>"
+monthly:
+  heading: "Can one person handle your website <em>and marketing?</em>"
+  who: "small practices"
+  note: "I can also do the one-time setup of your Google Business Profile, so your hours and booking link match your website. If you're comparing companies, here's <a href=\"/blog/how-to-choose-a-dental-seo-company\">how to choose a dental SEO or Google Ads company</a>."
+related:
+  heading: "Is one of these <em>you?</em>"
+  cards: [newPractice, takeover, adsDentists]
+faqs:
+  - q: "How much does a dental website cost?"
+    a: "With me, a <a href=\"/website-in-a-day\">Website-in-a-Day</a> is $1,500 for 1 to 5 pages, and a Custom Website starts at $3,000 for 5+ pages. Most practices that want a page for each treatment need a Custom Website. Your website platform's plan is paid to them, separate from my fee."
+  - q: "Can you take care of the website for me after it's live?"
+    a: "Yes. <a href=\"/monthly-plans\">Monthly Maintenance</a> is $300 a month and includes up to 2 hours of changes. Send me what you need, like new hours or a new hygienist's bio, and most changes are done within 1 business day. I also check the whole site every month. It's month to month, so you can cancel anytime."
+  - q: "Will I own my website?"
+    a: "Yes. Your domain, website and accounts are in your name, so they stay with you if we ever stop working together."
+  - q: "Can patients book appointments online?"
+    a: "Yes. I can link the booking buttons on your site to the booking system your office already uses. If you don't have one yet, I can help you set one up."
+  - q: "Will my website be HIPAA compliant?"
+    a: "I can't promise that, because HIPAA covers how your whole practice handles patient information, not only your website. I keep website forms to contact details and send patients to your booking system or patient portal for anything about their health. I'm not a HIPAA consultant, so the final decisions about privacy are yours."
+  - q: "Do I need a separate page for each treatment?"
+    a: "It helps for the treatments you want to be known for. When someone searches for dental implants, Google looks for a page about exactly that. Smaller treatments can share a page."
+  - q: "Will my practice show up on Google?"
+    a: "SEO setup is included with your website, so Google can tell what you offer and where you are. Nobody can promise you a certain spot, and it usually takes a few months. If you want me to keep working on it, SEO is from $400 a month, with no setup fee when I build your website."
+  - q: "Which website platforms do you work with?"
+    a: "Squarespace, Shopify and WordPress. A Website-in-a-Day is built on Squarespace. If your site is on a dental company's own system, I can build you a new one on a platform where the account is yours."
+  - q: "Can you redesign the website my practice already has?"
+    a: "Yes. A redesign works the same way as a new site: a Website-in-a-Day for up to 5 pages, or a Custom Website for 5+ pages. For smaller changes, Hourly Help is $150/hr."
+  - q: "How long does it take?"
+    a: "A Website-in-a-Day is up in one day, once your text and photos are ready. A Custom Website takes about 3 to 4 weeks."
+  - q: "Do you work with practices outside California?"
+    a: "Yes. I'm based in Monterey, California, and I work with practices all over the US over Zoom."
+---
+{#- Industry page for dentists who need a website (12/25, Mali's go-ahead for the plan). Same parts as the law firm and therapist pages.
+    Targets "dental website design" / "dentist website design" (480 US searches a month, OpenSEO 12/25), "website design for dentists" (90),
+    "dental practice website design" (50) and "dental office website design" (40).
+    "dental seo company" belongs to /blog/how-to-choose-a-dental-seo-company and "google ads for dentists" to /google-ads-for-dentists:
+    keep those words out of this page's title and headings so the pages don't compete.
+    Honest Family Dental is a WEBSITE Mali built: no dental SEO or ads results. No dental reviews yet (Mali 12/25).
+    Google Business Profile: one-time setup only, never part of the monthly SEO plan (Mali 12/25).
+    HIPAA: never call a website HIPAA compliant. Squarespace says its form blocks can't be used for it (support.squarespace.com 206566737).
+    Prices and the two website cards match /services. Change them there first, then here. -#}
+<section class="hero svc-top top-band band-only">
+  <div class="wrap svc-top-grid">
+    <div class="svc-top-head">
+      <div class="eyebrow">Dental website design</div>
+      <h1>Website design for <em>dentists</em> and small dental&nbsp;practices</h1>
+    </div>
+    <div class="svc-top-text hero-text">
+      <p class="lead">I build your website, and I can take care of it for you after it's live. Patients can see which treatments you offer and which insurance you take, then book an appointment.</p>
+      <div class="meet">
+        <img src="/assets/img/headshot-orange-240.jpg" alt="Mali King" width="68" height="68">
+        <p>I'm Mali King, a Squarespace Circle Platinum Partner. I've built more than 350 websites, including the dental practice site below.</p>
+      </div>
+      <p class="direct">You'll work directly with me.</p>
+      <div class="cta-row">
+        <a class="btn" href="{{ site.consultUrl }}">Book a Free Consultation</a>
+        <span class="small">Free 20-minute Zoom call</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include "trust.njk" %}
+
+<section class="band tint" id="work">
+  <div class="wrap niche-work small">
+    <h2 class="sr-only">A dental website I built</h2>
+    <ul class="pf-one">
+      {%- for p in portfolio.projects %}{% if p.slug == "honest-family-dental" %}
+      {%- set pfHref = "" %}
+      {% include "pf-card.njk" %}
+      {%- endif %}{% endfor %}
+    </ul>
+    <div class="niche-work-text">
+      <div class="eyebrow">From my portfolio</div>
+      <h2>A website for a <em>dental</em> practice</h2>
+      <p>Honest Family Dental is a family dental practice in Austin, Texas.</p>
+      <p class="list-intro">What patients can find on the site:</p>
+      <ul class="checks sm">
+        <li>A “Book An Appointment” button at the top of the page</li>
+        <li>Membership plans, with the price and what's included</li>
+        <li>Reviews from other patients</li>
+        <li>The office's hours, phone number, address and a map</li>
+      </ul>
+      <p class="more"><a href="#honest-family-dental" data-pf="honest-family-dental">See the whole site</a></p>
+    </div>
+  </div>
+</section>
+
+{% include "pf-viewer.njk" %}
+
+<section class="band" id="included">
+  <div class="wrap niche-list">
+    <div>
+      <div class="eyebrow">What's included</div>
+      <h2>What a dental website <em>needs</em></h2>
+      <p class="lead">When people look for a new dentist, they want to know what you do, whether you take their insurance and how to book.</p>
+    </div>
+    <div class="sense">
+      <p class="list-intro">Here's what I set up:</p>
+      <ul class="checks">
+        <li>Pages for your treatments, like implants, clear aligners or whitening</li>
+        <li>Bios and photos of your dentists and team</li>
+        <li>Your insurance info and any membership plans, easy to find</li>
+        <li>Your hours, address and a phone number people can tap to call</li>
+        <li>A clear button to book an appointment</li>
+        <li>A site that works well on phones</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band tint" id="prices">
+  <div class="wrap">
+    <div class="niche-plans-head">
+      <div class="eyebrow">Prices</div>
+      <h2>Two ways to get your <em>website</em></h2>
+      <p class="lead">Both use your logo and brand colors. After your site is live, I can take care of it for you, or you can update it yourself.</p>
+    </div>
+    <div class="plans niche-plans">
+      <div class="plan">
+        <div class="plan-top">
+          <h3>Website-in-a-Day</h3>
+          <div class="plan-meta"><span class="price">$1,500</span><span class="pages">1 to 5 pages</span></div>
+        </div>
+        <p class="best"><b>Best for:</b> a new or small practice that needs a simple site</p>
+        <ul class="checks sm">
+          <li>Site up in one day</li>
+          <li>Built on Squarespace</li>
+          <li>A design made for your practice, using your logo and brand colors</li>
+          <li>Changes you ask for, until the end of the day</li>
+          <li>SEO setup included</li>
+          <li>A training call so you can make edits yourself</li>
+        </ul>
+        <p class="after">You'll need your text and photos ready before the build day. You can add more pages later.</p>
+      </div>
+      <div class="plan">
+        <div class="plan-top">
+          <h3>Custom Website</h3>
+          <div class="plan-meta"><span class="price">From $3,000</span><span class="pages">5+ pages</span></div>
+        </div>
+        <p class="best"><b>Best for:</b> a practice that wants a page for each treatment</p>
+        <ul class="checks sm">
+          <li>Site up in about 3 to 4 weeks</li>
+          <li>Built on Squarespace, Shopify or WordPress</li>
+          <li>A design made for your practice, using your logo and brand colors</li>
+          <li>A newsletter, if you need one</li>
+          <li>3 rounds of revisions</li>
+          <li>SEO setup included</li>
+          <li>A training call so you can make edits yourself</li>
+        </ul>
+        <p class="after">Need your site in more than one language? I can set that up too.</p>
+      </div>
+    </div>
+    <div class="niche-updates">
+      <div class="ucard">
+        <h3>Monthly Maintenance</h3>
+        <div class="price">$300/mo</div>
+        <p>I take care of your website for you. Send me your changes, and if something goes wrong, I'll fix it.</p>
+      </div>
+      <div class="ucard">
+        <h3>Already have a site? Hourly Help</h3>
+        <div class="price">$150/hr</div>
+        <p>A page for a new treatment, updated insurance info, booking problems or a cleaner layout.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="privacy">
+  <div class="wrap">
+    <div class="niche-plans-head">
+      <div class="eyebrow">Booking and forms</div>
+      <h2>How I handle booking and patient <em>privacy</em></h2>
+    </div>
+    <div class="tips three niche-links">
+      <div class="tip">
+        <h3>Booking</h3>
+        <p>You can keep the booking system your office already uses. I link the buttons on your website to it, so your front desk doesn't have to learn anything new.</p>
+      </div>
+      <div class="tip">
+        <h3>Contact forms</h3>
+        <p>I keep these to contact details, like a name and phone number. Squarespace says its regular forms can't be part of a HIPAA-compliant setup.</p>
+      </div>
+      <div class="tip">
+        <h3>Health information</h3>
+        <p>Health history and intake forms stay in your patient portal or office software. I'm not a HIPAA consultant, so the final decisions about privacy are yours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- set monthlyTint = true %}
+{% include "niche-monthly.njk" %}
+
+{%- set relatedTint = false %}
+{% include "niche-links.njk" %}
+
+{% include "niche-faq.njk" %}
+
+{#- The service and its prices, for search engines and AI tools. Keep in step with the price cards above and /services. -#}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Website design for dentists and small dental practices",
+  "serviceType": "Dental website design",
+  "description": description,
+  "url": site.url + canonicalPath,
+  "provider": { "@id": site.url + "/#business" },
+  "audience": { "@type": "BusinessAudience", "name": "Dentists and small dental practices" },
+  "areaServed": { "@type": "Country", "name": "United States" },
+  "offers": [
+    { "@type": "Offer", "name": "Website-in-a-Day", "description": "A 1 to 5 page Squarespace website, built in one day.", "url": site.url + "/website-in-a-day", "price": "1500", "priceCurrency": "USD" },
+    { "@type": "Offer", "name": "Custom Website", "description": "A custom website of 5+ pages, live in about 3 to 4 weeks.", "priceSpecification": { "@type": "PriceSpecification", "minPrice": "3000", "priceCurrency": "USD" } },
+    { "@type": "Offer", "name": "Monthly Maintenance", "description": "Up to 2 hours of changes a month, a monthly check of the whole site and fixes if something goes wrong.", "url": site.url + "/monthly-plans", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "300", "priceCurrency": "USD", "unitCode": "MON", "unitText": "month" } },
+    { "@type": "Offer", "name": "Hourly Help", "description": "Updates, new pages and layout changes on an existing website.", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "150", "priceCurrency": "USD", "unitCode": "HUR", "unitText": "hour" } }
+  ]
+} | dump | safe }}</script>
+
+{% include "niche-cta.njk" %}
