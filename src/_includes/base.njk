@@ -107,6 +107,25 @@
 <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('m'),on=q===null?['reveal','hover','pin','layer','depth']:q.split(','),r=matchMedia('(prefers-reduced-motion: reduce)').matches;on.forEach(function(k){if(k&&(k==='hover'||!r))d.classList.add('m-'+k)})})();</script>
 </head>
 <body>
+{%- if execHeader %}
+{#- Clementine Executive only (Mali 12/24): its own logo and jump links, without the studio menu. The page itself lists them in `execNav`. -#}
+<header class="site-header exec-header">
+  <a class="logo" href="#top"><img src="/assets/img/logo-executive-light.svg?v=2" alt="Clementine Executive" width="588" height="61"></a>
+  <nav class="nav" aria-label="On this page">
+    {%- for item in execNav %}<a href="{{ item.url }}">{{ item.label }}</a>{% endfor -%}
+  </nav>
+  <a class="btn btn-head" href="#book">Book a Call</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu"><span></span></button>
+</header>
+<div class="mobile-menu exec-menu" id="mobile-menu" aria-label="Menu" inert>
+  <nav class="mm-links" aria-label="On this page">
+    {%- for item in execNav %}<a href="{{ item.url }}" style="--i: {{ loop.index }}"><span class="mm-label">{{ item.label }}</span></a>{% endfor %}
+  </nav>
+  <div class="mm-foot" style="--i: {{ execNav.length + 1 }}">
+    <a class="btn" href="#book">Book a Call</a>
+  </div>
+</div>
+{%- else %}
 
 <header class="site-header">
   <a class="logo" href="/"><img src="/assets/img/logo-light.svg" alt="{{ site.name }}" width="378" height="89"></a>
@@ -126,6 +145,7 @@
     <img class="mm-badge" src="/assets/img/squarespace-circle-platinum-2026.webp" alt="Squarespace Circle Platinum Partner 2026" width="640" height="219" loading="lazy">
   </div>
 </div>
+{%- endif %}
 
 <main>
 {{ content | safe }}
@@ -199,6 +219,10 @@
       var max = document.documentElement.scrollHeight - window.innerHeight;
       var bar = document.querySelector('.svc-nav');
       var off = bar && id !== 'help' ? bar.offsetHeight + 24 : 0;
+      {%- if execHeader %}
+      {#- Land just under the sticky header, a little into the section's own space on computers. #}
+      off = id === 'top' ? 200 : document.querySelector('.exec-header').offsetHeight - (window.innerWidth > 900 ? 44 : 0);
+      {%- endif %}
       var end = Math.min(max, Math.max(0, target.getBoundingClientRect().top + start - off));
       var done = function () {
         history.pushState(null, '', '#' + id);
