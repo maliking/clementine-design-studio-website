@@ -47,6 +47,24 @@
       "text": "I can make the changes on your Squarespace site. Hourly Help is $150 an hour.",
       "link": "See Hourly Help",
       "url": "/services/#s-update"
+    },
+    "maintenance": {
+      "heading": "Want help with your website <em>every month?</em>",
+      "text": "Monthly Maintenance is $300 a month for up to 2 hours of changes, and you can cancel anytime.",
+      "link": "See monthly plans",
+      "url": "/monthly-plans"
+    },
+    "therapist-websites": {
+      "heading": "Want a website for your <em>practice?</em>",
+      "text": "I design and build websites for therapists and group practices.",
+      "link": "See therapist websites",
+      "url": "/private-practice-therapist-websites"
+    },
+    "takeover": {
+      "heading": "Did your web person <em>stop answering?</em>",
+      "text": "I'll help you get your domain, website and email back in your name. Then I can take care of the site for you.",
+      "link": "See website takeover",
+      "url": "/website-takeover"
     }
   }
 }
