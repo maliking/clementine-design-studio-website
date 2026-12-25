@@ -30,7 +30,7 @@ canonicalPath: /blog
     <p class="sr-only" id="post-count" role="status"></p>
     <a class="post-lead" href="{{ lead.url }}">
       <div class="lead-shot">
-        <div class="lead-frame"><span class="lead-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="{{ lead.image }}" alt="" fetchpriority="high" decoding="async"></div>
+        <div class="lead-frame">{% if not lead.photo %}<span class="lead-bar" aria-hidden="true"><i></i><i></i><i></i></span>{% endif %}<img src="{{ lead.photo or lead.image }}" alt="" fetchpriority="high" decoding="async"></div>
       </div>
       <div class="post-text">
         <p class="lead-label">Newest post</p>
