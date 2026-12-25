@@ -21,6 +21,13 @@ canonicalPath: /blog
 
 <section class="posts-page">
   <div class="wrap">
+    <div class="pf-filters" id="post-filters" role="group" aria-label="Show posts by topic">
+      <button type="button" aria-pressed="true" data-filter="all">All</button>
+      {%- for g in blogCategories.groups %}
+      <button type="button" aria-pressed="false" data-filter="{{ g.key }}">{{ g.label }}</button>
+      {%- endfor %}
+    </div>
+    <p class="sr-only" id="post-count" role="status"></p>
     <a class="post-lead" href="{{ lead.url }}">
       <div class="lead-shot">
         <div class="lead-frame"><span class="lead-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="{{ lead.image }}" alt="" fetchpriority="high" decoding="async"></div>
@@ -29,15 +36,73 @@ canonicalPath: /blog
         <p class="lead-label">Newest post</p>
         <h2>{{ lead.title }}</h2>
         <p class="post-sum">{{ lead.summary }}</p>
-        <p class="lead-foot"><span class="lead-btn">Read post <span aria-hidden="true">→</span></span><time datetime="{{ lead.date }}">{{ lead.dateLabel }}</time></p>
+        <p class="lead-foot"><span class="lead-btn">Read post <span aria-hidden="true">→</span></span><span><time datetime="{{ lead.date }}">{{ lead.dateLabel }}</time>{% if lead.category %} · {{ lead.category | categoryLabel(blogCategories.groups) }}{% endif %}</span></p>
       </div>
     </a>
-    <ul class="post-grid">
-      {%- for p in blogPosts %}{% if not loop.first %}
+    <ul class="post-grid" id="post-list">
+      {%- for p in blogPosts %}
+      {%- set cardHidden = loop.first %}
       {% include "post-card.njk" %}
-      {%- endif %}{% endfor %}
+      {%- endfor %}
     </ul>
+    <p class="post-show" hidden><button class="btn" type="button" id="post-show">Show more posts</button></p>
   </div>
 </section>
+
+<script>
+/* Topic buttons and "Show more posts" (12/25). Every post stays in the page's HTML, so search engines and visitors without scripts get the whole list.
+   The picked topic goes in the address after a # (/blog#online-stores), which makes it shareable without creating a new page for Google. */
+(function () {
+  var STEP = 12, SMALL_REST = 3;   // when only a few would be left behind the button, show them all
+  var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
+  var buttons = document.querySelectorAll('#post-filters button');
+  var lead = document.querySelector('.post-lead');
+  var cards = document.querySelectorAll('#post-list .post-card');
+  var more = document.getElementById('post-show');
+  var count = document.getElementById('post-count');
+  var topic = 'all', limit = STEP;
+
+  var matching = function () {
+    return Array.prototype.filter.call(cards, function (c) {
+      // The newest post is the big panel under "All" and a normal card under its topic.
+      return topic === 'all' ? !c.hasAttribute('data-lead') : c.getAttribute('data-cat') === topic;
+    });
+  };
+  var draw = function () {
+    var list = matching();
+    if (list.length - limit <= SMALL_REST) limit = list.length;
+    each(cards, function (c) { c.hidden = true; });
+    list.slice(0, limit).forEach(function (c) { c.hidden = false; });
+    lead.hidden = topic !== 'all';
+    more.parentNode.hidden = limit >= list.length;
+    each(buttons, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-filter') === topic ? 'true' : 'false'); });
+  };
+  var fromAddress = function () {
+    var key = location.hash.slice(1);
+    topic = Array.prototype.some.call(buttons, function (b) { return b.getAttribute('data-filter') === key; }) ? key : 'all';
+    limit = STEP;
+    draw();
+  };
+
+  each(buttons, function (b) {
+    b.addEventListener('click', function () {
+      topic = b.getAttribute('data-filter');
+      limit = STEP;
+      draw();
+      history.replaceState(null, '', topic === 'all' ? location.pathname + location.search : '#' + topic);
+      var n = matching().length + (topic === 'all' ? 1 : 0);
+      count.textContent = n + (n === 1 ? ' post' : ' posts');
+    });
+  });
+  more.addEventListener('click', function () {
+    var first = limit;
+    limit += STEP;
+    draw();
+    matching()[first].querySelector('a').focus({ preventScroll: true });
+  });
+  window.addEventListener('hashchange', fromAddress);
+  fromAddress();
+})();
+</script>
 
 {% include "post-cta.njk" %}

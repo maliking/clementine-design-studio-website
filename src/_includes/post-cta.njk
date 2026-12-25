@@ -1,8 +1,16 @@
+{#- Closing box. A blog post passes `closing` (from _data/blogCategories.json, picked by the post's `closing` or `category`).
+    Without it (blog and plugin lists, plugin pages, posts with no category) it's the general website box. -#}
 <section class="cta">
   <div class="wrap">
     <div class="cta-panel">
+      {%- if closing %}
+      <h2>{{ closing.heading | safe }}</h2>
+      <p class="lead">{{ closing.text }}</p>
+      <p class="cta-actions"><a class="btn" href="{{ site.consultUrl }}">Book a Free Consultation</a><a class="cta-alt" href="{{ closing.url }}">{{ closing.link }}</a></p>
+      {%- else %}
       <h2>Let’s collaborate &amp; create a website you can’t wait to <em>show your friends and family!</em></h2>
       <p style="margin-top: 36px;"><a class="btn" href="{{ site.consultUrl }}">Book a Free Consultation</a></p>
+      {%- endif %}
     </div>
   </div>
 </section>
