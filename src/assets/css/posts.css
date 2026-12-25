@@ -101,6 +101,20 @@
 .post-body thead th { font-size: 15px; font-weight: 700; color: var(--green); }
 .post-body tbody tr:last-child td { border-bottom: 0; }
 .post-body tbody td:first-child { font-weight: 600; white-space: nowrap; }
+/* Comparison tables (class "stack"): each row turns into a labeled block on phones, so no column is hidden off to the side. */
+.post-body table.stack tbody th { font-weight: 600; }
+.post-body table.stack tbody td { font-weight: 400; white-space: normal; }
+.post-body table.stack tbody tr:last-child th { border-bottom: 0; }
+@media (max-width: 600px) {
+  .post-body table.stack { display: block; min-width: 0; }
+  .post-body table.stack thead { display: none; }
+  .post-body table.stack tbody { display: block; }
+  .post-body table.stack tr { display: block; padding: 18.5px 18px 17.5px; border-bottom: 1px solid var(--line); }
+  .post-body table.stack tr:last-child { border-bottom: 0; }
+  .post-body table.stack tbody th { display: block; padding: 0 0 8px; border: 0; color: var(--green); }
+  .post-body table.stack tbody td { display: grid; grid-template-columns: 8.4em minmax(0, 1fr); gap: 12px; padding: 4px 0; border: 0; }
+  .post-body table.stack tbody td::before { content: attr(data-l); font-weight: 600; }
+}
 .post-body [class$="__header"] { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font-weight: 600; font-size: 19px; }
 
 /* Headshot post (12/3): the comparison turns into 3 matching cards on phones instead of a sideways-scrolling table. */
