@@ -1,0 +1,32 @@
+{
+  "newPractice": {
+    "heading": "Opening your own practice?",
+    "text": "I can set up your domain, business email, Google profile and online booking along with your website, all in your name.",
+    "link": "See new practice setup",
+    "url": "/new-practice-setup"
+  },
+  "takeover": {
+    "heading": "Did your web person stop answering?",
+    "text": "I'll help you get your domain, website and email back in your name. Then I can take care of the site for you.",
+    "link": "See website takeover",
+    "url": "/website-takeover"
+  },
+  "agency": {
+    "heading": "Paying a marketing agency too much?",
+    "text": "You can hire one person for your website, SEO, Google Ads and social posts, month to month.",
+    "link": "See how that works",
+    "url": "/marketing-agency-alternative"
+  },
+  "law": {
+    "heading": "Have a law firm?",
+    "text": "See the law firm websites I've built, what I set up for attorneys and what it costs.",
+    "link": "See law firm websites",
+    "url": "/law-firm-website-design"
+  },
+  "therapist": {
+    "heading": "Have a therapy practice?",
+    "text": "See a therapy website I built, how online booking works and what it costs.",
+    "link": "See therapist websites",
+    "url": "/private-practice-therapist-websites"
+  }
+}

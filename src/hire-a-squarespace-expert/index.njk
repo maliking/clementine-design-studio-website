@@ -1,11 +1,14 @@
 ---
 layout: base.njk
-title: "Hire a Squarespace Expert: Web Design Packages and Prices"
+title: "Hire a Squarespace Expert or Designer: Packages & Prices"
 description: "Hire a Squarespace Circle Platinum Partner with 350+ sites built. Website-in-a-Day $1,500, custom sites from $3,000, Hourly Help $150/hr."
 extraCss: niche.css
 permalink: /hire-a-squarespace-expert.html
 canonicalPath: /hire-a-squarespace-expert
 ctaHeading: "Want to talk about your <em>Squarespace site?</em>"
+related:
+  heading: "Looking for something more <em>specific?</em>"
+  cards: [law, therapist, takeover]
 reviews:
   heading: "What clients <em>say</em>"
   feature:
@@ -23,10 +26,14 @@ reviews:
       body: "She was diligent, attentive and easy to work with. After she understood what I was looking for she had a lot of really good ideas to get me there. Love the finished product and would highly recommend her to anyone considering a web designer."
       who: "Mediation lawyer website client"
 faqs:
-  - q: "How much does it cost to hire a Squarespace expert?"
+  - q: "How much does it cost to hire a Squarespace expert or developer?"
     a: "With me, a <a href=\"/website-in-a-day\">Website-in-a-Day</a> is $1,500 for 1 to 5 pages, and a Custom Website starts at $3,000 for 5+ pages. Hourly Help is $150/hr, and <a href=\"/monthly-plans\">Monthly Maintenance</a> is $300/mo. Your Squarespace plan is paid to Squarespace and is separate from my fee. Here's <a href=\"/blog/squarespace-website-cost-breakdown\">what Squarespace costs</a>."
   - q: "What's included in your Squarespace packages?"
     a: "Both website packages use your logo and brand colors and include SEO setup, and both end with a training call so you can make edits yourself. The Custom Website also includes 3 rounds of revisions, plus an online store, newsletter or courses if you need them."
+  - q: "What's the difference between a Squarespace designer, developer and expert?"
+    a: "People use the words for the same kind of person, but a designer usually plans how the site looks and a developer writes custom code for things the editor can't do. I do both, so you only need to hire one person."
+  - q: "Where can I hire a Squarespace expert?"
+    a: "You can look through Squarespace's own Marketplace, use a freelancing site, or hire someone directly like you would here. Wherever you look, ask to see sites similar to yours, read the reviews and get the price in writing before you start."
   - q: "Are you an agency?"
     a: "No. Clementine Design Studio is just me, Mali King. You'll work directly with me, from the first call to the training call at the end."
   - q: "What is a Squarespace Circle Platinum Partner?"
@@ -45,7 +52,9 @@ faqs:
     It must not compete with /services (her final copy, never edit it without her) or /squarespace-web-designer (the local
     Monterey and Bay Area page). So this page is national, leads with the packages, and doesn't mention a city in the top.
     Prices and the two website cards match /services word for word. Change them there first, then here, the schema below and llms.txt.
-    Review quotes are copied word for word from other pages, which copied them from 99designs. -#}
+    Review quotes are copied word for word from other pages, which copied them from 99designs.
+    12/25: added "designer" and "developer" to the title and questions (Google already shows this page for "hire a squarespace designer",
+    "squarespace specialist" and "how much does it cost to hire a squarespace developer"), and links to the more specific pages. -#}
 <section class="hero svc-top top-band band-only">
   <div class="wrap svc-top-grid">
     <div class="svc-top-head">
@@ -143,6 +152,7 @@ faqs:
         <li>You want a layout or feature that needs custom code</li>
         <li>You want online booking through Acuity Scheduling</li>
         <li>Something on your site broke and you can't figure out why</li>
+        <li>The person who built your site stopped answering</li>
       </ul>
     </div>
   </div>
@@ -213,6 +223,9 @@ faqs:
     </div>
   </div>
 </section>
+
+{%- set relatedTint = false %}
+{% include "niche-links.njk" %}
 
 {% include "niche-reviews.njk" %}
 
