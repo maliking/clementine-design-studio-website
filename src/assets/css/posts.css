@@ -97,7 +97,7 @@
 .post-body .embed { margin: 36px 0; }
 .post-body table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.45; }
 .post-body [class$="table-wrap"] { overflow-x: auto; background: var(--card); border-radius: var(--radius); box-shadow: 0 1px 0 var(--line); }
-.post-body th, .post-body td { text-align: left; vertical-align: top; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.post-body th, .post-body td { text-align: left; vertical-align: top; padding: 14.5px 16px 13.5px; border-bottom: 1px solid var(--line); }
 .post-body thead th { font-size: 15px; font-weight: 700; color: var(--green); }
 .post-body tbody tr:last-child td { border-bottom: 0; }
 .post-body tbody td:first-child { font-weight: 600; white-space: nowrap; }
@@ -128,7 +128,7 @@
 .setup-alt:hover { color: var(--ink); }
 .custom-strip { display: inline-flex; align-items: center; gap: 22px; margin-top: 26px; padding: 12px 12px 12px 26px; background: var(--card); border-radius: 10px; box-shadow: 0 1px 0 var(--line), 0 10px 26px rgba(30, 25, 15, .08); color: var(--ink); text-decoration: none; font-size: 16.5px; text-align: left; white-space: nowrap; }
 .custom-strip b { font-weight: 600; }
-.custom-strip .cs-btn { flex: none; background: var(--dark); color: #fff; font-weight: 600; font-size: 15px; padding: 12px 18px; border-radius: 6px; transition: opacity .2s; }
+.custom-strip .cs-btn { flex: none; background: var(--dark); color: #fff; font-weight: 600; font-size: 15px; padding: 12.75px 18px 11.25px; border-radius: 6px; transition: opacity .2s; }
 .custom-strip:hover .cs-btn { opacity: .88; }
 @media (max-width: 900px) {
   .custom-strip { flex-direction: column; align-items: flex-start; gap: 14px; padding: 18px 18px 18px 20px; margin-top: 22px; white-space: normal; }
@@ -191,7 +191,7 @@
   .post-body .code pre { padding: 50px 18px 20px; font-size: 13.5px; }
   .post-body table { min-width: 560px; font-size: 15px; }
   .post-body table.fits { min-width: 0; }
-  .post-body table.fits th, .post-body table.fits td { padding: 12px 10px; white-space: normal; }
+  .post-body table.fits th, .post-body table.fits td { padding: 12.5px 10px 11.5px; white-space: normal; }
   .post-body table.fits th:first-child, .post-body table.fits td:first-child { padding-left: 16px; width: 38%; }
   .post-body table.fits td:last-child { white-space: nowrap; padding-right: 16px; }
   .post-pager { padding-bottom: 56px; }

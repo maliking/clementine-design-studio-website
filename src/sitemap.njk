@@ -3,18 +3,20 @@ permalink: /sitemap.xml
 eleventyExcludeFromCollections: true
 ---
 {#- Google reads this to find every page. Squarespace had one at the same address.
-    Blog and plugin posts come from their data files (a paginated template only adds its first page to collections). -#}
+    Blog and plugin posts come from their data files (a paginated template only adds its first page to collections).
+    <lastmod> is the day the words on the page last changed (12/25). Posts use `modified` from their data file. Pages set `lastmod` in their
+    front matter: change it when you change what the page says, not for styling. Never use the build date, or Google stops trusting it. -#}
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {%- for item in collections.all | sort(false, false, 'url') %}
 {%- if item.url and not item.data.pagination and item.data.sitemap !== false %}
-  <url><loc>{{ site.url }}{{ item.data.canonicalPath or (item.url | replace('/index.html', '')) }}</loc></url>
+  <url><loc>{{ site.url }}{{ item.data.canonicalPath or (item.url | replace('/index.html', '')) }}</loc>{% if item.data.lastmod %}<lastmod>{{ item.data.lastmod }}</lastmod>{% endif %}</url>
 {%- endif %}
 {%- endfor %}
 {%- for post in blogPosts %}
-  <url><loc>{{ site.url }}{{ post.url }}</loc><lastmod>{{ post.date | truncate(10, true, '') }}</lastmod></url>
+  <url><loc>{{ site.url }}{{ post.url }}</loc><lastmod>{{ (post.modified or post.date) | truncate(10, true, '') }}</lastmod></url>
 {%- endfor %}
 {%- for post in pluginPosts %}
-  <url><loc>{{ site.url }}{{ post.url }}</loc><lastmod>{{ post.date | truncate(10, true, '') }}</lastmod></url>
+  <url><loc>{{ site.url }}{{ post.url }}</loc><lastmod>{{ (post.modified or post.date) | truncate(10, true, '') }}</lastmod></url>
 {%- endfor %}
 </urlset>
