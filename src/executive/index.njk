@@ -150,11 +150,14 @@ faqs:
   .ex-hero .lead { font-size: 22px; line-height: 1.5; max-width: 25em; margin: -7px 0 0; }
   .ex-hero .cta-row { margin-top: 32px; }
   .ex-hero .cta-row .small { white-space: nowrap; }
-  .ex-dir-h { margin: 0; padding-bottom: 14px; font: 500 16px/1.4 "Instrument Sans", system-ui, sans-serif; letter-spacing: 0; color: var(--top-muted); margin-top: -4px; }
-  .ex-dir dl { margin: 0; border-bottom: 1px solid var(--line); }
-  .ex-dir dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 9px 0 10px; border-top: 1px solid var(--line); }
-  .ex-dir dt { font-size: 18px; color: var(--top-ink); }
-  .ex-dir dd { margin: 0; font-size: 14px; font-weight: 500; color: #C8D8CD; }
+  /* "Who to call about": a cream card with an orange bar on top, so it stands out on the green (Mali 12/25) */
+  .ex-dir { position: relative; overflow: hidden; padding: 32px 36px 20px; border-radius: var(--radius); background: #EEE7DB; color: #1E3329; }
+  .ex-dir::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: #F08A24; }
+  .ex-hero .ex-dir-h { margin: 0; padding-bottom: 16px; font: 600 14px/1.4 "Instrument Sans", system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #1E3329; }
+  .ex-dir dl { margin: 0; }
+  .ex-dir dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 10px 0 11px; border-top: 1px solid rgba(30, 51, 41, .2); }
+  .ex-dir dt { font-size: 18px; font-weight: 500; color: #1E3329; }
+  .ex-dir dd { margin: 0; font-size: 14px; font-weight: 500; color: #4A6356; }
   .ex-hero .meet { margin-top: 30px; }
   .ex-hero .meet p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--top-muted); }
   /* Rest of the page: bigger section titles and more room */
@@ -175,8 +178,19 @@ faqs:
   .ex-table thead :is(th, td) { border-top: 0; padding-block: 17px 18px; background: var(--dark); color: var(--on-dark); font-size: 16px; font-weight: 600; }
   .ex-table tbody th { font-weight: 500; }
   .ex-table td b { font-weight: 600; }
-  .ex-team th:first-child { width: 24%; } .ex-team th:nth-child(2) { width: 27%; }
-  .ex-team tbody th { color: var(--muted); } .ex-team tbody th::first-letter { text-transform: uppercase; }
+  /* "What I take over": numbered rows on the dark green band, no box, so it doesn't look like the "Your options" table (Mali 12/25) */
+  #team :is(.eyebrow, .lead, .ex-note) { color: #C8D8CD; }
+  .ex-team { counter-reset: row; background: none; border: 0; border-radius: 0; overflow: visible; }
+  .ex-team :is(th, td) { padding: 26px 40px 28px 0; border-top-color: rgba(200, 216, 205, .24); color: #C8D8CD; }
+  .ex-team :is(th, td):last-child { padding-right: 0; }
+  .ex-team thead :is(th, td) { padding-block: 0 16px; background: none; color: #C8D8CD; font-size: 15px; font-weight: 500; }
+  .ex-team th:first-child { position: relative; width: 27%; padding-left: 76px; } .ex-team th:nth-child(2) { width: 31%; }
+  .ex-team tbody tr { counter-increment: row; }
+  .ex-team tbody th::after { content: counter(row, decimal-leading-zero); content: counter(row, decimal-leading-zero) / ""; position: absolute; left: 0; top: 26px; font: 300 28px/1.2 var(--display); color: #F08A24; }
+  .ex-team tbody th { padding-top: 31px; } .ex-team tbody th::first-letter { text-transform: uppercase; }
+  .ex-team td b { display: block; font: 300 28px/1.2 var(--display); color: #EEE7DB; }
+  .ex-team tbody tr:last-child > * { border-bottom: 1px solid rgba(200, 216, 205, .24); }
+  .ex-team td:last-child { padding-top: 31px; }
   .ex-compare th:first-child { width: 19%; } .ex-compare th:nth-child(2), .ex-compare th:nth-child(3) { width: 26%; }
   .ex-compare tbody th { font-weight: 600; }
   .ex-compare tbody td:last-child { background: #DDE7DF; }
@@ -231,6 +245,7 @@ faqs:
     .ex-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; margin-top: 32px; }
     .ex-hero .lead { font-size: 19px; margin-top: 0; }
     .ex-hero .cta-row { margin-top: 28px; }
+    .ex-dir { padding: 28px 24px 14px; }
     .ex-dir dt { font-size: 17px; }
     main > .ex-hero:first-of-type::before { top: -76px; }
     main > section h2:not(.ex-dir-h) { font-size: 38px; line-height: 1.05; }
@@ -266,8 +281,14 @@ faqs:
     .ex-table tbody th, .ex-table td, .ex-table th:first-child { width: auto; padding: 0; border: 0; font-size: 16.5px; }
     .ex-table td { margin-top: 6px; }
     .ex-team tbody th::before { content: "Instead of a "; } .ex-team tbody tr.an th::before { content: "Instead of an "; }
-    .ex-team tbody th { font-size: 15px; }
-    .ex-team td:nth-child(2) { font-size: 18px; margin-top: 2px; }
+    .ex-team tr { padding: 24px 0 26px 52px; border-top-color: rgba(200, 216, 205, .24); }
+    .ex-team tbody tr:first-child { border-top: 1px solid rgba(200, 216, 205, .24); }
+    .ex-team tbody th:first-child { position: static; font-size: 15px; }
+    .ex-team tbody tr { position: relative; }
+    .ex-team tbody tr:last-child { border-bottom: 1px solid rgba(200, 216, 205, .24); } .ex-team tbody tr:last-child > * { border-bottom: 0; }
+    .ex-team tbody th::after { top: 49px; font-size: 26px; }
+    .ex-team td:nth-child(2) { margin-top: 2px; } .ex-team td b { font-size: 26px; }
+    .ex-team td:last-child { margin-top: 8px; padding: 0; }
     .ex-compare tbody th { font-size: 18px; }
     .ex-compare td { margin-top: 12px; }
     .ex-compare td::before { content: attr(data-l); display: block; font-size: 14.5px; font-weight: 600; color: var(--muted); }
@@ -325,7 +346,7 @@ faqs:
   </div>
 </section>
 
-<section class="band tint ex" id="team">
+<section class="band dark ex m-flat" id="team">
   <div class="wrap">
     <div class="niche-plans-head">
       <div class="eyebrow">What I take over</div>
