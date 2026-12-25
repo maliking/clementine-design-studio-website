@@ -1,0 +1,350 @@
+---
+layout: base.njk
+title: "Clementine Executive: Monthly Marketing for Leadership Teams"
+description: "LinkedIn posts, articles, newsletters and website updates for leadership teams, written from a monthly interview by one person. From $3,000 a month."
+extraCss: niche.css
+permalink: /executive.html
+canonicalPath: /executive
+tiers:
+  - name: "Leader"
+    price: "3,000"
+    who: "1 leader"
+    best: "For a founder or CEO who wants to post and publish regularly."
+    items:
+      - "1 interview a month, 45 minutes"
+      - "6 LinkedIn posts"
+      - "1 article for your website"
+      - "1 email newsletter"
+      - "Up to 1 hour of website updates"
+      - "A monthly report and a 30-minute call"
+  - name: "Team"
+    price: "5,500"
+    who: "Up to 3 leaders"
+    best: "For a leadership team where a few people have something to say."
+    dark: true
+    items:
+      - "Up to 3 interviews a month, 45 minutes each"
+      - "12 LinkedIn posts, split between your leaders"
+      - "2 articles for your website"
+      - "1 email newsletter"
+      - "Up to 2 hours of website updates"
+      - "A monthly report and a 30-minute call"
+      - "1 client case study every 3 months"
+  - name: "Company"
+    price: "9,000"
+    who: "Up to 4 leaders"
+    best: "For a company with no one in charge of marketing right now."
+    items:
+      - "Up to 4 interviews a month, 45 minutes each"
+      - "16 LinkedIn posts, split between your leaders"
+      - "3 articles for your website"
+      - "2 email newsletters"
+      - "Up to 5 hours of website updates and SEO"
+      - "A monthly report and two 30-minute calls"
+      - "1 client case study every month"
+reviews:
+  heading: "What clients <em>say</em>"
+  feature:
+    head: "Loved working with Mali."
+    body: "She was diligent, attentive and easy to work with. After she understood what I was looking for she had a lot of really good ideas to get me there. Love the finished product and would highly recommend her to anyone considering a web designer."
+    who: "Mediation lawyer website client"
+  list:
+    - head: "I had a wonderful experience working with Mali."
+      body: "She was incredibly responsive, thoughtful, and detail-oriented throughout the entire process. She really took the time to understand our vision and brought it to life beautifully. We couldn’t be happier with the finished website and would highly recommend her."
+      who: "Debt collection law firm website client"
+    - head: "Mali is amazing in every way."
+      body: "She is fast, knows her stuff, listens, gives good feedback, is generous with her time, and forthcoming. An excellent experience."
+      who: "Child and family therapist website client"
+faqs:
+  - q: "How much does Clementine Executive cost?"
+    a: "$3,000 a month for one leader, $5,500 a month for up to 3 leaders, or $9,000 a month for up to 4 leaders. There's no setup fee. If you need something outside your plan, it's $150 an hour, and I'll ask you first."
+  - q: "How long do we have to commit?"
+    a: "It starts with 3 months, because the first month includes getting to know your company and your leaders. After that, it's month to month, and you can cancel before your next invoice."
+  - q: "Who does the work?"
+    a: "I do. I run the interviews, write everything, update the website and send the report. That's also why I only take 4 Clementine Executive clients at a time."
+  - q: "Do you use AI?"
+    a: "I use AI for writing, but I build websites by hand. Everything starts with what your leaders tell me in their interviews. I edit every piece, and you approve it before it goes out."
+  - q: "Do we have to share our LinkedIn passwords?"
+    a: "No. I can schedule approved posts through a tool each leader connects to their own profile, or I can send them the finished posts to publish themselves."
+  - q: "Who owns the content and the accounts?"
+    a: "You do. The posts, articles and case studies I write for you are yours to keep. Your website, domain, email list and LinkedIn profiles stay in your name."
+  - q: "How is this different from your monthly plans?"
+    a: "My <a href=\"/monthly-plans\">monthly plans</a> cover one thing at a time, like website maintenance for $300 a month or LinkedIn posts from $500 a month. With Clementine Executive, I also interview your leaders, plan the month, write articles and case studies, and keep track of approvals."
+  - q: "Can you promise us new clients?"
+    a: "No, and I can't promise a number of leads either. I can make sure your website and your leaders' profiles are up to date and say what your company does well. Each month I'll show you what went out and how many people saw it."
+  - q: "When is an agency a better fit?"
+    a: "If you need video production, press outreach, event planning or a large ad budget across lots of platforms, an agency is probably a better fit. Ads aren't part of these plans. I can manage Google Ads separately, from $750 to set up and from $500 a month, plus your ad budget."
+---
+{#- Clementine Executive (12/24, Mali's decisions): monthly marketing for leadership teams, done by Mali herself.
+    - Prices, $0 setup, 3-month start then month to month, and 4 clients at a time are Mali's. If one changes, change it here
+      (tiers, the terms row, the faqs), in org-schema.njk and in llms.njk. The schema below reads the tiers.
+    - Monthly amounts are listed on this page only; Mali made an exception for it. Her other pages don't list post counts.
+    - There's no backup person, so never mention one.
+    - The company, the interview and the post in the examples are made up and labeled that way. Never swap in a real client's
+      words or name. Quotes are copied word for word from the law firm, takeover and agency pages.
+    - The booking calendar is on this page. base.njk already counts bookings from any page. -#}
+<style>
+  .ex-nw { white-space: nowrap; }
+  .ex-from { margin-top: 18px; font-weight: 600; }
+  .ex .tips.three { margin-top: 56px; }
+  .ex-voice { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 28px; margin-top: 56px; align-items: stretch; }
+  .ex-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 36px 40px 38px; }
+  .ex-card.said { background: #C8D8CD; border-color: #C8D8CD; color: var(--dark); display: flex; flex-direction: column; justify-content: center; }
+  .ex-card .ex-tag { font-size: 15px; font-weight: 600; margin-bottom: 14px; color: var(--muted); }
+  .ex-card.said .ex-tag { color: var(--dark); }
+  .ex-card.said blockquote { margin: 0; font-family: var(--display); font-weight: var(--h-weight); font-size: 29px; line-height: 1.3; }
+  .ex-card p + p { margin-top: 13px; }
+  .ex-card .ex-tag + p { margin-top: 0; }
+  .ex-note { margin-top: 22px; font-size: 16.5px; color: var(--muted); }
+  .plans.ex-plans { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 56px; }
+  .ex-plans .plan { padding: 36px 30px 38px; }
+  .ex-plans .plan-meta { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .svc-top .cta-row .btn { white-space: nowrap; }
+  .ex-plans .price small { font-family: "Instrument Sans", system-ui, sans-serif; font-size: 17px; font-weight: 500; letter-spacing: 0; }
+  .ex-plans .plan .best { font-size: 18px; min-height: 4.5em; margin-top: 24px; }
+  .ex-plans .plan .checks { margin-top: 20px; }
+  .ex-bridge { margin-top: 24px; }
+  .ex-terms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 28px 0 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 0; list-style: none; }
+  .ex-terms li { padding: 0 30px; font-size: 16.5px; }
+  .ex-terms li + li { border-left: 1px solid var(--line); }
+  .ex-terms b { display: block; font-size: 18px; margin-bottom: 4px; }
+  .ex-weeks { list-style: none; padding: 0; margin: 48px 0 0; display: grid; border-top: 1px solid var(--line); }
+  .ex-weeks li { display: grid; grid-template-columns: 170px minmax(0, 1fr) minmax(0, .62fr); gap: 40px; padding: 28px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .ex-weeks p { font-size: 17.5px; }
+  .ex-weeks .you { color: var(--muted); }
+  .ex-weeks .you b { color: var(--ink); }
+  .ex .steps.four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 52px; }
+  .ex .steps.four .n { box-shadow: 0 0 0 10px var(--tint); }
+  .ex .steps.four::before { left: 12.5%; right: 12.5%; }
+  .ex-stats { list-style: none; margin: 0 0 56px; padding: 0 0 44px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: center; }
+  .ex-stats li { padding: 0 20px; }
+  .ex-stats li + li { border-left: 1px solid var(--line); }
+  .ex-stats b { display: block; font-family: var(--display); font-weight: var(--h-weight); letter-spacing: var(--h-track); font-size: 44px; line-height: 1.1; color: var(--accent-ink); margin-bottom: 6px; }
+  .ex-stats span { display: block; font-size: 16px; line-height: 1.35; }
+  .ex-stats a { box-shadow: 0 1px 0 var(--accent); }
+  @media (max-width: 1000px) {
+    .plans.ex-plans { grid-template-columns: minmax(0, 1fr); }
+    .ex-plans .plan .best { min-height: 0; }
+  }
+  @media (max-width: 900px) {
+    .ex .tips.three, .ex-voice, .plans.ex-plans { margin-top: 36px; gap: 16px; }
+    .ex-voice { grid-template-columns: minmax(0, 1fr); }
+    .ex-card { padding: 26px 22px 28px; }
+    .ex-card.said blockquote { font-size: 25px; }
+    .ex-plans .plan { padding: 28px 22px 30px; }
+    .ex-terms { grid-template-columns: minmax(0, 1fr); padding: 8px 22px; margin-top: 16px; }
+    .ex-terms li { padding: 18px 0; }
+    .ex-terms li + li { border-left: 0; border-top: 1px solid var(--line); }
+    .ex-weeks { margin-top: 32px; }
+    .ex-weeks li { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 24px 0; }
+    .ex .steps.four { grid-template-columns: minmax(0, 1fr); gap: 26px; margin-top: 36px; }
+    .ex .steps.four .n { box-shadow: none; }
+    .ex-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 0; margin-bottom: 40px; padding-bottom: 36px; }
+    .ex-stats li { padding: 0 12px; }
+    .ex-stats li:nth-child(odd) { border-left: 0; }
+    .ex-stats b { font-size: 36px; }
+    .ex-stats span { font-size: 15px; }
+  }
+</style>
+<section class="hero svc-top top-band band-only">
+  <div class="wrap svc-top-grid">
+    <div class="svc-top-head">
+      <div class="eyebrow">Clementine Executive</div>
+      <h1>Your leadership team's marketing, handled by <em>one&nbsp;person</em></h1>
+    </div>
+    <div class="svc-top-text hero-text">
+      <p class="lead">I interview your leaders once a month. From those conversations, I write their LinkedIn posts, your articles and your email newsletter, and I keep your website up to date.</p>
+      <div class="meet">
+        <img src="/assets/img/headshot-orange-240.jpg" alt="Mali King" width="68" height="68">
+        <p>I'm Mali King, a Squarespace Circle Platinum Partner. I've built more than 350 websites, and I worked at a web design agency for 5 years before starting Clementine Design Studio.</p>
+      </div>
+      <p class="ex-from">From $3,000 a month. Limited to 4 clients at a time.</p>
+      <div class="cta-row">
+        <a class="btn" href="#book">Book a Free Consultation</a>
+        <span class="small">Free 20-minute Zoom call</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band ex" id="who">
+  <div class="wrap">
+    <div class="niche-plans-head">
+      <div class="eyebrow">Who it's for</div>
+      <h2>Does this sound like your <em>company?</em></h2>
+      <p class="lead">Clementine Executive is for established companies whose leaders know their field well but don't have time to write about it.</p>
+    </div>
+    <div class="tips three">
+      <div class="tip"><h3>You're down to one marketer</h3><p>The rest of the team left or moved on, and one person is trying to keep up with everything. I take over the writing and the website, so they can focus on the work only they can do.</p></div>
+      <div class="tip"><h3>You're between marketing leaders</h3><p>Your marketing director left, and hiring the next one could take months. I keep the posts, newsletter and website going while you look, and your new hire gets a clear record of what went out.</p></div>
+      <div class="tip"><h3>Referrals look you up, then go quiet</h3><p>Someone recommends you, and the first thing people find is an old website or a LinkedIn profile with no posts since last year. I bring both up to date and keep them that way.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint ex" id="interviews">
+  <div class="wrap">
+    <div class="niche-plans-head">
+      <div class="eyebrow">From interview to post</div>
+      <h2>Your leaders talk, and I <em>write</em></h2>
+      <p class="lead">Each leader spends 45 minutes with me on Zoom every month. I ask about recent projects, questions clients keep asking and what they'd do differently. Then I write it up in words they'd actually use.</p>
+    </div>
+    <div class="ex-voice">
+      <div class="ex-card said">
+        <p class="ex-tag">What a leader says in the interview</p>
+        <blockquote>“Clients always want us to speed up the drawings, but honestly, it's usually the permit. So now we call the city first, before we draw anything.”</blockquote>
+      </div>
+      <div class="ex-card">
+        <p class="ex-tag">The LinkedIn post I'd write from it</p>
+        <p>When one of our projects runs late, it's usually the permit.</p>
+        <p>So a couple of years ago, we changed the order we do things in. Now we call the city before we draw anything.</p>
+        <p>The call takes about half an hour. We ask what they've been sending back lately and what they want to see on the first page.</p>
+        <p>Clients sometimes ask why they don't have a drawing after the first week. This is why.</p>
+      </div>
+    </div>
+    <p class="ex-note">This is a made-up example, so you can see how it works. It isn't from a client.</p>
+  </div>
+</section>
+
+<section class="band ex" id="plans">
+  <div class="wrap">
+    <div class="niche-plans-head">
+      <div class="eyebrow">Plans and prices</div>
+      <h2>What you get each <em>month</em></h2>
+      <p class="lead">Every plan includes interviews, LinkedIn posts, articles, a newsletter and website updates. The bigger plans cover more leaders and add case studies.</p>
+    </div>
+    <div class="plans ex-plans">
+      {%- for t in tiers %}
+      <div class="plan{% if t.dark %} plan-dark{% endif %}">
+        <div class="plan-top">
+          <h3>{{ t.name }}</h3>
+          <div class="plan-meta"><span class="price">${{ t.price }}<small>/mo</small></span><span class="pages">{{ t.who }}</span></div>
+        </div>
+        <p class="best">{{ t.best }}</p>
+        <ul class="checks sm">
+          {%- for i in t.items %}
+          <li>{{ i | replace("30-minute", '<span class="ex-nw">30-minute</span>') | safe }}</li>
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endfor %}
+    </div>
+    <ul class="ex-terms">
+      <li><b>$0 setup fee</b> Setup is part of month 1, so that month has about half the usual writing.</li>
+      <li><b>3-month start</b> After that, it's month to month.</li>
+      <li><b>One round of changes</b> Included for every piece I write.</li>
+      <li><b>Extra work</b> $150 an hour, and I'll ask you first.</li>
+    </ul>
+    <p class="center-note"><a class="btn" href="#book">Book a Free Consultation</a></p>
+    <p class="center-note ex-bridge">Only need one piece? See my <a class="consult" href="/monthly-plans">monthly plans</a>.</p>
+  </div>
+</section>
+
+<section class="band tint ex" id="how">
+  <div class="wrap">
+    <div class="center-head">
+      <div class="eyebrow">How it works</div>
+      <h2>The first month and <em>after</em></h2>
+    </div>
+    <ol class="steps four">
+      <li><span class="n">1</span><h3>We talk</h3><p>Book a free 20-minute Zoom call. If it's a good fit, I'll send you a quote, and nothing starts until you approve it.</p></li>
+      <li><span class="n">2</span><h3>I get set up</h3><p>In weeks 1 and 2, I look over your website and profiles, interview your leaders and send you a plan for the month.</p></li>
+      <li><span class="n">3</span><h3>You approve</h3><p>One person on your side approves everything I write. Nothing goes out until they say yes.</p></li>
+      <li><span class="n">4</span><h3>I publish</h3><p>Your first posts go out in week 3. Month 2 is the first full month, with everything in your plan.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band ex" id="sample">
+  <div class="wrap">
+    <div class="niche-plans-head">
+      <div class="eyebrow">Sample month</div>
+      <h2>What a month could <em>look like</em></h2>
+      <p class="lead">This is a sample for Example Engineering, a made-up company with 40 employees. They're on the Team plan, and it's their second month.</p>
+    </div>
+    <ol class="ex-weeks">
+      <li><h3>Week 1</h3><p>I interview the CEO, the head of operations and a senior engineer. Then I send a one-page plan with the topics for the month.</p><p class="you"><b>From you:</b> 45 minutes from each leader, and a yes on the plan</p></li>
+      <li><h3>Week 2</h3><p>I send the first 6 LinkedIn posts and an article about what slows down a building permit. The website gets a new project page.</p><p class="you"><b>From you:</b> changes or approval on the drafts</p></li>
+      <li><h3>Week 3</h3><p>The first posts and the article go out. I send the other 6 posts, the second article and the email newsletter.</p><p class="you"><b>From you:</b> changes or approval on the drafts</p></li>
+      <li><h3>Week 4</h3><p>The rest goes out. I send a case study about a finished project, then a report on what went out and how many people saw it.</p><p class="you"><b>From you:</b> a 30-minute call to talk about next month</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band tint ex" id="studio">
+  <div class="wrap niche-sites">
+    <div class="center-head">
+      <div class="eyebrow">Clementine Design Studio</div>
+      <h2>The studio <em>behind it</em></h2>
+      <p class="lead">Clementine Executive is a new service from my studio, Clementine Design Studio. Here's some of my work so far.</p>
+    </div>
+    <ul class="ex-stats">
+      <li><b>350+</b><span>websites built</span></li>
+      <li><b>5.0</b><span>from <a href="https://www.squarespace.com/designer/profile/5240211" target="_blank" rel="noopener">117 reviews on Squarespace<span class="sr-only"> (opens in a new tab)</span></a></span></li>
+      <li><b>Platinum</b><span>Squarespace Circle Partner</span></li>
+      <li><b>5 years</b><span>at a web design agency before this</span></li>
+    </ul>
+    <ul class="pf-grid" id="pf-grid">
+      {%- set pfHref = "" %}
+      {%- for slug in ["whisper-group", "cardinal-direction", "k3c-development"] %}
+      {%- for p in portfolio.projects %}{% if p.slug == slug %}
+      {% include "pf-card.njk" %}
+      {%- endif %}{% endfor %}
+      {%- endfor %}
+    </ul>
+    <p class="center-note"><a class="consult" href="/example-sites/">See all my websites</a></p>
+  </div>
+</section>
+
+{% include "pf-viewer.njk" %}
+
+{% include "niche-reviews.njk" %}
+
+{% include "niche-faq.njk" %}
+
+{#- The service and its three plans, for search engines and AI tools. Prices and items come from `tiers` above. -#}
+{%- set exOffers = [] %}
+{%- for t in tiers %}
+{%- set exOffers = (exOffers.push({
+  "@type": "Offer",
+  "name": "Clementine Executive: " + t.name,
+  "description": t.who + ". " + (t.items | join("; ")) + ". $0 setup fee, 3-month start, then month to month.",
+  "url": site.url + canonicalPath + "#plans",
+  "priceSpecification": { "@type": "UnitPriceSpecification", "price": t.price | replace(",", ""), "priceCurrency": "USD", "unitCode": "MON", "unitText": "month" }
+}), exOffers) %}
+{%- endfor %}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Clementine Executive",
+  "serviceType": "Marketing for leadership teams",
+  "description": description,
+  "url": site.url + canonicalPath,
+  "provider": { "@id": site.url + "/#business" },
+  "areaServed": { "@type": "Country", "name": "United States" },
+  "audience": { "@type": "BusinessAudience", "name": "Leadership teams at established companies" },
+  "offers": exOffers
+} | dump | safe }}</script>
+
+<section class="band dark" id="book">
+  <div class="wrap">
+    <div class="center-head">
+      <h2>Want to see if it's a <em>good fit?</em></h2>
+      <p class="lead">Pick a time for a free 20-minute Zoom call. Tell me who's on your leadership team and what you have going on now, and I'll tell you which plan makes sense. If it isn't the right fit, I'll say so.</p>
+    </div>
+    <div class="calendly-inline-widget cal-box" data-url="https://calendly.com/clementinedesignstudio/free-20-minute-zoom-consultation?primary_color=4e7d2b"></div>
+  </div>
+</section>
+{#- Same lead-source step as /consultation: adds where the visitor came from to the Calendly link. -#}
+<script>
+(function () {
+  try {
+    var box = document.querySelector('.calendly-inline-widget'), src = JSON.parse(localStorage.getItem('leadSource') || '{}');
+    if (!box) return;
+    var url = new URL(box.getAttribute('data-url'));
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function (k) { if (src[k]) url.searchParams.set(k, src[k]); });
+    box.setAttribute('data-url', url.toString());
+  } catch (e) {}
+})();
+</script>
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
