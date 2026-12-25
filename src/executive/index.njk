@@ -3,6 +3,12 @@ layout: base.njk
 title: "Clementine Executive: Outsourced Marketing Department"
 description: "One senior marketing partner for your website, SEO, Google and Meta ads, social media and email, instead of a team or an agency. From $3,000 a month."
 extraCss: niche.css
+execHeader: true
+execNav:
+  - { label: "What's included", url: "#team" }
+  - { label: "Plans", url: "#plans" }
+  - { label: "How it works", url: "#how" }
+  - { label: "FAQ", url: "#questions" }
 permalink: /executive.html
 canonicalPath: /executive
 tiers:
@@ -40,27 +46,34 @@ tiers:
 team:
   - role: "web designer"
     does: "Website and landing pages"
+    short: "Website"
     month: "Updates and fixes, plus 1 to 3 new or redesigned pages, depending on your plan. I work on Squarespace, Shopify and WordPress."
   - role: "graphic designer"
     does: "Brand design"
+    short: "Brand design"
     month: "Graphics for your ads, posts and emails, so everything looks like it comes from the same company."
   - role: "SEO specialist and writer"
     an: true
     does: "SEO and AI search (AEO/GEO)"
+    short: "SEO and AI search"
     month: "1 article or case study, improvements to 2 pages, and setup that helps Google and AI tools like ChatGPT understand your business."
   - role: "ads manager"
     an: true
     does: "Google Ads and Meta ads"
+    short: "Google and Meta ads"
     month: "I set up the campaigns, write and design the ads, check them every week and make changes. Meta means Facebook and Instagram."
   - role: "social media manager"
     does: "Social media"
+    short: "Social media"
     month: "About 2 posts a week on up to 2 platforms that fit your business. I plan, write, design and schedule them."
   - role: "email marketer"
     an: true
     does: "Email marketing"
+    short: "Email"
     month: "Up to 2 emails, like a newsletter, a launch announcement or an automatic follow-up for new leads."
   - role: "marketing manager"
     does: "The plan"
+    short: "The plan"
     month: "I decide what comes first with you, keep everything on schedule and report on what worked."
 reviews:
   heading: "What clients <em>say</em>"
@@ -120,12 +133,43 @@ faqs:
       marketing partner" and "marketing agency alternative for leadership teams". Keep the answers short and complete.
     - The booking calendar is on this page. base.njk already counts bookings from any page. -#}
 <style>
+  /* Executive header (this page only): stays at the top while you scroll, clear on the green and solid after that. */
+  html { scroll-padding-top: 48px; }
+  .exec-header { position: sticky; top: 0; height: 92px; }
+  main > .ex-hero:first-of-type::before { top: -92px; }
+  .exec-header::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: var(--top-bg); opacity: 0; transition: opacity .3s; }
+  .exec-header.stuck::before { opacity: 1; }
+  .exec-header .logo img { width: 204px; position: relative; top: -3px; }
+  .exec-header .nav { gap: 36px; font-size: 16px; }
+  .exec-header .btn-head { margin-left: 10px; }
+  /* Hero */
+  .ex-hero { padding: 60px 0 96px; }
+  .ex-hero h1 { font-size: clamp(56px, 7.1vw, 104px); line-height: .98; letter-spacing: -.022em; margin: 0; }
+  .ex-line { display: block; }
+  .ex-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 96px; align-items: start; margin-top: 60px; }
+  .ex-hero .lead { font-size: 22px; line-height: 1.5; max-width: 25em; margin: -7px 0 0; }
+  .ex-hero .cta-row { margin-top: 32px; }
+  .ex-hero .cta-row .small { white-space: nowrap; }
+  .ex-dir-h { margin: 0; padding-bottom: 14px; font: 500 16px/1.4 "Instrument Sans", system-ui, sans-serif; letter-spacing: 0; color: var(--top-muted); margin-top: -4px; }
+  .ex-dir dl { margin: 0; border-bottom: 1px solid var(--line); }
+  .ex-dir dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 9px 0 10px; border-top: 1px solid var(--line); }
+  .ex-dir dt { font-size: 18px; }
+  .ex-dir dd { margin: 0; font-family: var(--display); font-weight: var(--h-weight); letter-spacing: var(--h-track); font-size: 25px; line-height: 1.1; white-space: nowrap; }
+  .ex-hero .meet { margin-top: 30px; }
+  .ex-hero .meet p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--top-muted); }
+  /* Rest of the page: bigger section titles and more room */
+  main > section h2:not(.ex-dir-h) { font-size: 60px; line-height: 1.02; text-wrap: balance; }
+  main > .band { padding: 136px 0; }
+  .ex .niche-plans-head { max-width: 860px; }
+  .ex .niche-plans-head h2 { margin-bottom: 26px; }
+  .tips.ex-said { gap: 0 72px; margin-top: 64px; }
+  .ex-said .tip { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 32px 0 44px; }
+  .ex-said .tip:nth-last-child(-n+2) { padding-bottom: 0; }
   .ex-nw { white-space: nowrap; }
   .ex-from { margin-top: 18px; font-weight: 600; }
   .svc-top .cta-row .btn { white-space: nowrap; }
   .ex a:not(.btn):not(.consult):not([data-pf]) { box-shadow: 0 1px 0 var(--accent); }
-  .ex .ex-said { margin-top: 56px; }
-  .ex-said h3 { font-size: calc(var(--h3) + 1px); line-height: 1.22; }
+  .ex .ex-said h3 { font-size: 32px; line-height: 1.16; margin-bottom: 16px; }
   .ex-table { width: 100%; margin-top: 52px; border-collapse: separate; border-spacing: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; text-align: left; }
   .ex-table th, .ex-table td { padding: 21px 30px 22px; font-size: 17px; line-height: 1.5; vertical-align: top; border-top: 1px solid var(--line); }
   .ex-table thead :is(th, td) { border-top: 0; padding-block: 17px 18px; background: var(--dark); color: var(--on-dark); font-size: 16px; font-weight: 600; }
@@ -163,6 +207,12 @@ faqs:
   .ex-stats li + li { border-left: 1px solid var(--line); }
   .ex-stats b { display: block; font-family: var(--display); font-weight: var(--h-weight); letter-spacing: var(--h-track); font-size: 44px; line-height: 1.1; color: var(--accent-ink); margin-bottom: 6px; }
   .ex-stats span { display: block; font-size: 16px; line-height: 1.35; }
+  @media (max-width: 1200px) {
+    .ex-hero-grid { gap: 56px; }
+    .ex-hero .cta-row { flex-wrap: wrap; gap: 12px 22px; }
+    main > section h2:not(.ex-dir-h) { font-size: 50px; }
+    .exec-header .nav { gap: 26px; }
+  }
   @media (max-width: 1000px) {
     .plans.ex-plans { grid-template-columns: minmax(0, 1fr); }
     .ex-plans .plan .best { min-height: 0; }
@@ -171,7 +221,26 @@ faqs:
     .ex-weeks .you b { display: inline; }
   }
   @media (max-width: 900px) {
-    .ex .ex-said, .plans.ex-plans, .ex-table { margin-top: 36px; }
+    html { scroll-padding-top: 76px; }
+    .exec-header { height: 76px; }
+    .exec-header .logo img { width: 160px; }
+    html.menu-open .exec-header::before { opacity: 0; }
+    .ex-hero { padding: 28px 0 60px; }
+    .ex-hero h1 { font-size: clamp(42px, 11.6vw, 72px); line-height: 1; }
+    .ex-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; margin-top: 32px; }
+    .ex-hero .lead { font-size: 19px; margin-top: 0; }
+    .ex-hero .cta-row { margin-top: 28px; }
+    .ex-dir dt { font-size: 17px; }
+    .ex-dir dd { font-size: 23px; }
+    main > .ex-hero:first-of-type::before { top: -76px; }
+    main > section h2:not(.ex-dir-h) { font-size: 38px; line-height: 1.05; }
+    main > .band { padding: 76px 0; }
+    .ex .niche-plans-head h2 { margin-bottom: 18px; }
+    .ex .ex-said h3 { font-size: 26px; margin-bottom: 12px; }
+    .tips.ex-said { margin-top: 36px; }
+    .ex-said .tip, .ex-said .tip:nth-last-child(2) { padding: 24px 0 28px; }
+    .ex-said .tip:last-child { padding-bottom: 0; }
+    .plans.ex-plans, .ex-table { margin-top: 36px; }
     .plans.ex-plans { gap: 16px; }
     .ex-plans .plan { padding: 28px 22px 30px; }
     .ex-terms { grid-template-columns: minmax(0, 1fr); padding: 8px 22px; margin-top: 16px; }
@@ -186,6 +255,7 @@ faqs:
     .ex-stats b { font-size: 36px; }
     .ex-stats span { font-size: 15px; }
   }
+  @media (min-width: 761px) and (max-width: 900px) { .exec-header { padding: 0 calc(50% - 328px); } }
   /* Phones: each table row becomes its own block, with the column name in front of each cell. */
   @media (max-width: 760px) {
     .ex-table, .ex-table tbody, .ex-table tr, .ex-table tbody th, .ex-table td { display: block; }
@@ -206,22 +276,33 @@ faqs:
     .ex-weeks dd + dt { margin-top: 12px; }
   }
 </style>
-<section class="hero svc-top top-band band-only">
-  <div class="wrap svc-top-grid">
-    <div class="svc-top-head">
-      <div class="eyebrow">Clementine Executive</div>
-      <h1>Your marketing department, in one <em>senior&nbsp;person</em></h1>
+<section class="hero svc-top top-band band-only ex-hero" id="top">
+  <div class="wrap">
+    <div class="ex-hero-head">
+      <div class="eyebrow">Outsourced marketing department</div>
+      <h1>Your marketing department, <span class="ex-line">in one <em>senior&nbsp;person</em></span></h1>
     </div>
-    <div class="svc-top-text hero-text">
-      <p class="lead">I run your company's marketing every month: website, design, SEO, Google and Meta ads, social media and email. You have one person to call, and that person does the work.</p>
-      <div class="meet">
-        <img src="/assets/img/headshot-orange-240.jpg" alt="Mali King" width="68" height="68">
-        <p>I'm Mali King, a Squarespace Circle Platinum Partner. I've built more than 350 websites, and I worked at a web design agency for 5 years before starting Clementine Design Studio.</p>
+    <div class="ex-hero-grid">
+      <div class="hero-text">
+        <p class="lead">I run your company's marketing every month: website, design, SEO, Google and Meta ads, social media and email. You have one person to call, and that person does the work.</p>
+        <div class="cta-row">
+          <a class="btn" href="#book">Book a Free Consultation</a>
+          <span class="small">Free 20-minute Zoom call</span>
+        </div>
+        <p class="ex-from">From $3,000 a month. Limited to 4 clients at a time.</p>
+        <div class="meet">
+          <img src="/assets/img/headshot-orange-240.jpg" alt="Mali King" width="68" height="68">
+          <p>I'm Mali King, a Squarespace Circle Platinum Partner. I've built more than 350 websites, and I worked at a web design agency for 5 years before starting Clementine Design Studio.</p>
+        </div>
       </div>
-      <p class="ex-from">From $3,000 a month. Limited to 4 clients at a time.</p>
-      <div class="cta-row">
-        <a class="btn" href="#book">Book a Free Consultation</a>
-        <span class="small">Free 20-minute Zoom call</span>
+      {#- The company directory where every name is the same person. It uses the same list as the "What's included" table. -#}
+      <div class="ex-dir">
+        <h2 class="ex-dir-h">Who to call about</h2>
+        <dl>
+          {%- for r in team %}
+          <div><dt>{{ r.short }}</dt><dd>Mali King</dd></div>
+          {%- endfor %}
+        </dl>
       </div>
     </div>
   </div>
@@ -440,3 +521,13 @@ faqs:
 })();
 </script>
 <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+
+<script>
+  /* The Executive header turns solid green once the page scrolls, so it stays readable over the light sections. */
+  (function () {
+    var head = document.querySelector('.exec-header');
+    function set() { head.classList.toggle('stuck', window.scrollY > 24); }
+    window.addEventListener('scroll', set, { passive: true });
+    set();
+  })();
+</script>
