@@ -224,6 +224,7 @@
   .post-body table.fits th, .post-body table.fits td { padding: 12.5px 10px 11.5px; white-space: normal; }
   .post-body table.fits th:first-child, .post-body table.fits td:first-child { padding-left: 16px; width: 38%; }
   .post-body table.fits td:last-child { white-space: nowrap; padding-right: 16px; }
+  .post-body table.fits.long th:first-child, .post-body table.fits.long td:first-child { width: 62%; }
   .post-show { margin-top: 32px; }
   /* Related posts: words only, so three of them don't take three screens (the pictures are too detailed to shrink). */
   .post-related { padding-bottom: 64px; }
