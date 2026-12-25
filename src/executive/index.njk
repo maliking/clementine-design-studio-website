@@ -153,8 +153,8 @@ faqs:
   .ex-dir-h { margin: 0; padding-bottom: 14px; font: 500 16px/1.4 "Instrument Sans", system-ui, sans-serif; letter-spacing: 0; color: var(--top-muted); margin-top: -4px; }
   .ex-dir dl { margin: 0; border-bottom: 1px solid var(--line); }
   .ex-dir dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 9px 0 10px; border-top: 1px solid var(--line); }
-  .ex-dir dt { font-size: 18px; }
-  .ex-dir dd { margin: 0; font-family: var(--display); font-weight: var(--h-weight); letter-spacing: var(--h-track); font-size: 25px; line-height: 1.1; white-space: nowrap; }
+  .ex-dir dt { font-size: 18px; color: var(--top-ink); }
+  .ex-dir dd { margin: 0; font-size: 14px; font-weight: 500; color: #C8D8CD; }
   .ex-hero .meet { margin-top: 30px; }
   .ex-hero .meet p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--top-muted); }
   /* Rest of the page: bigger section titles and more room */
@@ -232,7 +232,6 @@ faqs:
     .ex-hero .lead { font-size: 19px; margin-top: 0; }
     .ex-hero .cta-row { margin-top: 28px; }
     .ex-dir dt { font-size: 17px; }
-    .ex-dir dd { font-size: 23px; }
     main > .ex-hero:first-of-type::before { top: -76px; }
     main > section h2:not(.ex-dir-h) { font-size: 38px; line-height: 1.05; }
     main > .band { padding: 76px 0; }
@@ -297,12 +296,12 @@ faqs:
           <p>I'm Mali King, a Squarespace Circle Platinum Partner. I've built more than 350 websites, and I worked at a web design agency for 5 years before starting Clementine Design Studio.</p>
         </div>
       </div>
-      {#- The company directory where every name is the same person. It uses the same list as the "What's included" table. -#}
+      {#- The company directory where every name is the same person, kept small and quiet on purpose (Mali 12/25). It uses the same list as the "What's included" table. -#}
       <div class="ex-dir">
         <h2 class="ex-dir-h">Who to call about</h2>
         <dl>
           {%- for r in team %}
-          <div><dt>{{ r.short }}</dt><dd>Mali King</dd></div>
+          <div><dt>{{ r.short }}</dt><dd>Mali</dd></div>
           {%- endfor %}
         </dl>
       </div>
