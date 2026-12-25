@@ -1,11 +1,19 @@
 ---
 layout: base.njk
-title: "Private Practice Website Designer for Therapists"
+title: "Website Design for Therapists in Private Practice"
 description: "Website design for therapists and group practices by Mali King, a Squarespace Circle Platinum Partner. Website-in-a-Day $1,500, custom sites from $3,000."
 extraCss: niche.css
 permalink: /private-practice-therapist-websites.html
 canonicalPath: /private-practice-therapist-websites
+lastmod: "2026-12-25"
 ctaHeading: "Want to talk about your practice's <em>website?</em>"
+monthly:
+  heading: "Can one person handle your website <em>and marketing?</em>"
+  who: "private practices"
+  note: "Google has extra rules for therapy ads, like no ads that follow people around the web after they visit your site. I set yours up with those rules in mind, and my <a href=\"/blog/google-ads-for-therapists-guide\">Google Ads guide for therapists</a> explains them."
+related:
+  heading: "Is one of these <em>you?</em>"
+  cards: [newPractice, takeover, agency]
 reviews:
   heading: "What <em>therapy practices</em> say"
   feature:
@@ -30,6 +38,12 @@ faqs:
     a: "With me, a <a href=\"/website-in-a-day\">Website-in-a-Day</a> is $1,500 for 1 to 5 pages, and a Custom Website starts at $3,000 for 5+ pages. Your Squarespace plan is paid to Squarespace, separate from my fee. As a Squarespace Circle Platinum Partner, I can get you 25% off a new yearly plan."
   - q: "Is Squarespace a good platform for therapists?"
     a: "Yes. It's secure, it's easy to update yourself, and it works with Acuity Scheduling, so clients can book and pay right from your site."
+  - q: "Is Squarespace HIPAA compliant?"
+    a: "Only part of it can be. Squarespace says its regular forms can't be used in a HIPAA-compliant setup. Acuity Scheduling, its booking tool, can be, on the Powerhouse or Premium plan with a signed agreement called a BAA. So I keep website forms to contact details, and anything about a client's health goes through Acuity or the client portal you already use. I'm not a HIPAA consultant, so the final decisions about privacy are yours."
+  - q: "Can I keep the scheduling system I already use?"
+    a: "Yes. I can link the booking buttons on your site to the system you have now. If you don't have one yet, I can set up Acuity Scheduling for you."
+  - q: "Will I own my website?"
+    a: "Yes. Your website, domain and accounts are in your name, so they stay with you if we ever stop working together."
   - q: "How long does it take?"
     a: "A Website-in-a-Day is up in one day, once your text and photos are ready. A Custom Website takes about 3 to 4 weeks."
   - q: "Do you build websites for group practices?"
@@ -47,18 +61,21 @@ faqs:
     Same address on purpose: it's what Google already shows for "private practice therapist websites".
     The four tips are the old article's, shortened. Prices and cards match /services.
     12/11: retitled for "private practice website designer" / "website design for therapists" (AI tools named Mali 0 times
-    for that search). Kept this address instead of a new page so the two don't compete. -#}
+    for that search). Kept this address instead of a new page so the two don't compete.
+    12/25: title and small label now say "website design for therapists" / "therapist website design" (390 US searches a month each, low competition;
+    Google already had the page around position 7 for the second one). Added the questions about HIPAA, keeping a booking system and owning the site.
+    HIPAA facts: support.squarespace.com 360028867231 (Acuity) and 206566737 (form blocks), checked 12/25. -#}
 <section class="hero svc-top top-band band-only">
   <div class="wrap svc-top-grid">
     <div class="svc-top-head">
-      <div class="eyebrow">Private practice website designer</div>
+      <div class="eyebrow">Therapist website design</div>
       <h1>Website design for <em>therapists</em> in private&nbsp;practice</h1>
     </div>
     <div class="svc-top-text hero-text">
       <p class="lead">I build websites for therapists, counselors and group practices that help the right clients find you and feel comfortable reaching out.</p>
       <div class="meet">
         <img src="/assets/img/headshot-orange-240.jpg" alt="Mali King" width="68" height="68">
-        <p>I'm Mali King, a Squarespace web designer in Monterey and the Bay Area. Your site will be easy to update yourself, and I'll show you how.</p>
+        <p>I'm Mali King, a Squarespace Circle Platinum Partner. I've built more than 350 websites, including many for therapists. Yours will be easy to update yourself, and I'll show you how.</p>
       </div>
       <p class="direct">You'll work directly with me.</p>
       <div class="cta-row">
@@ -112,7 +129,7 @@ faqs:
       <ul class="checks">
         <li>A page for each specialty, like anxiety, couples or perinatal work</li>
         <li>Your bio, credentials and approach</li>
-        <li>Online booking through Acuity Scheduling</li>
+        <li>Online booking through Acuity Scheduling, or a link to the system you already use</li>
         <li>Your rates and insurance information, easy to find</li>
         <li>Pages for your privacy policy and Notice of Privacy Practices</li>
         <li>A site that works well on phones</li>
@@ -211,6 +228,12 @@ faqs:
   </div>
 </section>
 
+{%- set monthlyTint = true %}
+{% include "niche-monthly.njk" %}
+
+{%- set relatedTint = false %}
+{% include "niche-links.njk" %}
+
 {% include "niche-reviews.njk" %}
 
 {% include "niche-faq.njk" %}
@@ -225,7 +248,7 @@ faqs:
   "url": site.url + canonicalPath,
   "provider": { "@id": site.url + "/#business" },
   "audience": { "@type": "Audience", "audienceType": "Therapists, counselors and group practices" },
-  "areaServed": [{ "@type": "AdministrativeArea", "name": "Monterey County, CA" }, { "@type": "Place", "name": "San Francisco Bay Area, CA" }, { "@type": "Country", "name": "United States" }],
+  "areaServed": { "@type": "Country", "name": "United States" },
   "offers": [
     { "@type": "Offer", "name": "Website-in-a-Day", "description": "A 1 to 5 page Squarespace website, built in one day.", "url": site.url + "/website-in-a-day", "price": "1500", "priceCurrency": "USD" },
     { "@type": "Offer", "name": "Custom Website", "description": "A custom website of 5+ pages, live in about 3 to 4 weeks.", "priceSpecification": { "@type": "PriceSpecification", "minPrice": "3000", "priceCurrency": "USD" } },

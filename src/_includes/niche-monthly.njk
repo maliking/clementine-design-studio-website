@@ -1,0 +1,25 @@
+{#- "Can one person handle the website and the marketing?" for the industry pages (12/25). AI tools often tell people that one person can't,
+    so this answers it plainly, with prices. Reads `monthly` from the page's front matter: `heading`, `who` ("small firms") and
+    `note` (one paragraph about that industry). Prices match /services and /monthly-plans. Change them there first, then here.
+    Set `monthlyTint` before the include when the section sits on linen, so the list goes on a white card. -#}
+<section class="band{% if monthlyTint %} tint{% endif %}" id="marketing">
+  <div class="wrap niche-list">
+    <div>
+      <div class="eyebrow">After your site is live</div>
+      <h2>{{ monthly.heading | safe }}</h2>
+      <div class="two-p">
+        <p>For most {{ monthly.who }}, yes. Keeping your website up to date, improving how you show up on Google and running a steady ad campaign is part-time work, and I do all three.</p>
+        <p>{{ monthly.note | safe }}</p>
+      </div>
+    </div>
+    <div class="sense{% if monthlyTint %} on-card{% endif %}">
+      <p class="list-intro">Pick what you need:</p>
+      <ul class="checks">
+        <li><b>Website maintenance:</b> $300 a month, with up to 2 hours of changes</li>
+        <li><b>SEO:</b> from $400 a month. There's no setup fee with a new website from me. Otherwise, setup is $1,200 to $3,000.</li>
+        <li><b>Google Ads:</b> from $750 to set up, then from $500 a month, plus your ad budget</li>
+      </ul>
+      <p class="after-note">All of these are month to month. See everything that's included on my <a href="/monthly-plans">monthly plans</a> page.</p>
+    </div>
+  </div>
+</section>
