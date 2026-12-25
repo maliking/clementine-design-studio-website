@@ -1,0 +1,19 @@
+{#- Three cards that point to a page for a more specific situation (12/25). The page's front matter picks the cards from
+    _data/nicheLinks.json: `related: { heading: "... <em>...</em>", cards: [takeover, agency] }`.
+    Set `relatedTint` before the include to put the section on linen. -#}
+<section class="band{% if relatedTint %} tint{% endif %}" id="related">
+  <div class="wrap">
+    <div class="niche-plans-head">
+      <h2>{{ related.heading | safe }}</h2>
+    </div>
+    <div class="tips three niche-links">
+      {%- for key in related.cards %}{% set c = nicheLinks[key] %}
+      <div class="tip">
+        <h3>{{ c.heading }}</h3>
+        <p>{{ c.text }}</p>
+        <p class="more"><a href="{{ c.url }}">{{ c.link }}</a></p>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
