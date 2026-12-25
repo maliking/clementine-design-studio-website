@@ -139,8 +139,8 @@ faqs:
   main > .ex-hero:first-of-type::before { top: -92px; }
   .exec-header::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: var(--top-bg); opacity: 0; transition: opacity .3s; }
   .exec-header.stuck::before { opacity: 1; }
-  .exec-header .logo img { width: 204px; position: relative; top: -3px; }
-  .exec-header .nav { gap: 36px; font-size: 16px; }
+  .exec-header .logo img { width: 310px; }
+  .exec-header .nav { gap: 36px; font-size: 16px; position: relative; top: 2px; }
   .exec-header .btn-head { margin-left: 10px; }
   /* Hero */
   .ex-hero { padding: 60px 0 96px; }
@@ -212,6 +212,7 @@ faqs:
     .ex-hero .cta-row { flex-wrap: wrap; gap: 12px 22px; }
     main > section h2:not(.ex-dir-h) { font-size: 50px; }
     .exec-header .nav { gap: 26px; }
+    .exec-header .logo img { width: 272px; }
   }
   @media (max-width: 1000px) {
     .plans.ex-plans { grid-template-columns: minmax(0, 1fr); }
@@ -223,7 +224,7 @@ faqs:
   @media (max-width: 900px) {
     html { scroll-padding-top: 76px; }
     .exec-header { height: 76px; }
-    .exec-header .logo img { width: 160px; }
+    .exec-header .logo img { width: 272px; max-width: calc(100vw - 96px); }
     html.menu-open .exec-header::before { opacity: 0; }
     .ex-hero { padding: 28px 0 60px; }
     .ex-hero h1 { font-size: clamp(42px, 11.6vw, 72px); line-height: 1; }
@@ -255,6 +256,7 @@ faqs:
     .ex-stats b { font-size: 36px; }
     .ex-stats span { font-size: 15px; }
   }
+  @media (max-width: 364px) { .cal-box { min-width: 0 !important; } }
   @media (min-width: 761px) and (max-width: 900px) { .exec-header { padding: 0 calc(50% - 328px); } }
   /* Phones: each table row becomes its own block, with the column name in front of each cell. */
   @media (max-width: 760px) {
