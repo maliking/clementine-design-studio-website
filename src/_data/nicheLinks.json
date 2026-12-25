@@ -28,5 +28,11 @@
     "text": "See a therapy website I built, how online booking works and what it costs.",
     "link": "See therapist websites",
     "url": "/private-practice-therapist-websites"
+  },
+  "adsDentists": {
+    "heading": "Want more new patients from Google?",
+    "text": "I set up and manage Google Ads, so people searching for a dentist nearby can find your practice.",
+    "link": "See Google Ads for dentists",
+    "url": "/google-ads-for-dentists"
   }
 }

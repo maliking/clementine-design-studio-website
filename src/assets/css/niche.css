@@ -16,6 +16,8 @@
 .niche-work { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; }
 .niche-work .pf-card { list-style: none; }
 /* A smaller card (dentists page): Mali didn't want that example shown big. */
+/* `.small` is also the site's small grey caption style, so put the normal text size and color back (12/25). */
+.niche-work.small { font-size: 18px; color: var(--ink); }
 @media (min-width: 901px) { .niche-work.small { grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); } }
 .niche-work-text p + p { margin-top: 16px; }
 .niche-work-text h2 { margin-bottom: 24px; }
