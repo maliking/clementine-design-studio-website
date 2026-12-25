@@ -23,6 +23,7 @@
   "name": title,
   "description": description,
   "image": (site.url + post.image) if post.image else undefined,
+  "articleSection": (post.category | categoryLabel(blogCategories.groups)) if post.category else undefined,
   "datePublished": post.published,
   "dateModified": post.modified,
   "author": { "@type": "Person", "@id": site.url + "/#mali", "name": "Mali King", "url": site.url + "/about" },
