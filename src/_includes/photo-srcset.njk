@@ -1,0 +1,3 @@
+{#- Smaller copies of a blog photo for the browser to pick from. Needs `photo` (its address) and `photoSizes` (how wide it shows). -#}
+{%- set copies = blogPhotoSizes[photo] or [] -%}
+{% if copies.length %} srcset="{% for w in copies %}{{ photo | replace('.jpg', '-' + w + '.webp') }} {{ w }}w, {% endfor %}{{ photo }} 1200w" sizes="{{ photoSizes }}"{% endif %} width="1200" height="800"
