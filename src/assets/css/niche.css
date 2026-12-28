@@ -28,7 +28,7 @@
 .niche-sites .pf-grid { margin: 0; }
 @media (min-width: 901px) and (max-width: 1180px) {
   .niche-sites .pf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-  .niche-sites .pf-body { padding: 18px 18px 20px; }
+  .niche-sites .pf-body { padding: 18px 18px 17.2px; }
   .niche-sites .pf-body h3 { font-size: 23px; }
 }
 
