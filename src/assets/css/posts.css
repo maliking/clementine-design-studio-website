@@ -164,6 +164,11 @@
 .author-name { font-family: var(--display); font-weight: var(--h-weight); letter-spacing: var(--h-track); font-size: 28px; line-height: 1.2; color: var(--ink); margin-bottom: 10px; }
 .author-name a { color: inherit; text-decoration: none; }
 .author-name a:hover { color: var(--accent-ink); }
+.fav-line { margin-top: 18px; }
+.fav-add { margin-top: 6px; }
+.author .fav-add a { font-weight: 600; color: var(--accent-text); }
+.fav-add svg { width: 14px; height: 13.4px; margin-right: 8px; vertical-align: -.7px; fill: currentColor; }
+.fav-add a:hover span { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Topic buttons (same pills as the portfolio) and "Show more posts" on /blog (12/25). */
 .post-lead[hidden], .post-card[hidden], .post-show[hidden] { display: none; }
