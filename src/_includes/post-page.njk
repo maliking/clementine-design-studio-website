@@ -28,6 +28,11 @@
       <p class="eyebrow">About the author</p>
       <p class="author-name"><a href="/about">Mali King</a></p>
       <p>I’m a Squarespace expert with a BA in Communication Design (with an emphasis in web design), and I’ve designed hundreds of websites over the past 7+ years. I love working with small businesses and entrepreneurs to create beautiful, functional websites that stand out from the competition and attract the right clients.</p>
+      {%- if listUrl == "/blog" %}
+      {#- Google's favorites tool (12/28). Google's rules: the link says "Add to favorites", and the address after q= is the whole site, never /blog. https://developers.google.com/search/docs/appearance/preferred-sources #}
+      <p class="fav-line">If this post helped, you can add my site to your Google favorites so it’s more likely to come up when you search.</p>
+      <p class="fav-add"><a href="https://www.google.com/preferences/favorites?q=clementinedesign.studio" target="_blank" rel="noopener"><svg viewBox="1.8 1.9 16.4 15.7" aria-hidden="true" focusable="false"><path d="M10 1.9l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><span>Add to favorites</span></a></p>
+      {%- endif %}
       </div>
     </aside>
   </div>
