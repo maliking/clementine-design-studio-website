@@ -3,6 +3,7 @@
   "url": "https://clementinedesign.studio",
   "consultUrl": "/consultation/",
   "gaId": "G-5D09TW83EK",
+  "reviewCount": 117,
   "nav": [
     { "key": "home", "label": "Home", "url": "/" },
     { "key": "about", "label": "About", "url": "/about" },

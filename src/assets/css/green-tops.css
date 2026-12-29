@@ -57,6 +57,10 @@ main > section:first-of-type .facts-list li { background: rgba(238, 231, 219, .0
 
 /* Contact: its band is drawn by the side column (computers) and the intro (phones). */
 .contact-aside::before, .contact-intro::before { box-shadow: 0 0 0 100vmax var(--top-bg); }
+/* The glow runs the full width of the page, so it isn't cut off at the edges of the text column (12/28). */
+.contact-page { overflow-x: clip; }
+.contact-aside::before { top: -640px; left: calc((100vw - min(100vw, 1296px)) / -2 - 48px); right: auto; width: 100vw; }
+@media (max-width: 900px) { .contact-intro::before { left: 50%; right: auto; width: 100vw; margin-left: -50vw; } }
 
 /* Phone menu: the same green. */
 @media (max-width: 900px) {
