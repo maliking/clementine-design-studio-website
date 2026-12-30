@@ -111,7 +111,7 @@
   .post-body table.stack { display: block; min-width: 0; }
   .post-body table.stack thead { display: none; }
   .post-body table.stack tbody { display: block; }
-  .post-body table.stack tr { display: block; padding: 18.5px 18px 17.5px; border-bottom: 1px solid var(--line); }
+  .post-body table.stack tr { display: block; padding: 18.5px 18px 13.5px; border-bottom: 1px solid var(--line); }
   .post-body table.stack tr:last-child { border-bottom: 0; }
   .post-body table.stack tbody th { display: block; padding: 0 0 8px; border: 0; color: var(--green); }
   .post-body table.stack tbody td { display: grid; grid-template-columns: 8.4em minmax(0, 1fr); gap: 12px; padding: 4px 0; border: 0; }
