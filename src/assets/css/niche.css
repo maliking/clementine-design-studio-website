@@ -166,6 +166,7 @@
 .price-table b { font-weight: 600; }
 .price-table a { box-shadow: 0 1px 0 var(--accent); }
 .price-note { margin-top: 24px; max-width: 46em; font-size: 17px; }
+.price-note + .price-note { margin-top: 14px; }
 @media (max-width: 900px) {
   .price-table { margin-top: 32px; }
   .price-table th, .price-table td { padding: 16.5px 20px 15.5px; font-size: 16.5px; }
