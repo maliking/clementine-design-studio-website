@@ -104,7 +104,7 @@
     observers.push(io);
     info.tiles.forEach(function (h, i) {
       var im = document.createElement('img');
-      im.width = info.w; im.height = h; im.alt = i === 0 ? 'The whole ' + p.name + ' home page on a ' + (kind === 'desktop' ? 'computer' : 'phone') : '';
+      im.width = info.w; im.height = h; im.alt = i === 0 ? (p.alt ? p.alt + ', the whole page' : 'The whole ' + p.name + ' home page') + ' on a ' + (kind === 'desktop' ? 'computer' : 'phone') : '';
       im.decoding = 'async';
       im.style.aspectRatio = info.w + ' / ' + h; // same shape whichever copy loads, so the slices still meet exactly
       im.onload = function () { im.classList.add('ready'); };

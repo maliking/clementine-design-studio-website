@@ -156,3 +156,24 @@
 .cta-row { flex-wrap: wrap; row-gap: 12px; }
 .cta-row .btn { white-space: nowrap; }
 @media (min-width: 901px) and (max-width: 1180px) { .case .stat { grid-template-columns: minmax(0, 1fr); row-gap: 2px; align-content: center; min-height: 121px; } }
+
+/* Price comparison table on the law firm page (12/31). Two short columns, so it stays a normal table on phones. */
+.price-table { width: 100%; margin-top: 48px; border-collapse: separate; border-spacing: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; text-align: left; }
+.price-table th, .price-table td { padding: 20px 32px; font-size: 17.5px; line-height: 1.45; font-weight: 400; vertical-align: top; border-top: 1px solid var(--line); }
+.price-table thead th { border-top: 0; background: var(--dark); color: var(--on-dark); font-size: 16px; font-weight: 600; }
+.price-table :is(th, td):last-child { width: 32%; }
+.price-table td { font-weight: 600; font-variant-numeric: tabular-nums; }
+.price-table b { font-weight: 600; }
+.price-table a, .price-note a { box-shadow: 0 1px 0 var(--accent); }
+.price-note { margin-top: 24px; max-width: 46em; font-size: 17px; }
+.price-note + .price-note { margin-top: 14px; }
+@media (max-width: 900px) {
+  .price-table { margin-top: 32px; }
+  .price-table th, .price-table td { padding: 16.5px 20px 15.5px; font-size: 16.5px; }
+  .price-table thead th { font-size: 15.5px; }
+  .price-table :is(th, td):last-child { width: 40%; padding-left: 0; }
+}
+/* A heading beside plain text, with no box (12/31): nothing under the heading, so the space above and below matches. */
+.niche-list.plain h2 { margin-bottom: 2.75px; }
+.nowrap { white-space: nowrap; }
+@media (max-width: 900px) { .niche-list.plain { gap: 22px; } .niche-list.plain h2 { margin-bottom: 0; } }
