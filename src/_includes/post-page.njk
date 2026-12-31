@@ -6,7 +6,7 @@
   <div class="wrap post-wrap">
     <a class="post-back" href="{{ listUrl }}"><span aria-hidden="true">←</span> {{ listLabel }}</a>
     <p class="post-date">{% if post.updatedLabel %}Updated <time datetime="{{ post.modified | truncate(10, true, '') }}">{{ post.updatedLabel }}</time>{% else %}<time datetime="{{ post.date }}">{{ post.dateLabel }}</time>{% endif %} · Written by <a href="/about">Mali King</a>{% if post.category %} · <a href="/blog#{{ post.category }}">{{ post.category | categoryLabel(blogCategories.groups) }}</a>{% endif %}</p>
-    <h1>{{ post.title }}</h1>
+    <h1>{{ post.h1 or post.title }}</h1>
   </div>
 </section>
 

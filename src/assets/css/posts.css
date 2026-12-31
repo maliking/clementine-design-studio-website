@@ -102,6 +102,8 @@
 .post-body th, .post-body td { text-align: left; vertical-align: top; padding: 14.5px 16px 13.5px; border-bottom: 1px solid var(--line); }
 .post-body thead th { font-size: 15px; font-weight: 700; color: var(--green); }
 .post-body tbody tr:last-child td { border-bottom: 0; }
+/* The last row has no line under it, so it gets that 1px back as padding (12/31). */
+.post-body tbody tr:last-child :is(th, td) { padding-bottom: 14.5px; }
 .post-body tbody td:first-child { font-weight: 600; white-space: nowrap; }
 /* Comparison tables (class "stack"): each row turns into a labeled block on phones, so no column is hidden off to the side. */
 .post-body table.stack tbody th { font-weight: 600; }
@@ -234,6 +236,9 @@
   .post-body table.fits th, .post-body table.fits td { padding: 12.5px 10px 11.5px; white-space: normal; }
   .post-body table.fits th:first-child, .post-body table.fits td:first-child { padding-left: 16px; width: 38%; }
   .post-body table.fits td:last-child { white-space: nowrap; padding-right: 16px; }
+  .post-body table.fits tbody tr:last-child td { padding-bottom: 12.5px; }
+  .post-body table.fits.sums td:last-child { white-space: normal; }
+  .post-body table.fits.sums th:first-child, .post-body table.fits.sums td:first-child { width: 37%; }
   .post-body table.fits.long th:first-child, .post-body table.fits.long td:first-child { width: 62%; }
   .post-show { margin-top: 32px; }
   /* Related posts: words only, so three of them don't take three screens (the pictures are too detailed to shrink). */
