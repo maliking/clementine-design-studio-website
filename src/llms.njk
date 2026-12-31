@@ -53,7 +53,7 @@ All prices are in US dollars. After a free 20-minute consultation, I send a quot
 
 ## Blog
 
-{% for post in blogPosts %}- [{{ post.title | safe }}]({{ site.url }}{{ post.url }}){% if post.seoDescription %}: {{ post.seoDescription | safe }}{% endif %}
+{% for post in blogPosts %}- [{{ post.title | safe }}]({{ site.url }}{{ post.url }}){% if post.llms or post.seoDescription %}: {{ (post.llms or post.seoDescription) | safe }}{% endif %}
 {% endfor %}
 ## Squarespace plugins and code
 
