@@ -164,7 +164,7 @@
 .price-table :is(th, td):last-child { width: 32%; }
 .price-table td { font-weight: 600; font-variant-numeric: tabular-nums; }
 .price-table b { font-weight: 600; }
-.price-table a { box-shadow: 0 1px 0 var(--accent); }
+.price-table a, .price-note a { box-shadow: 0 1px 0 var(--accent); }
 .price-note { margin-top: 24px; max-width: 46em; font-size: 17px; }
 .price-note + .price-note { margin-top: 14px; }
 @media (max-width: 900px) {
