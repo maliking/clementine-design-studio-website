@@ -177,3 +177,11 @@
 .niche-list.plain h2 { margin-bottom: 2.75px; }
 .nowrap { white-space: nowrap; }
 @media (max-width: 900px) { .niche-list.plain { gap: 22px; } .niche-list.plain h2 { margin-bottom: 0; } }
+/* Short website cards that open another page (12/31, /squarespace-web-designer): same look as the ones on the homepage. */
+.niche-plans a.plan { color: inherit; transition: transform .2s ease, box-shadow .2s ease; }
+.niche-plans a.plan:hover { transform: translateY(-2px); box-shadow: 0 24px 50px -28px rgba(40, 30, 10, .35); }
+.niche-plans .plan .more { margin-top: auto; padding-top: 24px; font-weight: 600; color: var(--green); }
+.niche-plans .plan .more::after { content: " \2192"; }
+/* A heading on its own beside a box (12/31): no space kept for a line under it, so it sits level with the middle of the box. */
+.niche-list.head-only h2 { margin-bottom: 2.75px; }
+@media (max-width: 900px) { .niche-list.head-only h2 { margin-bottom: 0; } }
