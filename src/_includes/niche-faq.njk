@@ -1,6 +1,8 @@
 {#- Questions and answers for the industry pages (law firms, therapists). Reads `faqs` from the page's front matter
-    and writes both the visible list and the FAQPage schema Google and AI tools read, so the two always match. -#}
-<section class="band niche-faq" id="questions">
+    and writes both the visible list and the FAQPage schema Google and AI tools read, so the two always match.
+    A page can also answer one question near the top: `answer: { q, a }` in its front matter goes first in the schema (the page shows it itself).
+    Set `faqTint` before the include to put the section on linen. -#}
+<section class="band{% if faqTint %} tint{% endif %} niche-faq" id="questions">
   <div class="wrap niche-faq-grid">
     <div>
       <div class="eyebrow">Questions</div>
@@ -21,6 +23,9 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {%- if answer %}
+    { "@type": "Question", "name": {{ answer.q | dump | safe }}, "acceptedAnswer": { "@type": "Answer", "text": {{ answer.a | striptags | dump | safe }} } },
+    {%- endif %}
     {%- for f in faqs %}
     { "@type": "Question", "name": {{ f.q | dump | safe }}, "acceptedAnswer": { "@type": "Answer", "text": {{ f.a | striptags | dump | safe }} } }{% if not loop.last %},{% endif %}
     {%- endfor %}

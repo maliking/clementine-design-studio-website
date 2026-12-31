@@ -60,7 +60,7 @@ faqs:
     </div>
     <ul class="pf-grid" id="pf-grid">
       {%- set pfHref = "" %}
-      {%- for slug in ["cooc-associates", "oakland-chinatown-chamber", "iza-erkin"] %}
+      {%- for slug in ["california-law-firm", "oakland-chinatown-chamber", "iza-erkin"] %}
       {%- for p in portfolio.projects %}{% if p.slug == slug %}
       {% include "pf-card.njk" %}
       {%- endif %}{% endfor %}

@@ -53,13 +53,14 @@
       "about": "A guide who leads forest bathing walks, based on the Japanese practice of shinrin-yoku. The site explains what forest bathing is and covers group, private and corporate walks, with an easy way to sign up for the next one."
     },
     {
-      "slug": "chan-adr",
+      "slug": "mediation-practice",
       "home": 4,
-      "name": "Chan ADR",
+      "name": "Mediation practice",
+      "alt": "Home page of a mediation practice website",
       "type": "Mediation Services",
       "group": "experts",
       "tags": ["grounded", "trustworthy", "calm"],
-      "about": "A mediation practice in the Seattle area led by Priscilla Chan, a Cantonese-speaking mediator and former Assistant U.S. Attorney. The site covers her background, how the mediation process works, testimonials and a blog, with a way to schedule a mediation."
+      "about": "A mediation practice that handles disputes outside of court. The site introduces the mediator and explains how mediation works, with testimonials, a blog and a form for scheduling a mediation."
     },
     {
       "slug": "cfo-beauty",
@@ -152,12 +153,13 @@
       "about": "A company that makes branded merchandise and corporate gifts, from new hire kits and apparel to event giveaways. The site covers its services, past work, lookbooks and trends, with a shop and a form to start a project."
     },
     {
-      "slug": "cooc-associates",
-      "name": "Cooc & Associates",
+      "slug": "california-law-firm",
+      "name": "California law firm",
+      "alt": "Home page of a California law firm website",
       "type": "Law Firm",
       "group": "experts",
       "tags": ["classic", "trustworthy", "clear"],
-      "about": "A law firm with offices in Oakland and San Francisco that handles general civil cases, family law and personal injury. The site covers its practice areas, attorneys, a blog and legal resources, with a client portal, a language switcher and a way to request a consultation."
+      "about": "A California law firm that handles general civil cases, family law and personal injury. The site covers its practice areas, attorneys, a blog and legal resources, with a client portal, a language switcher and a way to request a consultation."
     },
     {
       "slug": "the-surrogacy-co",
