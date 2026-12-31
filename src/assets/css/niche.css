@@ -124,6 +124,24 @@
 .niche-list > div > .two-p { margin-top: 4px; }
 .two-p a, .tip a { box-shadow: 0 1px 0 var(--accent); }
 /* On a linen band the linen box disappears, so the list sits on a white card instead. */
+/* The $300 price at the top of the maintenance box on Monthly Plans (12/31), same look as the prices on the plan cards. */
+.sense .plan-meta { margin-top: 0; }
+.sense .price { font-family: var(--display); font-weight: var(--h-weight); letter-spacing: var(--h-track); font-size: 44px; line-height: 1.05; white-space: nowrap; color: var(--accent-ink); }
+@media (max-width: 900px) { .sense .price { font-size: 34px; } }
+/* Monthly Plans (12/31), measured letter to edge: the same space above and below the words in both boxes, and in the dark website card. */
+.sense.fit { padding-bottom: 33.3px; }
+.sense.fit:has(.price) { padding-top: 37.5px; }
+.niche-list .sense.fit .plan-meta + .checks { margin-top: 24.75px; }
+.plans .link-card { padding-bottom: 52.5px; }
+@media (min-width: 601px) { .hero-text .lead + .lead + .meet { margin-top: 24px; } }
+.hero-text .lead + .lead + .meet p { padding-top: 2px; }
+@media (min-width: 901px) { .two-p.fit { padding-top: 2px; } }
+@media (max-width: 900px) {
+  .sense.fit { padding-bottom: 24.8px; }
+  .sense.fit:has(.price) { padding-top: 31.3px; padding-bottom: 25.9px; }
+  .sense.fit .checks li::before { top: 3px; }
+  .plans .link-card { padding-bottom: 37px; }
+}
 .sense.on-card { background: var(--card); border: 1px solid var(--line); }
 /* A list with no intro line starts at the top padding, so the box is evenly padded. */
 .niche-list .sense > .checks:first-child { margin-top: 0; }
