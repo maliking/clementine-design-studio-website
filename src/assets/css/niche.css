@@ -173,6 +173,6 @@
   .price-table :is(th, td):last-child { width: 40%; padding-left: 0; }
 }
 /* A heading beside plain text, with no box (12/31): nothing under the heading, so the space above and below matches. */
-.niche-list.plain h2 { margin-bottom: 0; }
+.niche-list.plain h2 { margin-bottom: 2.75px; }
 .nowrap { white-space: nowrap; }
-@media (max-width: 900px) { .niche-list.plain { gap: 22px; } }
+@media (max-width: 900px) { .niche-list.plain { gap: 22px; } .niche-list.plain h2 { margin-bottom: 0; } }
