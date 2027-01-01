@@ -275,3 +275,10 @@
   for = "/assets/fonts/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# The C4 Leaders podcast editor is a tool for one podcast, so Google shouldn't list it (Mali, 12/31). The link still works.
+# Don't block /podcast/ in robots.txt: Google has to open the page to see this.
+[[headers]]
+  for = "/podcast/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
