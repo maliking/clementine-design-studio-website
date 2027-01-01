@@ -3,7 +3,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/favicon.ico": "favicon.ico" });
   // IndexNow key (lets OpenSEO tell Bing and others when a page changes). Added 11/25.
   eleventyConfig.addPassthroughCopy({ "src/a1cefb92303848fb980444ad47d7f6e5.txt": "a1cefb92303848fb980444ad47d7f6e5.txt" });
-  // C4 Leaders podcast editor at /podcast/ (added 12/31). One finished file, copied as is: no header, footer, analytics or sitemap entry.
+  // C4 Leaders podcast editor at /podcast/ (added 12/31). Five finished files, copied as is: no header, footer, analytics or sitemap entry. Update all five together.
   eleventyConfig.ignores.add("src/podcast/**");
   eleventyConfig.addPassthroughCopy({ "src/podcast": "podcast" });
   eleventyConfig.addGlobalData("year", () => new Date().getFullYear());
