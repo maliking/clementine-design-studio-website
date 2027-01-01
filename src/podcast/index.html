@@ -251,6 +251,42 @@ input[type=text],textarea,select{font-weight:400}
 #capTools select{min-width:0}
 #preview{flex-wrap:nowrap}
 @media(max-width:1120px){#cutActions #tryClip,#cutActions #endCheck{padding-inline:7px}}
+/* Phones: the video stays at the top and the controls scroll under it. */
+@media(max-width:760px){
+html{scroll-padding:calc(56.25vw + 70px) 0 80px}
+html,body,main{height:auto;overflow:visible}
+main,section{display:block}
+header{height:56px}
+h1{font-size:clamp(15px,4.9vw,21px);padding-top:5px;white-space:nowrap}
+#keys{display:none}
+#open{white-space:nowrap;flex-shrink:0}
+section>div{display:contents}
+#viewer{position:sticky;top:0;z-index:10;display:block;container-type:normal;padding:12px 18px 0;border-bottom:1px solid var(--line)}
+#screen,body:not(.loaded) #screen{width:100%}
+body:not(.loaded) #viewer{padding-bottom:12px}
+#timeline{height:168px;border-top:0;padding:14px 18px}
+#rail{width:100%;grid-template-rows:28px 24px 1fr}
+.grip:after{content:'';position:absolute;inset:0 -12px}
+aside{display:block;overflow:visible;border-left:0;border-top:1px solid var(--line)}
+#tabs{height:48px}
+[role=tabpanel]{display:block}
+.body{overflow:visible}
+footer{position:sticky;bottom:0;z-index:5;background:white}
+footer button,footer button.here{min-height:44px}
+input[type=text],textarea,select{font-size:16px}
+#raw,#rawSave{font-size:12px;padding:0 8px}
+#preview:has(#rawSave:not([hidden])){height:auto;flex-wrap:wrap;padding:5px 0 8px;row-gap:6px}
+#rawSave:not([hidden]){order:2;flex:1}
+#raw:has(~#rawSave:not([hidden])){order:1;flex:1;margin-right:8px}
+#preview:has(#rawSave:not([hidden])):before{content:'';order:1;width:100%}
+}
+@media(max-width:350px){
+header{padding:0 14px}
+h1{font-size:14px}
+#open{padding:0 10px}
+#tabs{overflow-x:auto;scrollbar-width:none}
+#tabs button{flex-shrink:0;padding:0 7px}
+}
 </style>
 <main>
 <header><div><div class="eyebrow">A C4 Leaders podcast</div><h1>Life’s Essential <em>Ingredients</em></h1></div>
