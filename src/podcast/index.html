@@ -127,88 +127,130 @@
 
 *{box-sizing:border-box}
 body{margin:0;color:var(--ds-color-body);background:var(--ds-color-white);font:400 16px/1.72 var(--ds-font-body);font-synthesis:none;-webkit-font-smoothing:antialiased}
-main{max-width:1490px;width:94%;margin:30px auto}
-header,.row,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
-header{padding-bottom:20px;border-bottom:1px solid var(--ds-color-line);margin-bottom:24px}
-h1{font:300 clamp(32px,4.25vw,58px)/1.12 var(--ds-font-heading);letter-spacing:-.015em;color:var(--ds-color-ink);margin:12px 0 0}
-em{color:var(--ds-color-blue)}.eyebrow{font:600 12px/1.4 var(--ds-font-body);text-transform:uppercase;letter-spacing:.22em;color:var(--ds-color-blue);display:flex;align-items:center;gap:16px}
-.eyebrow:before{content:'';background:var(--ds-color-gold);width:32px;height:2px}
-p{margin:8px 0 14px;font:400 15px/1.72 var(--ds-font-body)}
-button,input,textarea,select{font:inherit;max-width:100%;accent-color:var(--ds-color-blue)}
-button{background:var(--ds-color-blue);color:white;cursor:pointer;font:600 14px/1.4 var(--ds-font-body);letter-spacing:.04em;padding:13px 20px;border:1px solid transparent;border-radius:100px}
-button:hover{background:var(--ds-color-blue-dark)}button.gold{background:var(--ds-color-gold);color:var(--ds-color-navy)}
-button.gold:hover{background:var(--ds-color-gold-soft)}
-button.small{font-size:13px;padding:9px 15px;margin:3px 0}
-button.alt{background:white;border:1px solid var(--ds-color-line);color:var(--ds-color-navy)}button.alt:hover{background:var(--ds-color-sky)}
-button:disabled{opacity:.6;cursor:default}
-section{display:grid;grid-template-columns:minmax(0,1fr) 322px;gap:26px;align-items:start}
-#stage{position:relative;aspect-ratio:16/9;background:var(--ds-color-sky-deep);overflow:hidden;border-radius:12px;border:0;box-shadow:0 0 0 1px var(--ds-color-line)}
-#stage>*{position:absolute;inset:0;width:100%;height:100%}video{object-fit:contain}
-#ghost{display:grid;grid-template-columns:1fr 1fr;place-items:center;color:var(--ds-color-body);font:500 clamp(11px,1.4vw,18px) var(--ds-font-body)}#ghost span:last-child{grid-column:span 2}
-aside{box-shadow:var(--ds-shadow-soft);padding:18px 20px;border:1px solid var(--ds-color-line);border-radius:18px}
-label,legend,summary{font:600 14px/1.5 var(--ds-font-body);color:var(--ds-color-ink);display:block}summary{display:list-item;cursor:pointer;font-size:16px}
-details{padding-top:14px;margin:15px 0 0;border-top:1px solid var(--ds-color-line)}
-details label,aside>label{margin-top:12px}output{float:right;color:var(--ds-color-blue)}
-textarea,input[type=text],select{display:block;width:100%;margin-top:5px;background:white;font:400 15px/1.45 var(--ds-font-body);border:1px solid #bdcbdf;padding:8px 10px;border-radius:7px;color:var(--ds-color-ink)}textarea{resize:vertical}
-input[type=range]{width:100%;margin:10px 0 0}small{font:400 13px/1.5 var(--ds-font-body)}
-nav{gap:6px}nav button,nav button:hover{background:transparent;color:var(--ds-color-navy);font:500 14px/1.35 var(--ds-font-body);letter-spacing:0;padding:10px 14px;border:1px solid var(--ds-color-line)}
-nav button:hover{background:var(--ds-color-sky)}nav button[aria-pressed=true]{background:var(--ds-color-navy);color:white}
-#choices{padding:14px 0 0}#preview{margin-top:15px}#status{margin:9px 0 15px}#thumbnote{font-size:14px}
-#stamp{font-variant-numeric:tabular-nums}ol{padding-left:20px;font-size:15px}li{margin:7px 0}strong{font-weight:700;color:var(--ds-color-ink)}#hint{color:var(--ds-color-blue-dark)}#hint:empty{display:none}
+:root{--navy:#11336a;--blue:#0073c8;--gold:#f2b84b;--ink:#192944;--line:#d7e1ef;--muted:#485d7c;--sky:#eef4fb;--edge:clamp(12px,2vh,22px);--bar:clamp(44px,6vh,58px)}
+html,body,main{height:100%;overflow:hidden}
 [hidden]{display:none!important}
-@media(max-width:1000px){section{grid-template-columns:1fr}aside{grid-row:2}main{max-width:840px}header{padding-bottom:12px;margin-bottom:18px}}
-@media(max-width:500px){main{margin-top:18px}nav button{padding:8px;font-size:13px}.eyebrow{font-size:10px;gap:10px}section{gap:12px}}
-
-#count{min-width:0;border:0;margin:0;padding:0 0 2px}
-#count legend{padding:0;margin:0 0 7px}
-.speaker-toggle{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:12px;gap:4px;background:var(--ds-color-sky)}
-.speaker-toggle button{background:transparent;color:var(--ds-color-navy);padding:9px 0;border-radius:9px;letter-spacing:0}
-.speaker-toggle button:hover{background:var(--ds-color-sky-deep)}
-.speaker-toggle button[aria-pressed=true]{background:var(--ds-color-navy);color:#fff}
-#duoFormat{margin-top:12px}
-#whoLabel:not([hidden]){margin-top:12px}
-#thought{margin-top:19px;background:#f3f7fc;border:1px solid #d8e4f3;border-radius:15px;padding:18px 22px;color:#365271}
-#thought h2{font:400 29px/1.12 Newsreader,Georgia,serif;letter-spacing:-.02em;color:#11336a;margin:2px 0}
-#thought h2 em{color:#016cb8}
-#scanMessage,#clipNotice{font-size:14px;line-height:1.5;margin-top:5px}
-#scanMeter{margin-top:10px;width:100%;height:7px;background:#d1e1f3;border:0;border-radius:7px;overflow:hidden;accent-color:#0073c8}
-#scanMeter::-webkit-progress-bar{background:#d1e1f3}#scanMeter::-webkit-progress-value{background:#0073c8}
-#cueRow{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
-#cueChoice{flex:1;min-width:146px;margin:0;font-size:14px}
-#trimBar{margin:20px 0 17px;position:relative;height:7px;background:#d4e0ed;border-radius:6px}
-#trimInside{position:absolute;top:0;height:100%;background:#0073c8;min-width:3px;border-radius:5px}
-#trimCursor{width:3px;height:15px;position:absolute;background:#11336a;top:-4px;border-radius:4px}
-.cutGrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:7px}
-#thought .here{letter-spacing:0;padding:3px 0;color:#005fa4;background:none;font-size:13px}
-#thought .here:hover{text-decoration:underline}
-.cutTime{display:grid;grid-template-columns:43px 1fr 43px;background:white;border:1px solid #becfe2;border-radius:9px;margin-top:5px;overflow:hidden}
-.cutTime button{color:#11336a;font-size:21px;padding:4px;background:white;border-radius:0}
-.cutTime button:hover{background:#deebf8}
-.cutTime input[type=text]{margin:0;border:0;border-radius:0;text-align:center;padding:9px 0;font-weight:500;font-variant-numeric:tabular-nums;min-width:0}
-.cutTime :focus-visible{outline:2px solid #0073c8;outline-offset:-3px}
-#cutOptions{margin:13px 0 14px}#cutOptions label{font-weight:500}#cutLength{font-size:14px;font-variant-numeric:tabular-nums}
-#cutActions{justify-content:flex-start}#cutActions #saveClip{margin-left:auto}
-#clipNotice:not(:empty){margin-top:10px;color:#11336a}
-#clipNotice[data-error="true"]{color:#943514}
-@media(max-width:620px){.cutGrid{grid-template-columns:1fr;gap:10px}#thought{padding:14px}#cutActions{gap:10px}#cutActions #saveClip{width:100%}}
-#ideas{padding-top:15px;margin-top:18px;border-top:1px solid #d6e2ef}
-#ideasList{display:grid;gap:9px;margin-top:10px;max-height:385px;overflow:auto;padding:2px 4px 2px 1px}
-#ideaStatus{font-size:14px;margin:7px 0 3px;line-height:1.45}
-#ideaMeter{width:100%;height:7px;margin:8px 0;border:0;accent-color:#0073c8}
-#ideasList .idea{background:white;border:1px solid #c8d9e9;color:#11336a;width:100%;padding:13px 16px;text-align:left;display:block;letter-spacing:0;border-radius:12px}
-#ideasList .idea:hover{border-color:#6095bf}
-#ideasList .idea[aria-pressed=true]{background:#11336a;color:white;border-color:#11336a}
-.idea .line1{display:flex;justify-content:space-between;gap:5px;align-items:center;flex-wrap:wrap}
-.idea .kind{font-size:12px;letter-spacing:.09em;color:#0067ac;text-transform:uppercase}
-.idea[aria-pressed=true] .kind{color:#f8ce7a}
-.idea .quote{display:block;margin-top:7px;font:400 23px/1.11 Newsreader,Georgia,serif;letter-spacing:-.012em}
-.idea .clock{font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
-#capTools{margin-top:13px}#capMode{width:240px;margin:0;font-size:14px}#editSubs{margin-top:11px;padding-top:11px}#editSubs summary{font-size:14px}
-#subRows{max-height:260px;overflow:auto}#subRows>div{display:grid;grid-template-columns:80px 1fr;gap:5px}#subRows input{font-size:14px;margin:3px 0}
-#subLayer{pointer-events:none}#thought .mini{font-size:23px}
-#picked{font:600 14px Inter;color:#11336a;margin-top:15px}
-#thought #clipNotice{line-height:1.45}
-@media(max-width:520px){#capMode{width:100%}#ideasList .idea .quote{font-size:20px}}
+body{font:400 14px/1.46 Inter,sans-serif;color:var(--ink)}
+main{display:grid;grid-template-rows:clamp(52px,7vh,72px) minmax(0,1fr)}
+header,.row,nav,dialog>div{display:flex;align-items:center;gap:9px;justify-content:space-between}
+header{padding:0 17px;border-bottom:1px solid var(--line)}
+h1,h2{font:400 23px/1.15 Newsreader,serif;letter-spacing:-.025em;margin:0}
+h1{font-size:22px;padding-top:4px}em{color:var(--blue)}.eyebrow{display:none}
+button,input,textarea,select{font:inherit;accent-color:var(--blue);max-width:100%;color:inherit}
+button{cursor:pointer;border:1px solid transparent;border-radius:99px;background:var(--blue);color:white;font:600 13px/1.25 Inter,sans-serif;padding:0 15px;min-height:35px;display:inline-flex;align-items:center;justify-content:center;text-align:center;vertical-align:middle;gap:6px}
+button.alt,nav button{border-color:#bfcee4;color:var(--navy);background:white}
+button:hover{filter:brightness(.95)}button:disabled{opacity:.46;cursor:default}
+button.here,#keys,#back,#forward,#sound{background:transparent;color:var(--navy);padding:0 5px}
+#keys,#play,#back,#forward,#sound{width:34px;min-height:34px;height:34px;padding:0;flex-shrink:0}
+#keys:hover,#back:hover,#forward:hover,#sound:hover,.here:hover{background:#dce9f8}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+section{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(420px,29.2vw,490px)}
+section>div{min-height:0;display:grid;grid-template-rows:1fr clamp(137px,22vh,245px);overflow:hidden}
+#viewer{background:var(--sky);padding:var(--edge) 18px 0;min-height:0;container-type:size;display:grid;place-items:center}
+#screen,#rail{width:var(--picture, min(100cqw, calc((100cqh - var(--bar)) * 16 / 9)));min-width:0}
+#stage{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:#dce8f6}
+#stage>*{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#ghost{display:grid;grid-template-columns:1fr 1fr;place-items:center;color:var(--muted);font-weight:500}
+#ghost span:last-child{grid-column:span 2}
+#preview{height:var(--bar);gap:6px;justify-content:flex-start;white-space:nowrap}
+#play{background:var(--navy);color:white}
+#stamp{font-size:14px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums;margin:0 auto 0 8px}
+#raw,#rawSave{min-height:34px}
+body:not(.loaded) #timeline,body:not(.loaded) #fileInfo,body:not(.loaded) #pane-thought footer{display:none}
+body:not(.loaded) section>div{grid-template-rows:1fr}
+body:not(.loaded) #screen{width:min(98cqw,166cqh)}
+#timeline{display:flex;justify-content:center;min-height:0;border-top:1px solid var(--line);padding:clamp(9px,1.65vh,22px) 18px var(--edge)}
+#rail{display:grid;grid-template-rows:clamp(19px,2.6vh,30px) clamp(27px,4vh,45px) 1fr;width:min(100%,var(--railWidth,100%))}
+#overview,#detail{background:#f4f7fb;position:relative;border-radius:5px;cursor:pointer;touch-action:none;user-select:none;min-height:0}
+#timeline canvas,#time,#selection,#pins{position:absolute;inset:0;width:100%;height:100%;margin:0}
+#time{opacity:0;cursor:pointer;z-index:2}
+#overview:focus-within{outline:1px solid #becde2}
+#pins{pointer-events:none;z-index:4}
+#pins button{position:absolute;width:7px;min-height:0;height:100%;transform:translateX(-50%);background:var(--gold);pointer-events:auto;border-radius:2px;padding:0}
+#pins button[aria-pressed=true]{outline:2px solid var(--navy)}
+#ruler{position:relative;font-size:11px;font-weight:500;color:var(--muted)}
+#ruler span{position:absolute;bottom:4px;transform:translateX(-50%)}
+#selection{background:#fef1d5;right:auto;border-block:3px solid var(--gold)}
+#audio{z-index:1}
+.grip{position:absolute;width:12px;height:100%;z-index:3;transform:translateX(-50%);background:var(--gold);cursor:ew-resize;border-radius:4px;display:grid;place-items:center}
+.grip:before{content:'';height:22%;width:2px;border-radius:2px;background:var(--navy)}
+.grip:hover{filter:brightness(1.05);box-shadow:0 0 0 2px #11336a}
+#needle,#wholeCursor{position:absolute;pointer-events:none;top:0;height:100%;width:2px;z-index:2;background:#cb2121;transform:translateX(-50%)}
+#needle:before{position:absolute;content:'';top:-5px;left:-4px;width:10px;height:10px;border-radius:50%;background:#cb2121}
+aside{border-left:1px solid var(--line);min-height:0;display:grid;grid-template-rows:clamp(45px,5.6vh,58px) 1fr;overflow:hidden}
+#tabs{display:flex;align-items:stretch;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 11px}
+#tabs button{white-space:nowrap;min-width:0;padding:0 5px;border:0;border-radius:0;color:#405372;font-weight:500;background:white;position:relative;font-size:clamp(12.6px,.91vw,15px)}
+#tabs button[aria-selected=true]{color:var(--ink);font-weight:600;box-shadow:inset 0 -3px var(--blue)}
+[role=tabpanel]{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;min-width:0}
+.body{overflow:auto;overscroll-behavior:contain;padding:19px 20px}
+footer{padding:14px 20px;border-top:1px solid var(--line)}
+footer:empty,footer:has(>button[hidden]){display:none}
+footer button,footer button.here{width:100%;min-height:39px;background:var(--blue);color:white;font-size:14px}
+footer button.here:hover{background:#005ba3}
+p,small,#scanMessage,#clipNotice{font-size:13px;line-height:1.5;color:var(--muted);display:block;margin:8px 0}
+p:empty,#clipNotice:empty,#scanMessage:empty{display:none}
+label,legend,summary{font-weight:600;display:block}summary{display:list-item;cursor:pointer;font-size:15px}
+details{border-top:1px solid var(--line);padding-top:16px;margin:16px 0}
+details:first-child{border:0;padding-top:0;margin-top:0}
+details label,.body>label,#duoFormat{margin-top:13px}
+output{float:right;color:var(--blue)}
+textarea,input[type=text],select{display:block;width:100%;margin-top:5px;background:white;border:1px solid #bfcee4;border-radius:7px;padding:8px 10px;min-width:0}
+textarea{resize:vertical}input[type=range]{width:100%;display:block;margin:8px 0 14px}
+input[type=checkbox]{height:16px;width:16px;vertical-align:-3px;margin:0 4px 0 0}
+#count{border:0;margin:0;padding:0}legend{margin-bottom:6px;padding:0}
+.speaker-toggle,nav{display:flex;gap:4px;background:var(--sky);border-radius:10px;padding:4px;width:100%}
+.speaker-toggle button,nav button{flex:auto;padding:0 6px;color:var(--navy);background:transparent;border-radius:8px;border:0;white-space:nowrap}
+.speaker-toggle button[aria-pressed=true],nav button[aria-pressed=true]{color:white;background:var(--navy)}
+#fileInfo{border-top:1px solid var(--line);padding-top:7px;margin-top:14px}
+#fileInfo button{margin:6px 0}
+#pane-thought .body{padding:0}
+#thought>.row{padding:16px 20px}
+#thoughtTitle{padding-top:4px}
+#searchCue{min-height:32px}
+#scanMessage{margin:0 20px 12px}
+progress{width:100%;height:6px;display:block;margin-bottom:10px}
+#mentions button{color:var(--ink);border:0;border-top:1px solid var(--line);border-radius:0;width:100%;min-height:52px;background:white;justify-content:space-between;padding:0 20px;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
+#mentions button[aria-pressed=true]{background:#fff7e7;font-weight:600}
+#mentions button span+span{font-weight:400;color:var(--muted);font-size:13px}
+#mentions button:focus-visible{outline-offset:-2px}
+.cutGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px 20px 0;border-top:1px solid var(--line)}
+.cutTime{display:grid;grid-template-columns:34px 1fr 34px;border:1px solid #b6c8e2;border-radius:7px;margin:6px 0 4px;overflow:hidden}
+.cutTime button{border-radius:0;padding:0;color:var(--navy);font-size:17px;background:white;font-weight:500}
+.cutTime input[type=text]{font-weight:500;font-variant-numeric:tabular-nums;text-align:center;border:0;padding:0;margin:0}
+.cutTime:focus-within{outline:2px solid var(--blue)}
+.cutGrid .here{padding:0;color:var(--blue)}
+#clipBody>small,#cutOptions,#cutActions,#clipNotice{margin:10px 20px}
+#clipBody>small,#clipNotice{font-size:12px}
+#clipNotice{margin-top:14px}#clipNotice[data-error=true]{color:#b32116}
+#cutOptions{margin-block:16px;font-size:13px}#cutOptions label{font-weight:500}
+#cutLength{font-size:11px;color:var(--muted);font-weight:500}
+#cutActions{gap:5px}#cutActions button{font-size:12.5px;padding:0 9px}
+#cutActions #resetCut{padding:0 1px}
+#tryClip:before{content:'';border-left:8px solid currentColor;border-block:5px solid transparent}
+#ideas .here{color:var(--blue);padding:0}
+#capTools{margin-top:14px}#capMode{width:auto;margin:0}
+#subRows>div{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:8px;margin:7px 0}
+#subRows input{margin:0;padding:8px}#subRows .here{font-size:12px}
+dialog{width:340px;max-width:95vw;border:1px solid var(--line);border-radius:15px;padding:18px 22px;color:var(--ink)}
+dialog>div{padding:9px 0}dialog::backdrop{background:#0b234c55}
+kbd{font:600 13px Inter;border:1px solid var(--line);border-radius:6px;padding:3px 9px}
+@media(max-width:1120px){section{grid-template-columns:1fr 390px}#tabs{padding-inline:4px}#tabs button{font-size:12px;padding:0 3px}#rawSave,#raw{font-size:11px;padding:0 5px}#preview{gap:1px}#stamp{font-size:11px}#cutActions button{font-size:12px;padding:0 5px}}
+#resetCut,#sound{border-color:transparent;background:transparent}
+#resetCut:hover,#sound:hover{background:var(--sky)}
+#cutActions #tryClip,#cutActions #endCheck{padding-inline:13px}
+#cutActions{gap:7px}
+#cutActions button{white-space:nowrap}
+#cutActions #resetCut{padding:0 3px}
+#cutActions #tryClip{padding-left:14px}
+#cutActions #tryClip:before{display:none}
+#cutActions #tryClip svg{flex-shrink:0}
+#mentions button span{display:inline-flex;justify-content:center;align-items:center}
+#tabs button:hover{background:#f5f8fd;filter:none}
+#stamp{white-space:nowrap}
+input[type=text],textarea,select{font-weight:400}
+#capTools select{min-width:0}
+#preview{flex-wrap:nowrap}
+@media(max-width:1120px){#cutActions #tryClip,#cutActions #endCheck{padding-inline:7px}}
 </style>
 <main>
 <header><div><div class="eyebrow">A C4 Leaders podcast</div><h1>Life’s Essential <em>Ingredients</em></h1></div>
@@ -223,8 +265,8 @@ nav button:hover{background:var(--ds-color-sky)}nav button[aria-pressed=true]{ba
 <p id="thumbnote">The thumbnail includes the paused video frame. The overlay stays transparent. Both files are 1920 × 1080.</p>
 <div id="thought" aria-labelledby="thoughtTitle" role="region">
  <div id="ideas" hidden>
- <div class="row"><h2>Episode <em>highlights</em></h2><button id="findHighlights">Find highlights</button></div>
- <p id="ideaStatus" role="status">Look for stories, advice and questions across the episode. The English model runs locally and may take several minutes.</p>
+ <div class="row"><h2>Captions</h2><button id="findHighlights">Make captions</button></div>
+ <p id="ideaStatus" role="status">The English model runs locally and may take several minutes.</p>
  <progress id="ideaMeter" hidden max="1" aria-label="Transcription progress"></progress>
  <div class="row" id="importRow"><button class="here" id="importText">Load Zoom captions (.vtt or .srt)</button><input hidden type="file" id="subFile" accept=".vtt,.srt"><button id="getSrt" hidden class="here">Save clip subtitles</button></div>
  <div id="ideasList" aria-label="Suggested highlights"></div>
@@ -670,7 +712,7 @@ function preview(){
  $('whoLabel').hidden=$('who').hidden=mode!==2
 }
 for(const btn of document.querySelectorAll('[data-mode]'))btn.onclick=()=>{
- mode=+btn.dataset.mode;if(rawView)setRaw(false)
+ mode=+btn.dataset.mode;if(view==='thumbnail')chosenDesign=mode;if(rawView)setRaw(false)
  document.querySelectorAll('[data-mode]').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.mode===mode)))
  if(mode&&loaded)grab();preview()
  $('thumbnote').textContent=[
@@ -712,7 +754,7 @@ $('clear').onclick=clearVideo;$('open').onclick=()=>$('file').click()
 $('file').onchange=e=>{let f=e.target.files[0];if(!f)return;clearVideo();thoughtFile=f;url=URL.createObjectURL(f);v.src=url;e.target.value='';$('status').textContent='Opening preview…'}
 const stamp=sec=>Math.floor(sec/60)+':'+(sec%60).toFixed(2).padStart(5,'0')
 let queued=null
-function sync(){if(!loaded||queued!==null)return;drawSubs();$('trimCursor').style.left=(100*v.currentTime/v.duration)+'%';$('time').value=v.currentTime;$('stamp').textContent=stamp(v.currentTime)+'  /  '+stamp(v.duration)}
+function sync(){if(!loaded||queued!==null)return;drawSubs();cursor();$('trimCursor').style.left=(100*v.currentTime/v.duration)+'%';$('time').value=v.currentTime;$('stamp').textContent=stamp(v.currentTime)+'  /  '+stamp(v.duration)}
 function frame(){if(!loaded)return;sync();if(mode)grab();preview()}
 v.onloadeddata=()=>{
  if(!url||!v.videoWidth)return
@@ -765,7 +807,7 @@ function tick(){
 v.onplay=()=>{$('play').textContent='Pause';stopTick();tick()}
 v.onpause=()=>{stopTick();$('play').textContent='Play';frame()}
 v.onerror=()=>{if(url){clearVideo();$('status').textContent='This browser cannot preview this file. Try an H.264 MP4 in Chrome or Edge.'}}
-Promise.all([$('logo').decode(),...['300 83px Newsreader','italic 300 83px Newsreader','400 148px Newsreader','italic 400 148px Newsreader','500 116px Newsreader','italic 500 116px Newsreader','400 29px Inter','500 16px Inter','600 36px Inter','700 16px Inter'].map(f=>document.fonts.load(f,'Life’s Essential Ingredients').then(faces=>{if(!faces.length)throw Error(f)}))]).then(()=>{ready=true;draw();$('portraitBtn').click()}).catch(()=>{$('hint').textContent='Unable to load the embedded artwork or fonts. Reopen this file in a recent Chrome or Edge browser.'})
+Promise.all([$('logo').decode(),...['300 83px Newsreader','italic 300 83px Newsreader','400 148px Newsreader','italic 400 148px Newsreader','500 116px Newsreader','italic 500 116px Newsreader','400 29px Inter','500 16px Inter','600 36px Inter','700 16px Inter'].map(f=>document.fonts.load(f,'Life’s Essential Ingredients').then(faces=>{if(!faces.length)throw Error(f)}))]).then(()=>{ready=true;draw();if(view==='thumbnail')$('portraitBtn').click()}).catch(()=>{$('hint').textContent='Unable to load the embedded artwork or fonts. Reopen this file in a recent Chrome or Edge browser.'})
 
 
 async function unpack(id){
@@ -792,7 +834,8 @@ function clipMessage(text='',error=false){
  $('clipNotice').textContent=text;$('clipNotice').dataset.error=String(error)
 }
 function updateClip(){
- showSubEditor();drawSubs()
+ if(!dragCut)showSubEditor()
+ drawSubs();syncSelection()
  if(!loaded)return
  $('clipStart').value=cutStamp(clipIn);$('clipEnd').value=cutStamp(clipOut)
  $('cutLength').textContent=cutStamp(clipOut-clipIn)+' duration'
@@ -818,7 +861,7 @@ function resetThought(){
  clearIdeas()
  endPreview();stopScan();stopExport()
  thoughtFile=null;hits=[];edited=false
- $('cueChoice').replaceChildren();$('cueRow').hidden=true
+ clearWorkspace()
  $('clipBody').hidden=$('searchCue').hidden=true
  $('scanMessage').textContent='Open a Zoom MP4 to find the spoken phrase automatically. Audio stays on this device.'
  clipMessage()
@@ -827,22 +870,61 @@ function onThoughtLoad(){
  if(!thoughtFile||!Number.isFinite(v.duration)||v.duration<=0||!$('clipBody').hidden)return
  $('ideas').hidden=false;clipIn=0;clipOut=Math.min(45,v.duration)
  $('clipBody').hidden=$('searchCue').hidden=false
- updateClip();scanThought()
+ prepareWorkspace();updateClip();scanThought()
 }
-function useCue(i,jump=true){
+let currentHit=-1, chosenCue=null
+const savedCuts=new Map()
+function rememberCut(){
+ const h=hits[currentHit]
+ if(h)savedCuts.set(h.cue,{start:clipIn,end:clipOut})
+}
+function useCue(i,jump=true,reset=false){
  const h=hits[i];if(!h)return
  endPreview()
- pick=-1;clipLabel="Thought of the Day";edited=jump;clipIn=Math.max(0,h.start);clipOut=Math.min(v.duration,h.end)
- $('cueChoice').value=String(i)
+ currentHit=i;chosenCue=h.cue
+ if(reset)savedCuts.delete(h.cue)
+ const cut=savedCuts.get(h.cue)||h
+ clipIn=Math.max(0,cut.start);clipOut=Math.min(v.duration,cut.end)
+ edited=jump
  updateClip()
- if(jump){v.pause();queued=null;showClipView();v.currentTime=clipIn}
+ if(jump){
+  v.pause();queued=null
+  if(editingClip())showClipView()
+  v.currentTime=clipIn
+ }
  clipMessage(h.pause?'Suggested end at a pause. Listen through the cut and adjust as needed.':'No clear pause found. The suggestion ends after about 45 seconds or at the end of the file.')
 }
-$('cueChoice').onchange=()=>useCue(+$('cueChoice').value)
-$('resetCut').onclick=()=>useCue(+$('cueChoice').value)
+$('resetCut').onclick=()=>useCue(currentHit,true,true)
+function addMention(h){
+ const i=hits.push(h)-1
+ if(h.cue===chosenCue){currentHit=i;rememberCut()}
+ else if(i===0&&chosenCue===null&&!edited&&!renderJob&&previewTimer===null)useCue(i,false)
+ renderMentions()
+}
+function renderMentions(repaint=true){
+ $('thoughtTitle').textContent=thoughtFile?hits.length+' found':'Thought of the Day'
+ $('resetCut').disabled=currentHit<0
+ $('cueRow').hidden=!hits.length
+ const list=$('mentions')
+ if(list.children.length>hits.length)list.replaceChildren()
+ hits.forEach((h,i)=>{
+  let row=list.children[i]
+  if(!row){
+   row=document.createElement('button')
+   row.innerHTML='<span></span><span></span>'
+   row.onclick=()=>useCue(i)
+   list.append(row)
+  }
+  const range=savedCuts.get(h.cue)||h
+  row.firstChild.textContent=cutStamp(range.start)+' – '+cutStamp(range.end)
+  row.lastChild.textContent=+(range.end-range.start).toFixed(1)+' seconds'
+  row.setAttribute('aria-pressed',String(i===currentHit))
+ })
+ drawOverview(repaint)
+}
 async function scanThought(){
  if(!loaded||!thoughtFile)return
- stopScan();hits=[];$('cueChoice').replaceChildren();$('cueRow').hidden=true
+ stopScan();hits=[];currentHit=-1;renderMentions()
  const job=scanJob={}
  $('scanMessage').textContent='Preparing the English speech model on this device…'
  $('searchCue').textContent='Stop scan';$('scanMeter').hidden=false;$('scanMeter').value=0
@@ -861,11 +943,7 @@ async function scanThought(){
    if(job!==scanJob)return
    if(d.error){fail(d.error);return}
    if(d.hit){
-    const h=d.hit;hits.push(h)
-    $('cueChoice').add(new Option('“Thought of the Day” near '+cutStamp(h.cue),String(hits.length-1)))
-    $('cueRow').hidden=false
-    if(hits.length===1&&!edited&&!renderJob&&previewTimer===null)useCue(0,false)
-    else if(hits.length===1)edited=true
+    addMention(d.hit)
    }
    if(d.progress!==undefined){
     $('scanMeter').value=d.progress
@@ -873,7 +951,8 @@ async function scanThought(){
    }
    if(d.done){
     stopScan()
-    $('scanMessage').textContent=hits.length?(hits.length===1?'Found one likely mention.':'Found '+hits.length+' likely mentions. Choose one below.')+(edited?' Use suggestion to switch to this cue.':' Check the suggested cut before saving.'):'No clear mention found. Set the start and end manually or scan again.'
+    $('scanMessage').textContent=hits.length?'':'No clear mention found. Set the start and end manually or scan again.'
+    renderMentions()
    }
   }
   w.postMessage({file:thoughtFile,duration:v.duration,assets},Object.values(assets).map(a=>a.buffer))
@@ -900,7 +979,7 @@ function setCut(side,value,moveRange=false){
  }
  endPreview();v.pause();queued=null
  if(start)clipIn=n;else clipOut=n
- edited=true;updateClip();v.currentTime=start?clipIn:Math.max(clipIn,clipOut-.04)
+ edited=true;rememberCut();updateClip();v.currentTime=start?clipIn:Math.max(clipIn,clipOut-.04)
  clipMessage()
 }
 for(const key of ['Start','End']){
@@ -925,7 +1004,7 @@ async function playCut(tail){
  queued=null;v.currentTime=tail?Math.max(clipIn,clipOut-5):clipIn
  $('tryClip').textContent='Stop preview'
  previewTimer=setInterval(checkEnd,25)
- if($('stage').getBoundingClientRect().top<0)$('stage').scrollIntoView({block:'start'})
+ 
  try{await v.play()}catch(e){endPreview();clipMessage('Press Play to listen to the selected range.',true)}
 }
 $('tryClip').onclick=()=>playCut(false)
@@ -1173,13 +1252,13 @@ const layer=$('subLayer'),layerCtx=layer.getContext('2d')
 let englishLoad,englishBytes
 function stopIdeas(){
  if(ideaJob){ideaJob.cancelled=true;ideaJob.w?.terminate()}
- ideaJob=null;$('ideaMeter').hidden=true;$('findHighlights').textContent='Find highlights'
+ ideaJob=null;$('ideaMeter').hidden=true;$('findHighlights').textContent='Make captions'
 }
 function clearIdeas(){
  stopIdeas();subs=[];suggestions=[];pick=-1;clipLabel='Thought of the Day'
  $('ideasList').replaceChildren();$('subRows').replaceChildren()
  $('ideas').hidden=true;$('capTools').hidden=true;$('picked').hidden=true
- $('ideaStatus').textContent='Look for stories, advice and questions. The English model runs locally and may take several minutes.'
+ $('ideaStatus').textContent='The English model runs locally and may take several minutes.'
  $('getSrt').hidden=true;$('editSubs').open=false;$('capMode').value='active'
  capVisible=false;drawSubs()
 }
@@ -1200,11 +1279,10 @@ function drawSubs(){
  paintCaption(layerCtx,subs,v.currentTime,$('capMode').value,captionPosition())
 }
 function showClipView(){
- if($('clipBrand').checked)document.querySelector('[data-mode="0"]').click()
- else setRaw(true)
+ if(mode!==0||rawView===$('clipBrand').checked){mode=0;setRaw(!$('clipBrand').checked)}
  capVisible=true;drawSubs()
 }
-for(const btn of document.querySelectorAll('[data-mode],#raw'))btn.addEventListener('click',()=>{capVisible=false;drawSubs()})
+for(const btn of document.querySelectorAll('[data-mode],#raw'))btn.addEventListener('click',()=>{capVisible=editingClip()&&!rawView;drawSubs()})
 for(const btn of countButtons)btn.addEventListener('click',drawSubs)
 $('capMode').onchange=showClipView
 $('clipBrand').onchange=()=>{endPreview();showClipView()}
@@ -1221,48 +1299,24 @@ function showSubEditor(){
   go.onclick=()=>{endPreview();v.pause();showClipView();v.currentTime=Math.max(clipIn,r.start)+.03}
   field.type='text';field.value=r.text;field.maxLength=Math.max(64,r.text.length);field.setAttribute('aria-label','Caption at '+go.textContent)
   field.oninput=()=>{r.text=field.value;drawSubs()}
-  field.onchange=refreshQuotes
+  field.title=field.value
   row.append(go,field);$('subRows').append(row)
  }
  if(!$('subRows').children.length)$('subRows').textContent='No captions in this time range.'
 }
 $('editSubs').ontoggle=showSubEditor
-function refreshQuotes(){
- for(const [i,b] of [...$('ideasList').children].entries()){
-  const opt=suggestions[i]
-  const txt=subs.filter(r=>r.start>=opt.start&&r.start<opt.end-.15).map(r=>r.text).join(' ').trim()
-  const sentence=txt.match(/^.{28,101}[.!?](?=\s|$)/)?.[0]
-  b.querySelector('.quote').textContent='“'+(sentence||(txt.length>118?txt.slice(0,118).replace(/\s+\S*$/,'').replace(/[.,;]$/,'')+'…':txt))+'”'
- }
-}
-function selectIdea(i,jump=true){
- const s=suggestions[i];if(!s)return
- if(jump){endPreview();v.pause();queued=null}
- pick=i;edited=true;clipIn=s.start;clipOut=s.end;clipLabel=s.kind
- updateClip()
- if(jump){showClipView();v.currentTime=clipIn}
- clipMessage('Check the start and end, then preview the captions before saving.')
-}
 function fillIdeas(rows){
  stopIdeas()
  if(!rows.length){$('ideaStatus').textContent='No timed speech found. Try a Zoom VTT or SRT file.';return}
- endPreview();subs=rows;suggestions=optionsFrom(rows);pick=-1
- $('ideasList').replaceChildren()
- suggestions.forEach((s,i)=>{
-  const b=document.createElement('button');b.className='idea';b.setAttribute('aria-pressed','false')
-  b.innerHTML='<span class="line1"><span class="kind"></span><span class="clock"></span></span><span class="quote"></span>'
-  b.querySelector('.kind').textContent=s.kind
-  b.querySelector('.clock').textContent=cutStamp(s.start)+' – '+cutStamp(s.end)+'  ·  '+(s.end-s.start).toFixed(0)+' sec'
-  b.onclick=()=>selectIdea(i);$('ideasList').append(b)
- })
- refreshQuotes()
- $('ideaStatus').textContent=suggestions.length+' suggested '+(suggestions.length===1?'clip':'clips')+' · Choose a quote to set both cut points. Review the wording under Edit captions.'
- if(!edited&&!renderJob)selectIdea(0,false)
- else showSubEditor()
+ subs=rows
+ $('ideaStatus').textContent=rows.length+' captions'
+ $('editSubs').open=true
+ showSubEditor()
+ if(editingClip())capVisible=true
  drawSubs()
 }
 $('findHighlights').onclick=async()=>{
- if(ideaJob){stopIdeas();$('ideaStatus').textContent='Stopped. Select Find highlights to restart.';return}
+ if(ideaJob){stopIdeas();$('ideaStatus').textContent='Stopped. Select Make captions to restart.';return}
  if(!loaded)return
  const job=ideaJob={cancelled:false},chunks=[],energy=[]
  $('findHighlights').textContent='Stop';$('ideaMeter').hidden=false;$('ideaMeter').removeAttribute('value')
@@ -1311,6 +1365,267 @@ function capFont(){
  const rule=[...document.styleSheets[0].cssRules].filter(r=>r.type===5&&r.cssText.includes('Inter')).at(-1)
  return rule?.style.getPropertyValue('src').match(/base64,([A-Za-z0-9+/=]+)/)?.[1]
 }
+
+
+// Reuse the original nodes and their event handlers in the fixed workspace.
+let view='episode',chosenDesign=1
+const editingClip=()=>view==='thought'||view==='captions'
+const make=(tag,id,content='')=>{
+ const el=document.createElement(tag);el.id=id;el.innerHTML=content;return el
+}
+const left=document.querySelector('section>div'),panel=document.querySelector('aside')
+const zoomControls=Array.from(panel.children),notes=left.querySelector(':scope>details'),privacy=left.querySelector(':scope>small:last-child')
+const icons=(path)=>'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+path+'</svg>'
+const keys=make('button','keys',icons('<rect x="1.5" y="5" width="21" height="14" rx="2"/><path d="M6 10h.1M10 10h.1M14 10h.1M18 10h.1M8 15h8"/>'))
+keys.title='Keyboard shortcuts';keys.setAttribute('aria-label',keys.title)
+$('open').before(keys)
+const dialog=make('dialog','shortcuts','<div class="row"><h2>Keyboard shortcuts</h2><button class="alt" autofocus>Close</button></div>')
+dialog.setAttribute('aria-label',keys.title)
+for(const [label,key] of [['Play / Pause','Space'],['Set start to playhead','I'],['Set end to playhead','O'],['Back 5 seconds','←'],['Forward 5 seconds','→']])dialog.append(make('div','key'+dialog.children.length,'<span>'+label+'</span><kbd>'+key+'</kbd>'))
+document.body.append(dialog);keys.onclick=()=>dialog.showModal()
+dialog.querySelector('button').onclick=()=>dialog.close()
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+const topArea=make('div','viewer'),screen=make('div','screen')
+const timeline=make('div','timeline','<div id="rail"><div id="overview"><canvas id="allAudio"></canvas><div id="pins"></div><i id="wholeCursor"></i></div><div id="ruler"></div><div id="detail"><canvas id="audio"></canvas><div id="selection"></div><div role="slider" tabindex="0" aria-label="Clip start" id="inGrip" class="grip"></div><div role="slider" tabindex="0" aria-label="Clip end" id="outGrip" class="grip"></div><i id="needle"></i></div></div>')
+left.prepend(topArea,timeline);topArea.append(screen);screen.append($('stage'),$('preview'))
+$('overview').prepend($('time'))
+const tabs=make('div','tabs');tabs.setAttribute('role','tablist')
+const panes={}
+panel.prepend(tabs)
+for(const [key,title] of Object.entries({episode:'Episode',overlay:'Overlay',thumbnail:'Thumbnail',thought:'Thought of the Day',captions:'Captions'})){
+ const b=make('button','tab-'+key,title);b.dataset.view=key;b.setAttribute('role','tab')
+ b.setAttribute('aria-controls','pane-'+key);tabs.append(b)
+ const box=make('div','pane-'+key,'<div class="body"></div><footer></footer>')
+ box.setAttribute('role','tabpanel');box.setAttribute('aria-labelledby',b.id);box.hidden=true
+ panel.append(box);panes[key]=box.firstChild;b.onclick=()=>changeView(key)
+}
+function dock(key,id){panes[key].nextSibling.append($(id))}
+const names=$('n0').closest('details'),pizzaCtrl=$('pizza').closest('details'),windows=$('reset').closest('details')
+for(const el of zoomControls)if(![pizzaCtrl,windows,$('alignment'),$('whoLabel'),$('who'),$('hint')].includes(el))panes.episode.append(el)
+const fileInfo=make('div','fileInfo');fileInfo.append($('sourceSize'),$('clear'))
+panes.episode.append(fileInfo,privacy)
+windows.open=true
+panes.overlay.append(windows,pizzaCtrl,$('hint'),notes);dock('overlay','save')
+panes.thumbnail.append($('choices'),$('whoLabel'),$('who'),$('alignment'),$('thumbnote'),$('status'))
+$('alignment').open=true;dock('thumbnail','capture')
+panes.thought.append($('thought'))
+$('cutActions').append($('resetCut'))
+$('cueRow').replaceChildren(make('div','mentions'))
+dock('thought','saveClip')
+$('trimBar').hidden=true;$('endCheck').className='alt'
+for(const id of ['markStart','markEnd'])$(id).closest('.cutGrid>div').append($(id))
+panes.captions.append($('ideas'),make('p','capEmpty','Open a Zoom MP4 to make or load captions.'))
+$('ideasList').hidden=true
+dock('captions','getSrt')
+const back=make('button','back',icons('<path d="m12 7-5 5 5 5m6-10-5 5 5 5"/>'))
+const forward=make('button','forward',icons('<path d="m6 7 5 5-5 5m6-10 5 5-5 5"/>'))
+for(const [el,n] of [[back,-5],[forward,5]]){
+ el.title=(n<0?'Back':'Forward')+' 5 seconds';el.setAttribute('aria-label',el.title)
+ el.onclick=()=>skip(n)
+}
+$('play').after(back,forward);$('preview').append($('sound'))
+function transport(){
+ const play=v.paused?'Play':'Pause',sound=v.muted?'Unmute':'Mute'
+ for(const [id,title,icon] of [['play',play,v.paused?'<path fill="currentColor" stroke="none" d="M7 4l13 8-13 8z"/>':'<path d="M8 5v14M16 5v14"/>'],['sound',sound,'<path d="M3 9h4l6-5v16l-6-5H3z"/>'+(v.muted?'<path d="m17 10 5 5m-5 0 5-5"/>':'<path d="M17 8q3 4 0 8m3-11q5 7 0 14"/>')]]){
+  const btn=$(id);btn.title=title;btn.setAttribute('aria-label',title);btn.innerHTML=icons(icon)
+ }
+}
+v.addEventListener('play',transport);v.addEventListener('pause',transport);$('sound').addEventListener('click',transport)
+function changeView(key){
+ if(key!==view&&!(editingClip()&&['thought','captions'].includes(key)))endPreview()
+ view=key
+ for(const b of tabs.children){
+  const active=key===b.dataset.view
+  b.setAttribute('aria-selected',String(active));panes[b.dataset.view].parentNode.hidden=!active
+ }
+ if(key==='thumbnail')document.querySelector('[data-mode="'+chosenDesign+'"]').click()
+ else if(editingClip())showClipView()
+ else{mode=0;setRaw(false);capVisible=false;drawSubs()}
+}
+function skip(n){
+ if(!loaded)return
+ endPreview(false);queued=null;v.currentTime=clampCut(v.currentTime+n,0,v.duration)
+}
+document.addEventListener('keydown',e=>{
+ if(!loaded||dialog.open||e.ctrlKey||e.altKey||e.metaKey||e.target.closest('input:not(#time),textarea,select,[contenteditable="true"]'))return
+ const key=e.key.toLowerCase()
+ if(![' ','i','o','arrowleft','arrowright'].includes(key))return
+ e.preventDefault()
+ if(key===' '){if(!e.repeat)$('play').click()}
+ else if(key==='i'||key==='o')setCut(key==='i'?'start':'end',v.currentTime,true)
+ else skip(key==='arrowleft'?-5:5)
+})
+function clearWorkspace(){
+ currentHit=-1;chosenCue=null;savedCuts.clear();stopWave()
+ $('mentions').replaceChildren();$('cueRow').hidden=true;$('thoughtTitle').textContent='Thought of the Day'
+ document.body.classList.remove('loaded')
+ $('capEmpty').hidden=false
+}
+function prepareWorkspace(){
+ document.body.classList.add('loaded')
+ $('capEmpty').hidden=true;transport()
+ if(editingClip())showClipView()
+ startWave(thoughtFile)
+}
+transport();changeView('episode')
+$('resetCut').className='here'
+// A rapid second press can pause while the video is still seeking.
+$('play').onclick=async()=>{
+ if(!v.paused){v.pause();return}
+ try{await v.play()}catch(error){if(error.name!=='AbortError')clipMessage('Press Play to listen to the selected range.',true)}
+}
+
+// Stream a low-resolution envelope independently of the keyword detector.
+// At 100 samples per second an hour of audio takes 1.44 MB.
+async function waveformWorker({data:{file,duration}}){
+ const M=Mediabunny,input=new M.Input({formats:M.ALL_FORMATS,source:new M.BlobSource(file)})
+ try{
+  const track=await input.getPrimaryAudioTrack()
+  if(!track||!await track.canDecode())throw Error('Audio unavailable')
+  let peaks=new Float32Array(4096),base=0,top=0
+  const send=()=>{postMessage({base,peaks},[peaks.buffer]);base+=4096;peaks=new Float32Array(4096)}
+  for await(const sample of new M.AudioSampleSink(track).samples()){
+   try{
+    const ch=sample.numberOfChannels,hz=sample.sampleRate,data=new Float32Array(sample.numberOfFrames*ch)
+    sample.copyTo(data,{format:'f32',planeIndex:0})
+    for(let i=0;i<sample.numberOfFrames;i+=3){
+     const k=Math.floor((sample.timestamp+i/hz)*100)
+     if(k<base||k>=duration*100)continue
+     while(k>=base+4096)send()
+     let level=peaks[k-base]
+     for(let j=0;j<ch;j++)level=Math.max(level,Math.abs(data[i*ch+j]))
+     peaks[k-base]=level
+    }
+   }finally{sample.close()}
+  }
+  send();postMessage({done:true})
+ }catch{postMessage({error:true})}finally{input.dispose()}
+}
+let wave=null,waveJob=null,waveMax=.005,dragCut=null,lo=0,hi=1,renderPending=false
+function stopWave(){
+ waveJob?.terminate();waveJob=null;wave=null;waveMax=.005;dragCut=null
+ $('pins').replaceChildren();$('rail').removeAttribute('title')
+}
+async function startWave(file){
+ try{
+  wave=new Float32Array(Math.ceil(v.duration*100))
+  const code=await unpack('media')
+  if(thoughtFile!==file)return
+  const blob=URL.createObjectURL(new Blob([code,'\n;self.onmessage=',waveformWorker.toString()],{type:'text/javascript'}))
+  const worker=waveJob=new Worker(blob);URL.revokeObjectURL(blob)
+  worker.onmessage=({data})=>{
+   if(worker!==waveJob)return
+   if(data.done||data.error){if(data.error)$('rail').title='Audio waveform unavailable';worker.terminate();waveJob=null;return}
+   wave.set(data.peaks.subarray(0,wave.length-data.base),data.base)
+   waveMax=Math.max(waveMax,...data.peaks)
+   if(!renderPending){renderPending=true;requestAnimationFrame(()=>{renderPending=false;drawOverview();drawDetail()})}
+  }
+  worker.postMessage({file,duration:v.duration})
+ }catch{$('rail').title='Audio waveform unavailable'}
+}
+const ratio=t=>100*(t-lo)/(hi-lo)
+function cursor(){
+ if(!loaded)return
+ const sec=queued??v.currentTime
+ $('wholeCursor').style.left=100*sec/v.duration+'%'
+ $('needle').hidden=sec<lo||sec>hi
+ $('needle').style.left=clampCut(ratio(sec),0,100)+'%'
+}
+function bars(id,a,b,overview){
+ const canvas=$(id),w=canvas.clientWidth,h=canvas.clientHeight,dpr=window.devicePixelRatio||1
+ if(!w||!h||!loaded||b<=a)return
+ canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)
+ const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr)
+ const n=Math.floor(w/(overview?3.4:4.3)),period=(b-a)/n
+ for(let i=0;i<n;i++){
+  let peak=0,t=a+i*period
+  if(wave)for(let j=Math.floor(t*100),end=Math.min(wave.length,Math.ceil((t+period)*100));j<end;j++)peak=Math.max(peak,wave[j])
+  const size=Math.max(1.4,Math.pow(peak/waveMax,.57)*h*.91)
+  ctx.fillStyle=overview?'#b2c3db':t+period*.5>=clipIn&&t+period*.5<=clipOut?'#11336a':'#a7bad4'
+  ctx.fillRect(i*w/n,(h-size)/2,overview?2.2:2.6,size)
+ }
+}
+function drawOverview(repaint=true){
+ if(!loaded)return
+ if(repaint)bars('allAudio',0,v.duration,true)
+ const pins=$('pins')
+ if(pins.children.length!==hits.length){
+  pins.replaceChildren()
+  hits.forEach((h,i)=>{
+   const el=document.createElement('button');el.title='Thought of the Day · '+cutStamp(h.cue);el.setAttribute('aria-label',el.title)
+   el.onclick=()=>useCue(i);el.style.left='clamp(4px,'+100*h.cue/v.duration+'%,100% - 4px)'
+   pins.append(el)
+  })
+ }
+ for(const [i,el] of [...pins.children].entries())el.setAttribute('aria-pressed',String(i===currentHit))
+}
+function syncSelection(){
+ if(!loaded)return
+ renderMentions(false)
+ if(!dragCut||dragCut.side==='seek'&&clipIn<lo){
+  const pad=Math.max(.22,(clipOut-clipIn)*.17)
+  lo=Math.max(0,clipIn-pad);hi=Math.min(v.duration,clipOut+pad)
+ }
+ drawDetail()
+}
+function drawDetail(){
+ if(!loaded)return
+ const a=ratio(clipIn),b=ratio(clipOut)
+ $('selection').style.left=a+'%';$('selection').style.width=b-a+'%'
+ for(const [id,pct,time] of [['inGrip',a,clipIn],['outGrip',b,clipOut]]){
+  const grip=$(id)
+  grip.style.left='clamp(6px,'+pct+'%,100% - 6px)'
+  grip.setAttribute('aria-valuenow',time.toFixed(2));grip.setAttribute('aria-valuemax',v.duration)
+  grip.setAttribute('aria-valuetext',cutStamp(time));grip.title=cutStamp(time)
+ }
+ const tickSizes=[.05,.1,.2,.5,1,2,5,10,15,30,60,120,300,600,1200,1800,3600]
+ const target=(hi-lo)*115/Math.max(1,$('detail').clientWidth)
+ const interval=tickSizes.find(i=>i>=target)||Math.ceil(target/3600)*3600
+ const ruler=$('ruler');ruler.replaceChildren()
+ for(let k=Math.ceil(lo/interval);k*interval<=hi;k++){
+  const x=k*interval,p=ratio(x)
+  if(p>97||p<3)continue
+  const tag=document.createElement('span');tag.style.left=p+'%'
+  tag.textContent=interval<1?cutStamp(x):cutStamp(x).slice(0,-3);ruler.append(tag)
+ }
+ bars('audio',lo,hi,false);cursor()
+}
+const detail=$('detail')
+function detailTime(e){
+ const box=detail.getBoundingClientRect()
+ return clampCut(lo+(hi-lo)*(e.clientX-box.left)/box.width,lo,hi)
+}
+detail.onpointerdown=e=>{
+ if(!loaded||e.button!==0)return
+ e.preventDefault();endPreview();v.pause();queued=null
+ const side=e.target===$('inGrip')?'start':e.target===$('outGrip')?'end':'seek'
+ dragCut={side,id:e.pointerId,x:e.clientX,at:side==='start'?clipIn:clipOut}
+ detail.setPointerCapture(e.pointerId)
+ if(side==='seek')v.currentTime=detailTime(e)
+}
+detail.onpointermove=e=>{
+ if(e.pointerId!==dragCut?.id)return
+ const {side,at,x}=dragCut
+ if(side==='seek'){v.currentTime=detailTime(e);return}
+ const next=Math.round(100*(at+(e.clientX-x)*(hi-lo)/detail.clientWidth))/100
+ const min=Math.min(.25,v.duration)
+ setCut(side,side==='start'?clampCut(next,lo,clipOut-min):clampCut(next,clipIn+min,hi))
+}
+detail.onlostpointercapture=e=>{
+ if(e.pointerId!==dragCut?.id)return
+ dragCut=null;updateClip()
+}
+for(const grip of [$('inGrip'),$('outGrip')])grip.onkeydown=e=>{
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){
+  if(!e.shiftKey)return
+  e.stopPropagation();e.preventDefault()
+  const first=grip.id==='inGrip'
+  setCut(first?'start':'end',(first?clipIn:clipOut)+(e.key==='ArrowLeft'?-.5:.5))
+ }
+}
+$('time').addEventListener('input',cursor)
+new ResizeObserver(()=>{drawOverview();drawDetail()}).observe(detail)
+new ResizeObserver(()=>timeline.style.setProperty('--railWidth',screen.getBoundingClientRect().width+'px')).observe(screen)
 
 </script>
 <script type="text/plain" id="scanCode">// Local keyword search. Each overlapping window has its own timestamp origin.
